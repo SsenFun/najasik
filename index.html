@@ -256,7 +256,7 @@ body:has(#setF:not([hidden])) .toast{z-index:300}
 .hapinfo div{display:flex;justify-content:space-between;gap:10px}
 .hapinfo div span:last-child{flex:none;font-variant-numeric:tabular-nums;color:var(--leaf)}
 .hapinfo div.neg span:last-child{color:var(--rose)}
-.hapinfo div.fx span:last-child{color:var(--ink);text-align:right}
+.hapinfo div.fx{align-items:flex-start}.hapinfo div.fx span:first-child{flex:none;white-space:nowrap}.hapinfo div.fx span:last-child{flex:1 1 auto;min-width:0;color:var(--ink);text-align:right;line-height:1.5}
 .hapinfo div.on,.hapinfo div.on span:last-child{color:var(--gold)}
 .hapinfo .ok span:first-child{color:var(--mute);text-decoration:line-through}
 .hn .hp{display:inline-flex;align-items:center;gap:3px;font-size:12px}
