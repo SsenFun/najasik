@@ -1855,7 +1855,7 @@ function drawFish(c,x,y,F,sc){if(F.m){drawMap(c,F.m,merge({k:OUT,e:OUT,w:'#fffff
   if(F.pat==='scute')for(var q=L0;q<L1;q+=2)px(c,q,y,1,1,'#c8d0d8');
   if(F.pat==='rainbow'){px(c,x-1,y,2,1,'#ffffff');px(c,x-Math.round(s/2)+2,y+1,1,1,OUT)}
   if(F.red)px(c,x-Math.round(s/2)+2,y+1,1,1,'#e0303a')}
-var FG={st:'idle',t0:0,biteAt:0,cur:null,msg:''},playTab='fish',plTimer=null,BR={on:false,t0:0};
+var FG={st:'idle',t0:0,biteAt:0,cur:null,msg:'',T:1,need:1,hits:0,miss:0,z0:0,zw:30,n0:0,per:1800,fl:0,sh:0},playTab='fish',plTimer=null,BR={on:false,t0:0};
 var BOB=[116,53];
 function boatDy(f){return Math.round(Math.sin(f/16))}
 function fishScene(c,f){var t=sky(),P=SKY[t],night=t==='night',eve=night||t==='dusk';for(var y=0;y<46;y++)px(c,0,y,160,1,P[Math.min(3,y*4/46|0)]);
@@ -1907,23 +1907,43 @@ function drawFishGame(){var cv=document.getElementById('fishC');if(!cv)return;va
   var dy=reduce?0:boatDy(f),bxo=22,byo=64+dy,ox=bxo+14,oy=byo-24;boatBack(c,bxo,byo-2);
   var BK=backSprite({g:myG(),hair:S.hair,outfit:S.outfit,hat:S.hat});drawMap(c,BK.rows,BK.pal,ox,oy);
   boatFront(c,bxo,byo,f,eve);
-  var st=FG.st,bend=st==='bite'?((now>>7)%2?5:3):st==='reel'?6:st==='wait'||st==='caught'?1:0;var R=drawRodB(c,ox,oy,bend);var tx=R[0],ty=R[1];
+  var st=FG.st,bend=st==='bite'?((now>>7)%2?5:3):st==='fight'?((now>>6)%2?6:5):st==='reel'?6:st==='wait'||st==='caught'||st==='lost'?1:0;var R=drawRodB(c,ox,oy,bend);var tx=R[0],ty=R[1];
 if(st==='idle'){line(c,tx,ty,tx+2,ty+18,'rgba(244,236,216,.7)');return}
   var bx=BOB[0],by=BOB[1];
   if(st==='cast'){var k=Math.min(1,(now-FG.t0)/600);bx=Math.round(tx+(BOB[0]-tx)*k);by=Math.round(ty+(BOB[1]-ty)*k-Math.sin(k*Math.PI)*16)}
-  var dip=0;if(st==='bite')dip=((now>>7)%2)?2:1;
+  var dip=0;if(st==='bite')dip=((now>>7)%2)?2:1;if(st==='fight'){dip=3;bx+=Math.round(Math.sin(now/170)*3)}
   if(st==='reel'){var k2=Math.min(1,(now-FG.t0)/900);bx=Math.round(BOB[0]+(tx+4-BOB[0])*k2);by=Math.round(BOB[1]-(BOB[1]-ty-10)*k2)}
   line(c,tx,ty,bx,by+dip,'rgba(244,236,216,.7)');
   if(st!=='reel'&&st!=='cast'){var rp=(now>>8)%8;if(st==='bite'||rp<4){px(c,bx-3-rp,by+3,2,1,'#bfe6f5');px(c,bx+2+rp,by+3,2,1,'#bfe6f5')}}
   px(c,bx-1,by-2+dip,3,2,'#e0453a');px(c,bx-1,by+dip,3,2,'#ffffff');px(c,bx,by-3+dip,1,1,OUT);
   if(st==='bite'){px(c,bx+4,by-12,2,6,'#ffd84a');px(c,bx+4,by-4,2,2,'#ffd84a')}
+  if(st==='fight'){var sw=Math.round(Math.sin(now/260)*7);px(c,bx-5+sw,by+7,11,2,'rgba(10,20,40,.45)');px(c,bx-3+sw,by+6,7,1,'rgba(10,20,40,.35)');if((now>>7)%2){px(c,bx-4,by,2,1,'#ffffff');px(c,bx+3,by-1,2,1,'#ffffff')}fishGauge(c,now)}
   if(st==='reel'&&FG.cur){drawFish(c,bx,by+2,FG.cur)}
   if(st==='caught'&&FG.cur){var F=FG.cur;px(c,56,16,48,30,'rgba(15,16,38,.78)');px(c,56,16,48,1,'#ffd84a');px(c,56,45,48,1,'#ffd84a');c.save();c.translate(80,28);c.scale(2,2);drawFish(c,0,0,F);c.restore();if(F.k==='gold'||F.k==='koi'||F.k==='legend'||F.k==='gturtle'){[[60,20],[98,22],[64,40],[96,40]].forEach(function(p,i){if((f+i)%3)px(c,p[0],p[1],1,1,'#ffd84a')})}}}
-function fishBtnState(){var b=document.getElementById('fishBtn'),st=FG.st;b.classList.toggle('ghost',st==='wait'||st==='cast'||st==='reel');b.textContent=st==='idle'?'낚싯대 던지기':st==='caught'?'다시 던지기':st==='bite'?'지금 당겨요!':st==='reel'?'끌어올리는 중…':'찌를 바라보는 중…';document.getElementById('fishMsg').textContent=FG.msg}
+var FT=[null,{need:1,per:1800,zw:34,hint:'가볍게 걸렸어요! 바늘이 초록 칸에 오면 눌러요'},{need:2,per:1450,zw:26,hint:'제법 힘이 세요! 초록 칸에 두 번 맞춰요'},{need:3,per:1150,zw:20,hint:'묵직해요… 큰 녀석이에요! 세 번 맞춰요'},{need:3,per:900,zw:14,hint:'줄이 끊어질 듯 당겨요! 전설일지도?!'}];
+function fishTier(F){return F.w>=4.9?1:F.w>=1.5?2:F.w>=.3?3:4}
+var GX=24,GW=112;
+function fishNeedle(now){var k=(now-FG.n0)/FG.per,ph=k%2;return ph<1?ph:2-ph}
+function fishZone(){var cur=fishNeedle(Date.now())*GW,z;for(var i=0;i<8;i++){z=Math.floor(Math.random()*(GW-FG.zw));if(Math.abs(z+FG.zw/2-cur)>26)break}FG.z0=z}
+function fishGauge(c,now){var sh=now-FG.sh<300?((now>>5)%2?1:-1):0,x0=GX+sh,fl=now-FG.fl<220;
+  px(c,x0-6,2,GW+12,17,'rgba(15,16,38,.85)');px(c,x0-6,2,GW+12,1,'#ffd84a');px(c,x0-6,18,GW+12,1,'#ffd84a');
+  px(c,x0,6,GW,5,'#3a3f78');px(c,x0+FG.z0,6,FG.zw,5,fl?'#ffd84a':'#6ae07a');px(c,x0+FG.z0,6,FG.zw,1,fl?'#fff3b0':'#a8f0b0');
+  var nx=x0+Math.round(fishNeedle(now)*(GW-1));px(c,nx-1,4,3,9,OUT);px(c,nx,5,1,7,'#ffffff');
+  for(var i=0;i<FG.need;i++)px(c,x0+i*6,14,4,3,i<FG.hits?'#ffd84a':'#5a5f98');
+  for(var j=0;j<2;j++)px(c,x0+GW-4-j*6,14,4,3,j<2-FG.miss?'#8fe3ff':'#5a5f98');
+  for(var t=0;t<FG.T;t++){var sx=x0+GW/2-FG.T*3+t*6+1;px(c,sx+1,13,1,3,'#ffd84a');px(c,sx,14,3,1,'#ffd84a')}}
+function fishLoop(){if(FG.st!=='fight'||document.getElementById('v-play').hidden||playTab!=='fish')return;drawFishGame();requestAnimationFrame(fishLoop)}
+function fishBtnState(){var b=document.getElementById('fishBtn'),st=FG.st;b.classList.toggle('ghost',st==='wait'||st==='cast'||st==='reel');b.textContent=st==='idle'?'낚싯대 던지기':st==='caught'?'다시 던지기':st==='lost'?'다시 던지기':st==='bite'?'지금 당겨요!':st==='fight'?'지금!':st==='reel'?'끌어올리는 중…':'찌를 바라보는 중…';document.getElementById('fishMsg').textContent=FG.msg}
 function fishNote(){var P=playS(),left=Math.max(0,FISH_DAY-P.n);document.getElementById('fishNote').textContent=left?'오늘 보상이 남은 낚시 '+left+'번 · 한 번마다 골드와 행복도 +1':'오늘 보상은 다 받았어요. 그래도 마음껏 낚아도 돼요. 도감은 계속 채워져요.'}
 function fishTap(){var st=FG.st,now=Date.now();
-  if(st==='idle'||st==='caught'){FG.st='cast';FG.t0=now;FG.cur=null;FG.msg='퐁당';}
-  else if(st==='bite'){FG.st='reel';FG.t0=now;FG.cur=pickFish();FG.msg='천천히 끌어올려요…'}
+  if(st==='idle'||st==='caught'||st==='lost'){FG.st='cast';FG.t0=now;FG.cur=null;FG.msg='퐁당';}
+  else if(st==='bite'){var F=pickFish(),T=fishTier(F),D=FT[T];FG.cur=F;FG.T=T;FG.need=D.need;FG.per=D.per;FG.zw=D.zw;FG.hits=0;FG.miss=0;FG.n0=now-Math.random()*D.per;fishZone();FG.st='fight';FG.msg=D.hint;requestAnimationFrame(fishLoop)}
+  else if(st==='fight'){var x=fishNeedle(now)*(GW-1);if(x>=FG.z0-2&&x<=FG.z0+FG.zw+1){FG.hits++;FG.fl=now;sfxPlay('hit');
+      if(FG.hits>=FG.need){FG.st='reel';FG.t0=now;FG.msg='걸렸다! 천천히 끌어올려요…'}
+      else{var ph=((now-FG.n0)/FG.per)%2;FG.per*=.9;FG.n0=now-ph*FG.per;fishZone();FG.msg='좋아요! '+FG.hits+' / '+FG.need}}
+    else{FG.miss++;FG.sh=now;sfxPlay('miss');
+      if(FG.miss>=2){FG.st='lost';FG.msg='앗, 놓쳤어요… '+'★'.repeat(FG.T)+' 손맛이었는데. 다시 던져 봐요'}
+      else FG.msg='줄이 흔들려요! 한 번 더 놓치면 도망가요'}}
   else if(st==='wait'){FG.msg='찌가 움직이면 눌러요. 천천히 기다려도 괜찮아요.'}
   fishBtnState()}
 function fishTick(){var now=Date.now(),st=FG.st;
@@ -2534,7 +2554,7 @@ setInterval(bgmUpdate,60000);
 var SND=SNDM!=='off',lastG=0,prevG=null,prevD=null,prevL=null;
 function tone(fr,dur,type,vol,dl,slide){if(!AC||!SND)return;if(AC.state!=='running'){try{AC.resume().then(function(){tone(fr,dur,type,vol,dl,slide)})}catch(e){}return}try{var o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+.01+(dl||0);o.type=type||'square';o.frequency.setValueAtTime(fr,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+dur);g.gain.setValueAtTime(vol||.04,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);o.connect(g);g.connect(outNode());o.start(t0);o.stop(t0+dur+.02)}catch(e){}}
 /* HTML audio sfx: plays even when iPhone silent switch is on, works in in-app webviews */
-var SFXDEF={ck_tak:[[2400,.012,'s',.05,0,1800],[900,.02,'s',.04,.012,700]],coin:[[988,.08,'s',.07,0],[1319,.18,'s',.07,.08]],dia:[[1568,.14,'t',.10,0],[2093,.14,'t',.10,.055],[2637,.14,'t',.10,.11],[3136,.16,'t',.10,.165]],spend:[[523,.07,'s',.06,0],[392,.1,'s',.06,.06]],level:[[523,.15,'s',.07,0],[659,.15,'s',.07,.1],[784,.15,'s',.07,.2],[1047,.15,'s',.07,.3],[1319,.2,'s',.07,.4]],chime:[[523,.12,'s',.06,0],[659,.12,'s',.06,.13],[784,.12,'s',.06,.26],[1047,.16,'s',.06,.39]]};
+var SFXDEF={ck_tak:[[2400,.012,'s',.05,0,1800],[900,.02,'s',.04,.012,700]],coin:[[988,.08,'s',.07,0],[1319,.18,'s',.07,.08]],dia:[[1568,.14,'t',.10,0],[2093,.14,'t',.10,.055],[2637,.14,'t',.10,.11],[3136,.16,'t',.10,.165]],spend:[[523,.07,'s',.06,0],[392,.1,'s',.06,.06]],level:[[523,.15,'s',.07,0],[659,.15,'s',.07,.1],[784,.15,'s',.07,.2],[1047,.15,'s',.07,.3],[1319,.2,'s',.07,.4]],hit:[[784,.05,'t',.09,0],[1175,.09,'t',.09,.04]],miss:[[220,.12,'s',.06,0,150]],chime:[[523,.12,'s',.06,0],[659,.12,'s',.06,.13],[784,.12,'s',.06,.26],[1047,.16,'s',.06,.39]]};
 var SFXURL={},SFXPOOL={},SFXIDX={},SFXREADY=false;
 function synthWav(notes){var sr=22050,len=0;notes.forEach(function(n){len=Math.max(len,n[4]+n[1]+.03)});var N=Math.ceil(len*sr),buf=new Float32Array(N);
   notes.forEach(function(n){var f0=n[0],dur=n[1],ty=n[2],vol=n[3],dl=n[4],f1=n[5]||f0,s0=Math.floor(dl*sr),ns=Math.floor(dur*sr),ph=0;for(var i=0;i<ns&&s0+i<N;i++){var x=i/ns,f=f0*Math.pow(f1/f0,x),env=vol*Math.pow(.01,x)*(i<40?i/40:1);ph+=2*Math.PI*f/sr;var w=Math.sin(ph);w=ty==='s'?(w>=0?1:-1):ty==='i'?w:(2/Math.PI)*Math.asin(w);buf[s0+i]+=w*env}});
