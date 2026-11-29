@@ -690,6 +690,7 @@ body.gated{overflow:hidden}
         <input id="wn" placeholder="이번 주에 한 번 해낼 일 (예: 대청소)" aria-label="주간 퀘스트 이름" maxlength="30">
         <button class="btn" type="submit" id="waddBtn">주간 퀘스트 추가</button>
       </div>
+      <p class="slotnote" id="wslotNote"></p>
     </form>
   </section>
 
@@ -1343,7 +1344,9 @@ function jobOf(k){return JOBS.filter(function(j){return j.k===k})[0]||JOBS[0]}
 function bestJob(lv){var b=JOBS[0];JOBS.forEach(function(j){if(j.lv<=lv)b=j});return b}
 function syncJob(){if(workState()!=='working')S.job=bestJob(info(S.xp).lv).k}
 var SLOT_UNLOCK={1:5,2:12,3:20},DNAME={1:'쉬움',2:'보통',3:'어려움'};
-var WMAX=3,WEEK_GOLD=150,WEEK_XP=50;
+var WMAX=4,WSLOT=[[1,1],[8,2],[15,3],[25,4]],WEEK_GOLD=150,WEEK_XP=50;
+function wslots(lv){lv=lv||info(S.xp).lv;var n=1;WSLOT.forEach(function(x){if(lv>=x[0])n=x[1]});return n}
+function wnext(lv){lv=lv||info(S.xp).lv;return WSLOT.filter(function(x){return x[0]>lv})[0]}
 var WEEK_ICON=['aaaaaaaaa','abbbbbbba','aaaaaaaaa','abcbcbcba','abbbbbbba','abcbcbcba','abbbbbbba','aaaaaaaaa','.........'];
 var PARTNER_COST=0;
 var CR_STAGE=[[0,'처음 만난 사이','아직은 조금 어색해요. 매일 인사부터 해 봐요.'],[20,'편한 친구','이야기가 잘 통하기 시작했어요.'],[50,'썸 타는 중','서로 신경 쓰이는 사이예요. 데이트가 잘 될 확률이 올라가요.'],[80,'고백 타이밍','지금 고백하면 받아 줄지도 몰라요!']];
@@ -1465,7 +1468,7 @@ function rewardsAt(L){var out=[];
   HATS.forEach(function(h){if(h.lv===L)out.push({t:'새 모자: '+h.n+' 구매 가능',hat:h.id})});
   HAIRS.forEach(function(h){if(h.lv===L&&h.g===myG())out.push({t:'새 머리: '+h.n+' 구매 가능',hair:h.id})});
   SHOP.forEach(function(s){s.a.forEach(function(it,i){if(i>0&&it.lv===L)out.push({t:s.label+' '+it.n+' 구매 가능'})})});
-  [1,2,3].forEach(function(d){if(SLOT_UNLOCK[d]===L)out.push({t:DNAME[d]+' 퀘스트 칸 +1'})});
+  [1,2,3].forEach(function(d){if(SLOT_UNLOCK[d]===L)out.push({t:DNAME[d]+' 퀘스트 칸 +1'})});WSLOT.forEach(function(x){if(x[0]===L&&L>1)out.push({t:'주간 퀘스트 칸 +1'})});
   JOBS.forEach(function(j){if(j.lv===L&&L>1)out.push({t:'승진: '+j.n+' (시급 '+j.w+'G)'})});
   if(L%3===0)out.push({t:'퀘스트 골드 +'+Math.round((mult(L)-1)*100)+'%로 상승'});
   if(REAL_LV.indexOf(L)>=0)out.push({t:'진짜 보상: '+((S.real&&S.real[L])||'아직 안 정했어요'),real:true});
@@ -2533,7 +2536,7 @@ function renderWeekly(){var d=wdone(),W=S.weekly,l=document.getElementById('wlis
   W.forEach(function(w){var on=!!d[w.id],li=document.createElement('li');li.className='q'+(on?' on':'');
     li.innerHTML='<button class="chk" type="button" data-w="'+w.id+'" aria-pressed="'+on+'" aria-label="'+esc(w.n)+' 완료 표시">'+CHECK+'</button><span class="ic"></span><div class="t"><b>'+esc(w.n)+'</b><span>주간 · +'+rw.xp+'&nbsp;EXP · +'+rw.gold+'&nbsp;G'+(S.partner?' · 애정도 +3':'')+'</span></div><button class="del" type="button" data-wd="'+w.id+'" aria-label="'+esc(w.n)+' 삭제">×</button>';
     var ic=mapCanvas(WEEK_ICON,{a:'#9a7ae8',b:'#e0d4ff',c:'#7b5cc4'});ic.className='ic';li.replaceChild(ic,li.querySelector('span.ic'));l.appendChild(li)});
-  var full=W.length>=WMAX,wn=document.getElementById('wn');wn.disabled=full;document.getElementById('waddBtn').disabled=full;wn.placeholder=full?'주간 퀘스트는 '+WMAX+'개까지예요':'이번 주에 한 번 해낼 일 (예: 대청소)'}
+  var cap=wslots(),full=W.length>=cap,wn=document.getElementById('wn');wn.disabled=full;document.getElementById('waddBtn').disabled=full;wn.placeholder=full?'지금은 주간 퀘스트 '+cap+'개까지예요':'이번 주에 한 번 해낼 일 (예: 대청소)';var nx=wnext(),wsn=document.getElementById('wslotNote');if(wsn)wsn.textContent='주간 퀘스트 칸 '+Math.min(W.length,cap)+' / '+cap+(nx?' · Lv.'+nx[0]+'에 칸이 하나 늘어요':' · 모든 칸이 열렸어요')}
 function wtoggle(id){var d=wdone(),before=info(S.xp).lv;
   if(d[id]){var w=d[id];delete d[id];S.cnt.week=Math.max(0,(S.cnt.week|0)-1);S.xp=Math.max(0,S.xp-w.xp);S.gold=Math.max(0,S.gold-w.gold);if(w.love)loveAdd(-w.love)}
   else{var w=wReward();w.love=S.partner?3:0;d[id]=w;S.cnt.week=(S.cnt.week|0)+1;S.xp+=w.xp;S.gold+=w.gold;if(w.love)loveAdd(w.love);toast('주간 퀘스트 완료! +'+w.xp+' 경험치  +'+w.gold+' 골드')}
@@ -2932,7 +2935,7 @@ document.getElementById('addf').addEventListener('submit',function(e){e.preventD
   var dv=document.querySelector('input[name="nd"]:checked'),dd=dv?+dv.value:1;if(used(dd)>=slots(dd)){toast(DNAME[dd]+' 칸이 다 찼어요');return}S.cnt.made=(S.cnt.made|0)+1;var ast=ADDRP.get();if(ast===false)return;var nr={id:++S.seq,n:n,c:document.getElementById('nc').value,d:dd};if(ast.days)nr.days=ast.days;if(ast.wk)nr.wk=ast.wk;S.routines.push(nr);
   document.getElementById('nn').value='';ADDRP.reset();ncMan=false;document.getElementById('nc').value='life';if(isReq(nr))unAll();save();render();toast('퀘스트를 추가했어요 · '+schedLab(nr))});
 document.getElementById('wlist').addEventListener('click',function(e){var tg=e.target.closest('[data-w]'),dl=e.target.closest('[data-wd]');if(dl&&!dl.classList.contains('cf')){dl.classList.add('cf');dl.textContent='삭제?';setTimeout(function(){if(dl.isConnected){dl.classList.remove('cf');dl.textContent='×'}},3000);return}if(tg)wtoggle(+tg.dataset.w);else if(dl){var id=+dl.dataset.wd,wd=wdone(),w=wd[id];if(w){S.xp=Math.max(0,S.xp-w.xp);S.gold=Math.max(0,S.gold-w.gold);if(w.love)loveAdd(-w.love);delete wd[id]}S.weekly=S.weekly.filter(function(x){return x.id!==id});save();render()}});
-document.getElementById('waddf').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('wn').value.trim();if(!n){toast('주간 퀘스트 이름을 입력해 주세요');return}if(S.weekly.length>=WMAX)return;S.weekly.push({id:++S.wseq,n:n});document.getElementById('wn').value='';save();render();toast('주간 퀘스트를 추가했어요')});
+document.getElementById('waddf').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('wn').value.trim();if(!n){toast('주간 퀘스트 이름을 입력해 주세요');return}if(S.weekly.length>=wslots()){toast('지금 레벨에선 주간 퀘스트를 '+wslots()+'개까지 둘 수 있어요');return}S.weekly.push({id:++S.wseq,n:n});document.getElementById('wn').value='';save();render();toast('주간 퀘스트를 추가했어요')});
 document.getElementById('wkStart').addEventListener('click',startWork);
 document.getElementById('wkQuit').addEventListener('click',function(){var b=this;if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 그만둘까요? 급여 없음';setTimeout(function(){b.dataset.c='';b.textContent='그만두기'},3000);return}b.dataset.c='';b.textContent='그만두기';S.work=null;releaseWake();save();render();toast('일을 그만뒀어요. 이번 시간 급여는 없어요')});
 document.getElementById('meetF').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('pn').value.trim().slice(0,10);if(!n){toast('이름을 지어 주세요');return}if(!S.gender)return;S.crush={name:n,aff:0,last:today(),acts:{date:today()}};crMsg='';document.getElementById('pn').value='';toast(josa(n,'와','과')+' 썸이 시작됐어요');save();render()});
