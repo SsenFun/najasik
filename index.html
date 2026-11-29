@@ -285,6 +285,7 @@ body:has(#setF:not([hidden])) .toast{z-index:300}
 .tedit{background:var(--edge);padding:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px}
 .tedit label{color:var(--gold);font-size:12px}
 .tprev{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12px}
+.tprev>span:first-child{flex:none;white-space:nowrap}
 .plate .tb{margin-left:2px}
 .shop.lux{background:linear-gradient(135deg,rgba(255,216,74,.12),rgba(180,168,232,.10));box-shadow:inset 0 0 0 2px #ffd84a;padding-left:8px;padding-right:8px}
 .shop.lux .pv{background:radial-gradient(circle,#3a2a5a 0,#1a1438 70%)}
@@ -631,7 +632,7 @@ body.gated{overflow:hidden}
   <form class="frame settings" id="setF" hidden>
     <p class="onbk">처음 오셨군요, 반가워요</p>
     <h2>내 캐릭터 만들기</h2>
-    <p id="setMsg">처음 한 번만 정할 수 있어요. 나중에 이름과 성별은 다이아 상점, 머리는 꾸미기 상점에서 바꿔요.</p>
+    <p id="setMsg">처음 한 번만 정할 수 있어요. 나중에 이름과 성별은 상점의 소모품, 머리는 꾸미기에서 바꿔요.</p>
     <div class="gpick" role="radiogroup" aria-label="성별">
       <label><input type="radio" name="gd" value="m" id="gdm"><span><canvas id="pvm" width="20" height="28"></canvas>남자</span></label>
       <label><input type="radio" name="gd" value="f" id="gdf"><span><canvas id="pvf" width="20" height="28"></canvas>여자</span></label>
@@ -781,7 +782,7 @@ body.gated{overflow:hidden}
     <div class="stabs" role="tablist" aria-label="상점 종류">
       <button type="button" role="tab" id="tabG" aria-selected="true">생활</button>
       <button type="button" role="tab" id="tabK" aria-selected="false">꾸미기</button>
-      <button type="button" role="tab" id="tabD" aria-selected="false">다이아 상점</button>
+      <button type="button" role="tab" id="tabD" aria-selected="false">소모품</button>
     </div>
     <div id="paneG">
       <div class="bonus" id="bonusBox"></div>
@@ -789,17 +790,21 @@ body.gated{overflow:hidden}
       <div id="shop"></div>
     </div>
     <div id="paneK" hidden>
-      <p class="vnote">레벨이 오르면 새 옷, 모자, 머리가 열려요. 한 번 산 것은 언제든 다시 입을 수 있어요.</p>
-      <div class="dchips" id="kchips" role="tablist" aria-label="꾸미기 종류"><button type="button" role="tab" data-k="o" aria-selected="true">옷</button><button type="button" role="tab" data-k="t" aria-selected="false">모자</button><button type="button" role="tab" data-k="h" aria-selected="false">머리</button></div>
+      <p class="vnote">꾸미기는 모두 다이아로 사요. 한 번 산 것은 언제든 다시 쓰거나 끌 수 있어요.</p>
+      <div class="dchips" id="kchips" role="tablist" aria-label="꾸미기 종류"><button type="button" role="tab" data-k="o" aria-selected="true">옷</button><button type="button" role="tab" data-k="t" aria-selected="false">모자</button><button type="button" role="tab" data-k="h" aria-selected="false">머리</button><button type="button" role="tab" data-k="char" aria-selected="false">악세사리</button><button type="button" role="tab" data-k="out" aria-selected="false">바깥 풍경</button><button type="button" role="tab" data-k="room" aria-selected="false">집 안 장식</button><button type="button" role="tab" data-k="title" aria-selected="false">칭호</button></div>
       <div class="kgrp" data-k="o"><div id="oshop"></div></div>
       <div class="kgrp" data-k="t" hidden><div id="tshop"></div></div>
       <div class="kgrp" data-k="h" hidden><div id="hshop"></div></div>
+      <div class="kgrp" data-k="char" hidden><div id="dsx-char"></div></div>
+      <div class="kgrp" data-k="out" hidden><div id="dsx-out"></div></div>
+      <div class="kgrp" data-k="room" hidden><div id="dsx-room"></div></div>
+      <div class="kgrp" data-k="title" hidden><div id="dsx-title"></div></div>
     </div>
     <div id="paneD" hidden>
-      <p class="vnote">다이아로만 살 수 있는 특별한 물건이에요. 다이아는 꾸준함과 약간의 행운으로 모여요.</p>
+      <p class="vnote">쓰면 사라지는 물건이에요. 다이아로 사요.</p>
       <div id="dshop"></div>
-      <div class="howdia" id="howdia"></div>
     </div>
+    <div class="howdia" id="howdia" hidden></div>
   </div>
  </section>
 
@@ -1102,6 +1107,10 @@ var HATS=[
  {id:'t5',n:'페도라',d:'검은 띠를 두른 차콜 페도라',lv:28,p:14000,cur:'g',pal:{T:'#3a3a44',U:'#2a2a32',V:'#141418',W:'#d8a84a'},rows:{3:M10('.......kkk'),4:M10('......kTTk'),5:M10('.....kTTTT'),6:M10('.....kTTTT'),7:M10('.....kVVVW'),8:M10('...kkkkkkk'),9:M10('..kUUUUUUU'),10:M10('...kkkkkkk')}},
  {id:'t6',n:'레드카펫 와이드햇',d:'골드 밴드와 보석이 박힌 블랙 와이드햇',p:25,cur:'d',lux:1,pal:{T:'#18181e',U:'#0a0a10',V:'#d8a84a',W:'#ffffff'},rows:{3:M10('......kkkk'),4:M10('.....kTTTT'),5:M10('.....kTTTT'),6:M10('.....kTTTT'),7:'.....kVWVVVVVVVVk...',8:M10('..kkkkkkkk'),9:M10('kTTTTTTTTT'),10:M10('.kkkkkkkkk')},f:{n:'로열 다이아 티아라',d:'핑크 하트 다이아와 사파이어가 박힌 실버 티아라',pal:{T:'#eef2fa',U:'#b8c0d4',V:'#ff6aa8',W:'#ffd0e8',Z:'#5ab0ff'},rows:{"2":"........k..k........","3":".......kWkkVk.......","4":".......kVVVVk.......","5":"...k....kVVk....k...","6":"..kZk.kTTTTTTk.kZk..","7":"...kTTTTUTTUTTTTk..."}}}
 ];
+/* 꾸미기는 모두 다이아로, 레벨 제한 없이 */
+var LOOK_DIA={m1:2,m2:2,m3:2,m4:2,m5:2,f1:2,f2:2,f3:2,f4:2,f5:2,m6:8,f6:8,m9:10,f7:10,f8:12,m10:14,m7:16,f9:16,m8:20,f10:20,
+ o1:2,o8:3,o2:4,o9:5,o3:7,o11:9,o4:12,o5:22,o6:25,o10:35,o7:40,t1:3,t2:4,t3:7,t4:10,t5:14,t6:25};
+[HAIRS,OUTFITS,HATS].forEach(function(A){A.forEach(function(x){delete x.lv;if(LOOK_DIA[x.id]!=null){x.p=LOOK_DIA[x.id];x.cur='d'}else if(x.p>0&&x.cur!=='d'){x.p=Math.max(1,Math.round(x.p/1000));x.cur='d'}})});
 function hatOf(id){return HATS.filter(function(x){return x.id===id})[0]||null}
 function hatFor(h,g){return h&&g==='f'&&h.f?{id:h.id,lux:h.lux,pal:h.f.pal,rows:h.f.rows}:h}
 function tName(h,g){return g==='f'&&h.f?h.f.n:h.n}
@@ -1205,7 +1214,7 @@ var DSHOP=[
  {k:'s_case',g:'title',n:'서류가방',p:0,desc:'한정 문양 · 업적 「일하기 200시간」 보상이에요.',prize:true},
  {k:'s_legend',g:'title',n:'전설',p:0,desc:'한정 문양 · 업적 「Lv.50」 보상이에요.',prize:true},
  {k:'s_home',g:'title',n:'드림하우스',p:0,desc:'한정 문양 · 업적 「생활 올 마스터」 보상이에요.',prize:true}];
-var DGROUPS=[['use','소모품 · 쓰면 사라져요'],['char','캐릭터 장식'],['out','바깥 풍경'],['room','집 안 장식'],['title','칭호 · 문구는 직접 쓰고 문양을 골라요']];
+var DGROUPS=[['use','소모품 · 쓰면 사라져요'],['char','악세사리'],['out','바깥 풍경'],['room','집 안 장식'],['title','칭호 · 문구는 직접 쓰고 문양을 골라요']];
 var TSTY={s_basic:{bg:'#24264a',fg:'#ffd84a',bd:'#ffd84a'},s_ribbon:{bg:'#ffd0e0',fg:'#a8305a',bd:'#ff7aa8',m:['a.....a','aa...aa','aaabaaa','.abbba.','aaabaaa','aa...aa','a.....a'],p:{a:'#ff7aa8',b:'#c83a6a'}},
  s_leaf:{bg:'#d8f5c8',fg:'#2f6a2a',bd:'#5fc46a',m:['....aa.','...aaa.','..aaba.','.aaba..','.aba...','.b.....','b......'],p:{a:'#5fc46a',b:'#2f7a3c'}},
  s_heart:{bg:'#ffe0e4',fg:'#b02a3a',bd:'#e0453a',m:['.aa.aa.','abaaaaa','aaaaaaa','.aaaaa.','..aaa..','...a...','.......'],p:{a:'#e0453a',b:'#ffb0b8'}},
@@ -1447,6 +1456,8 @@ function normalize(){
  if(S.work&&S.work.awayAt&&Date.now()<S.work.start+WORK_MS+600000){/* counted in awayBack on first check */}
  if(!S.roomV){var RMV={bunting:9,mobile:12,stars:22,disco:22},rf3=0;for(var rk in RMV)if(S.own&&S.own[rk]){rf3+=RMV[rk];delete S.own[rk];if(S.wear)delete S.wear[rk]}if(rf3){S.dia=(S.dia|0)+rf3;pendingNote=(pendingNote?pendingNote+' · ':'')+'없어진 집 안 장식 값 다이아 '+rf3+'개를 돌려드렸어요'}S.roomV=1}
  if(!S.pcV){if(S.partner){var pp=S.partner;pp.ownO=pp.ownO||{};pp.ownT=pp.ownT||{};if(pp.outfit&&S.ownO&&S.ownO[pp.outfit])pp.ownO[pp.outfit]=1;if(pp.hat&&S.ownT&&S.ownT[pp.hat])pp.ownT[pp.hat]=1}S.pcV=1}
+ if(!S.wdia||typeof S.wdia!=='object')S.wdia={};var wdk=Object.keys(S.wdia).sort(function(a,b){return parseKey(a)-parseKey(b)});while(wdk.length>12)delete S.wdia[wdk.shift()];
+ if(S.lookV&&!S.lookV2&&S.setDone){pendingNote=(pendingNote?pendingNote+' · ':'')+'이제 옷·머리·모자는 모두 다이아로 사요. 레벨 제한도 없어졌어요. 이미 가진 건 그대로예요';}S.lookV2=1;
  if(!S.lookV){var rf2=0;if(S.ownH&&S.ownH.m8)rf2+=25;if(S.ownH&&S.ownH.f10)rf2+=25;if(S.ownT&&S.ownT.t5)rf2+=15;if(S.partner&&S.partner.ownH){if(S.partner.ownH.m8)rf2+=25;if(S.partner.ownH.f10)rf2+=25}if(rf2){S.dia=(S.dia|0)+rf2;pendingNote=(pendingNote?pendingNote+' · ':'')+'머리·모자가 골드 상품으로 바뀌어서 쓴 다이아 '+rf2+'개를 돌려드렸어요 (물건은 그대로 가지고 있어요)'}S.lookV=1}
  if(!S.ttV){var OLDT={t_dawn:['새벽형 인간',5],t_fit:['운동 중독',5],t_book:['책벌레',5],t_roman:['낭만러',5],t_saver:['짠테크 고수',5],t_god:['갓생 인증',8],t_rich:['골드 부자',8],t_icon:['꾸준함의 아이콘',12],t_lucky:['행운의 주인공',0,'s_clover'],t_100d:['백일의 기적',0,'s_laurel'],t_365:['365일 루틴러',0,'s_dia'],t_note:['기록하는 사람',0,'s_quill'],t_cheer:['응원 요정',0,'s_cheer'],t_work:['프로 일잘러',0,'s_case'],t_legend:['전설의 갓생러',0,'s_legend'],t_life:['인생 완성',0,'s_home']};var rf=0;
    for(var ok in OLDT){if(S.own&&S.own[ok]){if(OLDT[ok][1])rf+=OLDT[ok][1];if(OLDT[ok][2])S.own[OLDT[ok][2]]=1;delete S.own[ok]}}
@@ -2301,7 +2312,7 @@ document.querySelectorAll('#pchips button').forEach(function(b){b.addEventListen
 var kGroup='o';function setKGroup(k){kGroup=k;document.querySelectorAll('#kchips button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.k===k)});document.querySelectorAll('#paneK .kgrp').forEach(function(g){g.hidden=g.dataset.k!==k})}
 document.querySelectorAll('#kchips button').forEach(function(b){b.addEventListener('click',function(){setKGroup(b.dataset.k)})});
 function openLookShop(){go('shop');setTimeout(function(){setTab('K');setKGroup('h');var e=document.getElementById('paneK');if(e)e.scrollIntoView({block:'start'})},30)}
-function setTab(x){shopTab=x;['G','K','D'].forEach(function(k){document.getElementById('pane'+k).hidden=x!==k;document.getElementById('tab'+k).setAttribute('aria-selected',x===k)})}
+function setTab(x){shopTab=x;['G','K','D'].forEach(function(k){document.getElementById('pane'+k).hidden=x!==k;document.getElementById('tab'+k).setAttribute('aria-selected',x===k)});document.getElementById('howdia').hidden=x==='G'}
 document.getElementById('tabK').addEventListener('click',function(){setTab('K')});
 document.getElementById('tabG').addEventListener('click',function(){setTab('G')});
 document.getElementById('tabD').addEventListener('click',function(){setTab('D')});
@@ -2357,13 +2368,13 @@ function dPreview(k){var cv=document.createElement('canvas'),c,it=DSHOP.filter(f
     else{var a={};a[k]=1;drawCharAcc(c,stageIdx(info(S.xp).lv),3,8,{g:S.gender,acc:a,look:{g:myG(),hair:S.hair,outfit:S.outfit,hat:S.hat}})}}
   return cv}
 var dGroup='char',RENAME_V='';
-function renderDShop(){var ds=document.getElementById('dshop');ds.innerHTML='';
-  var ch=document.createElement('div');ch.className='dchips';ch.setAttribute('role','tablist');DGROUPS.forEach(function(gr){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',dGroup===gr[0]);b.textContent=gr[1].split(' · ')[0];b.addEventListener('click',function(){dGroup=gr[0];renderDShop()});ch.appendChild(b)});ds.appendChild(ch);
+function renderDShop(){renderDGroup(document.getElementById('dshop'),'use');['char','out','room','title'].forEach(function(g){var el=document.getElementById('dsx-'+g);if(el)renderDGroup(el,g)})}
+function renderDGroup(ds,dGroup){ds.innerHTML='';
   if(dGroup==='title'){var te=document.createElement('div');te.className='tedit';var tl=document.createElement('label');tl.textContent='내 칭호 문구 · 최대 8자';tl.htmlFor='ttIn';te.appendChild(tl);var tr=document.createElement('div');tr.className='namef';var ti=document.createElement('input');ti.id='ttIn';ti.maxLength=8;ti.placeholder='예: 낭만술사';ti.value=S.ttext||'';tr.appendChild(ti);var tb2=document.createElement('button');tb2.type='button';tb2.className='btn';tb2.textContent='저장';tr.appendChild(tb2);te.appendChild(tr);
     var pvw=document.createElement('div');pvw.className='tprev';var pvl=document.createElement('span');pvl.textContent='미리보기';pvw.appendChild(pvl);var pvb=document.createElement('span');pvw.appendChild(pvb);te.appendChild(pvw);
     var upd=function(){pvb.innerHTML='';var v=cleanT(ti.value);if(v)pvb.appendChild(tBadge(myStyle(),v));else{pvb.textContent='문구를 비우면 레벨 칭호('+STAGES[stageIdx(info(S.xp).lv)].name+')가 보여요';pvb.className='note2'}};ti.addEventListener('input',upd);upd();
     var sv=function(){S.ttext=cleanT(ti.value);save();render();toast(S.ttext?'칭호를 「'+S.ttext+'」로 바꿨어요':'칭호 문구를 지웠어요')};tb2.addEventListener('click',sv);ti.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sv()}});ds.appendChild(te)}
-  DGROUPS.filter(function(gr){return gr[0]===dGroup}).forEach(function(gr,gi){var h3=document.createElement('h3');h3.className='sub';h3.textContent=gr[1];ds.appendChild(h3);
+  DGROUPS.filter(function(gr){return gr[0]===dGroup}).forEach(function(gr,gi){if(gr[0]==='title'){var h3=document.createElement('h3');h3.className='sub';h3.textContent=gr[1];ds.appendChild(h3)}
   DSHOP.filter(function(x){return x.g===gr[0]&&(!x.prize||S.own[x.k]||x.g==='title')}).forEach(function(it){var div=document.createElement('div');div.className='shop';var pv=document.createElement('div');pv.className='pv';pv.appendChild(dPreview(it.k));div.appendChild(pv);
     var tx=document.createElement('div');tx.className='t';var b=document.createElement('b');b.textContent=it.n;tx.appendChild(b);var sp=document.createElement('span');sp.textContent=it.desc;tx.appendChild(sp);tx.appendChild(document.createElement('br'));
     if(it.k==='rename'){var ri=document.createElement('input');ri.className='rnin';ri.maxLength=10;ri.placeholder='새 이름 (지금: '+S.name+')';ri.setAttribute('aria-label','새 캐릭터 이름');ri.value=RENAME_V||'';ri.addEventListener('input',function(){RENAME_V=ri.value});tx.appendChild(ri)}
@@ -2383,6 +2394,7 @@ function renderDShop(){var ds=document.getElementById('dshop');ds.innerHTML='';
   ms.forEach(function(m){row('연속 '+m+'일 모든 퀘스트 완료','+'+STREAK_DIA[m],S.dsc>=m)});
   row('그 뒤로 연속 30일마다','+10',false);
   row('5레벨마다 (다음: Lv.'+nextL+')','+5',false);
+  row('이번 주 퀘스트 모두 끝내기 (주 1번)','+1',!!(S.wdia&&S.wdia[weekKey()]));
   row('출석 7일째 · 성장 마을 공동 목표','+1',false);
   row('행운 복권 (확률, 하루 3장)','최대 +10',false);
   row('업적 도감 보상','+1~15',false);
@@ -2451,7 +2463,7 @@ function render(){try{bgmUpdate()}catch(e){}
   renderCal();drawScene();updateTiles()}
 
 function ownBag(kind){return kind==='o'?S.ownO:kind==='t'?S.ownT:S.ownH}
-var BASIC_HAIR_P=1000;
+var BASIC_HAIR_P=2;
 function lookP(kind,it){return it.p||(kind==='h'?BASIC_HAIR_P:0)}
 function ownedLook(kind,it){if(kind==='h')return!!S.ownH[it.id];return!it.p||!!ownBag(kind)[it.id]}
 function renderHairPick(){var box=document.getElementById('hairPick'),note=document.getElementById('hairNote');box.innerHTML='';
@@ -2466,9 +2478,9 @@ function buyLook(kind,id){var list=kind==='o'?OUTFITS:kind==='t'?HATS:HAIRS,it=l
   if(kind==='o')S.outfit=id;else if(kind==='t')S.hat=id;else S.hair=id;banner((kind==='o'?oName(it):kind==='t'?tName(it,myG()):it.n)+' 장만!','바로 '+(kind==='o'?'입었어요':kind==='t'?'썼어요':'바꿨어요'));save();render()}
 function wearLook(kind,id){if(kind==='o')S.outfit=id;else if(kind==='t')S.hat=S.hat===id?'':id;else S.hair=id;save();render();toast(kind==='o'?'옷을 갈아입었어요':kind==='t'?(S.hat?'모자를 썼어요':'모자를 벗었어요'):'머리를 바꿨어요')}
 function lookRow(kind,it){var own=ownedLook(kind,it),g=myG(),on=kind==='o'?S.outfit===it.id:kind==='t'?S.hat===it.id:hairOf(S.hair,g).id===it.id,lv=info(S.xp).lv,lock=!own&&it.lv&&lv<it.lv,bal=it.cur==='d'?S.dia:S.gold;
-  var div=document.createElement('div');div.className='shop'+(it.lux?' lux':'');var pv=document.createElement('div');pv.className='pv';var cv=document.createElement('canvas');cv.width=22;cv.height=30;cv.style.width='44px';
+  var div=document.createElement('div');div.className='shop';var pv=document.createElement('div');pv.className='pv';var cv=document.createElement('canvas');cv.width=22;cv.height=30;cv.style.width='44px';
   var lk0={g:g,hair:kind==='h'?it.id:S.hair,outfit:kind==='o'?it.id:S.outfit,hat:kind==='t'?it.id:kind==='h'?'':S.hat};drawPerson(cv.getContext('2d'),lk0,1,2);luxSpark(cv.getContext('2d'),lk0,1,2);pv.appendChild(cv);div.appendChild(pv);
-  var tx=document.createElement('div');tx.className='t';var b=document.createElement('b');b.textContent=kind==='o'?oName(it):kind==='t'?tName(it,g):it.n;tx.appendChild(b);if(it.lux){var lb0=document.createElement('span');lb0.className='luxtag';lb0.textContent='✦ 셀럽 한정 · 다이아 전용';tx.appendChild(lb0)}var dtx=kind==='o'?oDesc(it):kind==='t'?tDesc(it,g):it.d;if(dtx){var ds=document.createElement('span');ds.textContent=dtx;tx.appendChild(ds);tx.appendChild(document.createElement('br'))}
+  var tx=document.createElement('div');tx.className='t';var b=document.createElement('b');b.textContent=kind==='o'?oName(it):kind==='t'?tName(it,g):it.n;tx.appendChild(b);var dtx=kind==='o'?oDesc(it):kind==='t'?tDesc(it,g):it.d;if(dtx){var ds=document.createElement('span');ds.textContent=dtx;tx.appendChild(ds);tx.appendChild(document.createElement('br'))}
   var pr=document.createElement('span');if(own){pr.className='own';pr.textContent=on?(kind==='o'?'입는 중':kind==='t'?'쓰는 중':'하는 중'):'보유 중'}else{pr.className='price'+(it.cur==='d'?' d':'');pr.textContent=(lock?'Lv.'+it.lv+'에 열려요 · ':'')+fmtBig(lookP(kind,it))+(it.cur==='d'?' 다이아':' G')}tx.appendChild(pr);div.appendChild(tx);
   var bt=document.createElement('button');bt.type='button';
   if(own){bt.className='btn ghost';bt.textContent=kind==='t'?(on?'벗기':'쓰기'):on?(kind==='o'?'입는 중':'하는 중'):(kind==='o'?'입기':'바꾸기');bt.disabled=on&&kind!=='t';bt.addEventListener('click',function(){wearLook(kind,it.id)})}
@@ -2550,7 +2562,7 @@ function renderWeekly(){var d=wdone(),W=S.weekly,l=document.getElementById('wlis
   var cap=wslots(),full=W.length>=cap,wn=document.getElementById('wn');wn.disabled=full;document.getElementById('waddBtn').disabled=full;wn.placeholder=full?'지금은 주간 퀘스트 '+cap+'개까지예요':'이번 주에 한 번 해낼 일 (예: 대청소)';var nx=wnext(),wsn=document.getElementById('wslotNote');if(wsn)wsn.textContent='주간 퀘스트 칸 '+Math.min(W.length,cap)+' / '+cap+(nx?' · Lv.'+nx[0]+'에 칸이 하나 늘어요':' · 모든 칸이 열렸어요')}
 function wtoggle(id){var d=wdone(),before=info(S.xp).lv;
   if(d[id]){var w=d[id];delete d[id];S.cnt.week=Math.max(0,(S.cnt.week|0)-1);S.xp=Math.max(0,S.xp-w.xp);S.gold=Math.max(0,S.gold-w.gold);if(w.love)loveAdd(-w.love)}
-  else{var w=wReward();w.love=S.partner?3:0;d[id]=w;S.cnt.week=(S.cnt.week|0)+1;S.xp+=w.xp;S.gold+=w.gold;if(w.love)loveAdd(w.love);toast('주간 퀘스트 완료! +'+w.xp+' 경험치  +'+w.gold+' 골드')}
+  else{var w=wReward();w.love=S.partner?3:0;d[id]=w;S.cnt.week=(S.cnt.week|0)+1;S.xp+=w.xp;S.gold+=w.gold;if(w.love)loveAdd(w.love);var wk=weekKey();if(!S.wdia)S.wdia={};var allW=S.weekly.length>0&&S.weekly.every(function(x){return d[x.id]});if(allW&&!S.wdia[wk]){S.wdia[wk]=1;S.dia+=1;toast('이번 주 퀘스트를 모두 끝냈어요! +'+w.xp+' 경험치  +'+w.gold+' 골드  +1 다이아')}else toast('주간 퀘스트 완료! +'+w.xp+' 경험치  +'+w.gold+' 골드')}
   levelCheck(before);save();render()}
 var AC=null,WL=null;
 var MG=null,AU=false;
@@ -2768,7 +2780,7 @@ function syncNow(){if(!DB||!UID)return;if(syncing){syncAgain=true;return}syncing
   job.catch(function(e){if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}}).then(function(){syncing=false;if(syncAgain){syncAgain=false;syncNow()}})}
 function joinVillage(){
   if(S.trial){toast('체험 모드에서는 마을에 집을 지을 수 없어요. 원래대로 돌린 뒤에 지어 주세요.');return}
-  if(!S.name||S.name==='나'){if(S.setDone){toast('다이아 상점의 이름 바꾸기권으로 이름을 정해 주세요');go('shop');return}openSet(true);document.getElementById('setMsg').textContent='마을에 들어가기 전에 주민들이 알아볼 이름을 정해 주세요.';document.getElementById('setF').scrollIntoView({block:'nearest'});document.getElementById('rn').focus();return}
+  if(!S.name||S.name==='나'){if(S.setDone){toast('상점 소모품의 이름 바꾸기권으로 이름을 정해 주세요');go('shop');return}openSet(true);document.getElementById('setMsg').textContent='마을에 들어가기 전에 주민들이 알아볼 이름을 정해 주세요.';document.getElementById('setF').scrollIntoView({block:'nearest'});document.getElementById('rn').focus();return}
   joined=true;DB.doc('village/'+UID).set(summary()).then(function(){toast('마을에 내 집을 지었어요');renderVillage()},function(e){joined=false;if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}else toast('지금은 마을에 연결할 수 없어요. 잠시 뒤 다시 눌러 주세요.')})}
 function leaveVillage(b){if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 나갈까요? 한 번 더';setTimeout(function(){b.dataset.c='';b.textContent='마을에서 나가기'},3000);return}
   joined=false;DB.doc('village/'+UID).delete().then(function(){toast('마을에서 내 집을 치웠어요');renderVillage()},function(){joined=true;toast('지금은 나갈 수 없어요. 잠시 뒤 다시 해 주세요.')})}
@@ -2957,7 +2969,7 @@ document.getElementById('lvSetBtn').addEventListener('click',function(){location
 document.getElementById('doorBtn').addEventListener('click',function(){goPlace(nextPlace())});document.getElementById('doorBtn2').addEventListener('click',function(){var a=altPlace();if(a)goPlace(a)});
 function openSet(first){if(S.setDone)return;var f=document.getElementById('setF');f.hidden=false;document.getElementById('rn').value=S.name==='나'?'':S.name;
   document.getElementById('gd'+(S.gender||'m')).checked=!!S.gender;
-  document.getElementById('setMsg').textContent='처음 한 번만 정할 수 있어요. 나중에 이름과 성별은 다이아 상점, 머리는 꾸미기 상점에서 바꿔요.'}
+  document.getElementById('setMsg').textContent='처음 한 번만 정할 수 있어요. 나중에 이름과 성별은 상점의 소모품, 머리는 꾸미기에서 바꿔요.'}
 document.querySelectorAll('input[name="gd"]').forEach(function(r){r.addEventListener('change',function(){S.gender=this.value;S.hair=this.value==='f'?'f1':'m1';save();render()})});
 document.getElementById('setF').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('rn').value.trim();if(!v){toast('캐릭터 이름을 써 주세요');document.getElementById('rn').focus();return}if(!S.gender){toast('성별을 골라 주세요');return}S.name=v;S.hair=hairOf(S.hair,S.gender).id;S.ownH[S.hair]=1;S.setDone=1;save();this.hidden=true;render();try{window.scrollTo(0,0)}catch(e){}toast('캐릭터를 만들었어요! 반가워요, '+S.name);showAtt()});
 function exportCode(){var src=S.trial&&S.trialBak?S.trialBak:S;return 'NJS1:'+btoa(unescape(encodeURIComponent(JSON.stringify(src))))}
