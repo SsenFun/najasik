@@ -911,6 +911,7 @@ body.gated{overflow:hidden}
       <div class="lovepv"><canvas id="lvPrev" width="20" height="28"></canvas></div>
       <div id="crStart">
         <p class="vnote" id="lvIntro"></p>
+        <p class="need crgone" id="crGone" hidden></p>
         <form class="namef" id="meetF">
           <input id="pn" maxlength="10" placeholder="이름 (최대 10자)" aria-label="마음에 둔 사람 이름">
           <button class="btn" type="submit" id="meetBtn">썸 시작</button>
@@ -1399,8 +1400,8 @@ function crStage(a){var i=0;CR_STAGE.forEach(function(s,j){if(a>=s[0])i=j});retu
 function giftCost(){return Math.round(80*mult(info(S.xp).lv)/10)*10}
 function crAdd(n,msg){var c=S.crush;c.aff=Math.max(0,Math.min(100,(c.aff|0)+n));c.last=today();if(msg)crMsg=msg}
 var crMsg='';
-function crChance(){var c=S.crush,a=c.aff|0,ht=hapTier(hapNow());return Math.min(100,Math.max(0,a-10+(ht>=2?10:0)+(ht===3?5:0)))}
-function crDateChance(){var a=S.crush.aff|0;return Math.min(90,35+Math.round(a/2)+(hapTier(hapNow())>=2?10:0))}
+function crChance(){var c=S.crush,a=c.aff|0,ht=hapTier(hapNow());return Math.min(80,Math.max(0,a-40+(ht>=2?10:0)+(ht===3?10:0)))}
+function crDateChance(){var a=S.crush.aff|0;return Math.min(90,25+Math.round(a/3)+(hapTier(hapNow())>=2?10:0))}
 function crAct(k){var c=crS(),A=c.acts;if(A[k])return;var nm=c.name;
   if(k==='hi'){A.hi=1;crAdd(3,nm+': “'+pickL()+'”')}
   else if(k==='gift'){var g=giftCost();if(S.gold<g)return;S.gold-=g;A.gift=1;crAdd(5,nm+'에게 작은 선물을 줬어요. 호감 +5')}
@@ -1410,17 +1411,18 @@ function crAct(k){var c=crS(),A=c.acts;if(A[k])return;var nm=c.name;
 function pickL(){var c=S.crush,arr=CR_LINES[crStage(c.aff|0)];return arr[(new Date().getDate()+(c.name.length))%arr.length]}
 function crConfess(){var c=crS();if((c.aff|0)<80||c.acts.conf)return;c.acts.conf=1;var nm=c.name;
   if(Math.random()*100<crChance()){S.partner={name:nm,since:today(),love:60};S.crush=null;banner('고백 성공!',josa(nm,'와','과')+' 사귀기 시작했어요');hapAdd(10);toast('행복도 +10')}
-  else{c.aff=Math.max(0,(c.aff|0)-15);crMsg=nm+': “조금만 더 시간을 줄래…?” 호감 -15 · 내일 다시 마음을 전해 봐요'}
+  else{c.fails=(c.fails|0)+1;if(c.fails>=2){S.crush=null;S.crGone={name:nm,date:today()};crMsg='';banner('고백 실패…',nm+': “우린 친구로 지내는 게 좋겠어…”');toast('내일부터 새로운 사람을 만날 수 있어요')}
+    else{c.aff=Math.max(0,(c.aff|0)-15);crMsg=nm+': “조금만 더 시간을 줄래…?” 호감 -15 · 남은 기회 1번'}}
   save();render()}
-function renderCrush(){var st=document.getElementById('crStart'),on=document.getElementById('crOn');var c=S.crush;st.hidden=!!c;on.hidden=!c;if(!c)return;crS();
+function renderCrush(){var st=document.getElementById('crStart'),on=document.getElementById('crOn');var c=S.crush;st.hidden=!!c;on.hidden=!c;var gn=document.getElementById('crGone'),gone=S.crGone&&S.crGone.date===today();gn.hidden=!gone;if(gone)gn.textContent=S.crGone.name+josa(S.crGone.name,'와','과').slice(S.crGone.name.length)+'는 친구로 남기로 했어요. 오늘은 마음을 추스르고, 내일 새로운 사람을 만나 봐요.';document.getElementById('meetBtn').disabled=!!gone;document.getElementById('pn').disabled=!!gone;if(!c)return;crS();
   var a=c.aff|0,si=crStage(a),A=c.acts;document.getElementById('lvSince').textContent=c.name+' · '+CR_STAGE[si][1];
   document.getElementById('crLine').textContent=crMsg||(c.name+': “'+pickL()+'”');document.getElementById('crBar').style.width=a+'%';document.getElementById('crVal').textContent=a;
   document.getElementById('crStage').textContent=CR_STAGE[si][1]+' · '+CR_STAGE[si][2];
   var box=document.getElementById('crActs');box.innerHTML='';var g=giftCost();
   [['hi','안부 인사','무료','호감 +3',''],['gift','작은 선물',g+'G','호감 +5',S.gold<g?'골드가 모자라요':''],['date','데이트 신청','성공 확률 '+crDateChance()+'%','성공하면 호감 +8',a<20?'호감 20부터':''],['sur','깜짝 이벤트','다이아 2','호감 +10',S.dia<2?'다이아가 모자라요':'']].forEach(function(x){var b=document.createElement('button');b.type='button';var did=!!A[x[0]];b.disabled=did||!!x[4];if(did)b.className='did';
     var bb=document.createElement('b');bb.textContent=x[1];b.appendChild(bb);var s1=document.createElement('span');s1.textContent=x[2];b.appendChild(s1);var em=document.createElement('em');em.textContent=did?'오늘 했어요 ✓':(x[4]||x[3]);b.appendChild(em);b.addEventListener('click',function(){crAct(x[0])});box.appendChild(b)});
-  var cb=document.getElementById('crConf'),cn=document.getElementById('crNote');cb.disabled=a<80||!!A.conf;cb.textContent=a>=80?'고백하기 · 성공 확률 '+crChance()+'%':'고백하기 · 호감 80부터';
-  cn.textContent=A.conf?'오늘은 마음을 전했어요. 내일 다시 해 봐요.':a<80?'매일 구애하면 호감이 쌓여요. 하루를 건너뛰면 호감이 4씩 줄어요.':'행복도가 높을수록 고백 성공 확률이 올라가요. 실패해도 호감이 조금 줄 뿐이에요.'}
+  var cb=document.getElementById('crConf'),cn=document.getElementById('crNote');cb.disabled=a<80||!!A.conf;cb.textContent=a>=80?'고백하기 · 성공 확률 '+crChance()+'%':'고백하기 · 호감 80부터';var lf=2-(c.fails|0);cb.textContent+=' · 남은 기회 '+lf+'번';
+  cn.textContent=A.conf?'오늘은 마음을 전했어요. 내일 다시 해 봐요.':a<80?'매일 구애하면 호감이 쌓여요. 하루를 건너뛰면 호감이 6씩 줄어요.':'행복도가 높을수록 고백 성공 확률이 올라가요. 고백 기회는 2번뿐이에요. 두 번 거절당하면 친구로 남고 처음부터 다시 시작해요.'}
 var PARTNER_PAL={f:{c:'#f2a0b0',d:'#c8607a',p:'#3a4a6b',b:'#f0f0f4',x:'#f2a0b0'},m:{c:'#7aa8e0',d:'#3a5f9a',p:'#3a3a5a',b:'#3b2a20',x:'#2c3a8c'}};
 var LOVE_LINES=['오늘도 너무 무리하지 마','네가 꾸준한 게 제일 멋져','오늘 하루도 고생 많았어','작은 것부터 하나씩 해보자','네 덕분에 나도 힘이 나','물 마시는 거 잊지 마','이번 주도 같이 힘내자','오늘은 일찍 자자, 내일도 있으니까'],SAD_LINES=['요즘 좀 바빠 보여서 서운해','내일은 같이 해볼까?','기다리고 있을게'];
 function josa(w,a,b){var c=w.charCodeAt(w.length-1);if(c<0xAC00||c>0xD7A3)return w+a;return w+((c-0xAC00)%28?b:a)}
@@ -1501,7 +1503,7 @@ function rollover(){if(S.date===today())return false;if(S.date){if(!S.hist[S.dat
   var gap=Math.max(1,Math.round((parseKey(today())-parseKey(S.date))/864e5)),missed=(S.allDone||reqOn(S.date)===0?0:1);for(var gd=1;gd<gap;gd++){var gk=parseKey(S.date);gk.setDate(gk.getDate()+gd);if(reqOn(keyOf(gk))>0)missed++}
   var prevSt=S.streak,prevDsc=S.dsc,broke=false;if(missed>0&&S.streak>0){if(S.shield>=missed){S.shield-=missed;pendingNote='연속 보호권 '+missed+'장을 써서 '+S.streak+'일 연속 기록을 지켰어요'}else{S.streak=0;S.dsc=0;broke=true}}
   if(missed>0&&(broke||prevSt===0)){S.back={date:today(),missed:missed,prev:broke?prevSt:0,prevDsc:broke?prevDsc:0,can:broke&&missed===1&&prevSt>0,got:{}}}
-  if(S.crush&&S.crush.last){var cg=Math.round((parseKey(today())-parseKey(S.crush.last))/864e5)-1;if(cg>0){S.crush.aff=Math.max(0,(S.crush.aff|0)-4*cg);pendingNote=(pendingNote?pendingNote+' · ':'')+S.crush.name+'의 호감이 '+(4*cg)+' 줄었어요'}}
+  if(S.crush&&S.crush.last){var cg=Math.round((parseKey(today())-parseKey(S.crush.last))/864e5)-1;if(cg>0){S.crush.aff=Math.max(0,(S.crush.aff|0)-6*cg);pendingNote=(pendingNote?pendingNote+' · ':'')+S.crush.name+'의 호감이 '+(6*cg)+' 줄었어요'}}
   if(S.partner&&missed>0){loveAdd(-10*missed);pendingNote=(pendingNote?pendingNote+' · ':'')+S.partner.name+'의 애정도가 '+(10*missed)+' 줄었어요'}
   var hb=hapNow(),noQ=Object.keys(S.done||{}).length===0,dh=-3*gap-(noQ?5:0)-5*(gap-1)+comfort()+(S.partner&&(S.partner.love|0)>=70?2:0);hapAdd(dh);var hd=hapNow()-hb;if(hd)pendingNote=(pendingNote?pendingNote+' · ':'')+'행복도 '+(hd>0?'+':'')+hd+' (집과 반려동물이 채워준 만큼 포함)'}var it0=bankInt();if(it0>0){S.gold+=it0;S.cnt.intSum=(S.cnt.intSum|0)+it0;S.intLast={date:today(),g:it0};pendingNote=(pendingNote?pendingNote+' · ':'')+BANK[S.bank].n+' 이자 +'+it0+' G'}S.date=today();S.done={};S.allDone=false;S.doneAt=0;if(!S.mlv)S.mlv={};if(!S.mlv[ymNow()])S.mlv[ymNow()]=info(S.xp).lv;record();return true}
 function save(){S.updated=Date.now();if(S&&S.cnt&&(S.gold|0)>(S.cnt.goldMax|0))S.cnt.goldMax=S.gold|0;try{if(S.hist)record();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}scheduleSync()}
@@ -2738,7 +2740,7 @@ function renderLove(){var no=document.getElementById('loveNo'),yes=document.getE
   if(!S.gender){ng.hidden=false;document.getElementById('lvSince').textContent='';return}
   var pg=partnerG(),si=stageIdx(info(S.xp).lv);
   if(!S.partner){no.hidden=false;var c=document.getElementById('lvPrev').getContext('2d');c.clearRect(0,0,20,28);drawPerson(c,partnerLookG(pg),0,0,{pal:PARTNER_PAL[pg]});
-    document.getElementById('lvIntro').textContent='마음에 드는 '+(pg==='f'?'여자':'남자')+'가 생겼어요! 이름을 지어 주고 매일 조금씩 다가가 보세요. 호감이 80을 넘으면 고백할 수 있어요.';fillPerks('lvPerks');document.getElementById('lvSince').textContent='';renderCrush();return}
+    document.getElementById('lvIntro').textContent='마음에 드는 '+(pg==='f'?'여자':'남자')+'가 생겼어요! 이름을 지어 주고 매일 조금씩 다가가 보세요. 호감이 80을 넘으면 고백할 수 있어요. 단, 고백 기회는 2번뿐이에요.';fillPerks('lvPerks');document.getElementById('lvSince').textContent='';renderCrush();return}
   yes.hidden=false;var p=S.partner,c2=document.getElementById('lvCouple').getContext('2d');c2.clearRect(0,0,44,34);drawCharAcc(c2,si,0,5,{g:S.gender,acc:myAcc()});var pl2=partnerLook();drawPerson(c2,pl2,22,5,{pal:pPal(pl2)});drawMap(c2,HEART,{a:'#ff7a8a',b:'#ffc4d0'},19,4);
   var days=Math.round((parseKey(today())-parseKey(p.since))/864e5)+1;document.getElementById('lvSince').textContent=p.name+' · 사귄 지 '+days+'일';
   document.getElementById('lvLine').textContent='“'+loveLine()+'”';document.getElementById('lvBar').style.width=(p.love|0)+'%';document.getElementById('lvVal').textContent=(p.love|0);
@@ -3001,7 +3003,7 @@ document.getElementById('wlist').addEventListener('click',function(e){var tg=e.t
 document.getElementById('waddf').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('wn').value.trim();if(!n){toast('주간 퀘스트 이름을 입력해 주세요');return}if(S.weekly.length>=wslots()){toast('지금 레벨에선 주간 퀘스트를 '+wslots()+'개까지 둘 수 있어요');return}S.weekly.push({id:++S.wseq,n:n});document.getElementById('wn').value='';save();render();toast('주간 퀘스트를 추가했어요')});
 document.getElementById('wkStart').addEventListener('click',startWork);
 document.getElementById('wkQuit').addEventListener('click',function(){var b=this;if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 그만둘까요? 급여 없음';setTimeout(function(){b.dataset.c='';b.textContent='그만두기'},3000);return}b.dataset.c='';b.textContent='그만두기';S.work=null;releaseWake();save();render();toast('일을 그만뒀어요. 이번 시간 급여는 없어요')});
-document.getElementById('meetF').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('pn').value.trim().slice(0,10);if(!n){toast('이름을 지어 주세요');return}if(!S.gender)return;S.crush={name:n,aff:0,last:today(),acts:{date:today()}};crMsg='';document.getElementById('pn').value='';toast(josa(n,'와','과')+' 썸이 시작됐어요');save();render()});
+document.getElementById('meetF').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('pn').value.trim().slice(0,10);if(!n){toast('이름을 지어 주세요');return}if(!S.gender)return;if(S.crGone&&S.crGone.date===today()){toast('오늘은 마음을 추스르는 날이에요. 내일 새로운 사람을 만나 봐요');return}S.crush={name:n,aff:0,last:today(),acts:{date:today()}};crMsg='';document.getElementById('pn').value='';toast(josa(n,'와','과')+' 썸이 시작됐어요');save();render()});
 document.getElementById('crConf').addEventListener('click',crConfess);
 document.getElementById('crGiveup').addEventListener('click',function(){var b=this;if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 그만할까요? 호감이 사라져요';setTimeout(function(){b.dataset.c='';b.textContent='다른 사람 만나기'},3500);return}S.crush=null;crMsg='';b.dataset.c='';b.textContent='다른 사람 만나기';save();render()});
 document.getElementById('breakBtn').addEventListener('click',function(){var b=this;if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 헤어질까요? 처음부터 다시 구애해야 해요';setTimeout(function(){b.dataset.c='';b.textContent='헤어지기'},3500);return}var nm=S.partner?S.partner.name:'';S.partner=null;b.dataset.c='';b.textContent='헤어지기';save();render();toast(josa(nm,'와','과')+' 헤어졌어요')});
