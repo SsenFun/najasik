@@ -468,6 +468,7 @@ h3.sub.sp{margin-top:18px}
 /* village */
 .vnote{margin:-4px 0 12px;color:var(--mute)}
 .vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vgrid .home-card.cheering{grid-column:1/-1}
 .home-card{background:var(--panel-lo);display:flex;flex-direction:column;min-width:0}
 .home-card canvas{width:100%;height:auto}
 .home-card .hc{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -495,9 +496,10 @@ h3.sub.sp{margin-top:18px}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{font:inherit;font-size:12px;cursor:pointer;border:0;padding:4px 7px;background:var(--edge);color:var(--ink);box-shadow:inset 0 0 0 2px var(--panel-hi)}
 .chip:hover{box-shadow:inset 0 0 0 2px var(--rose)}
-.cheerbox .row{flex-wrap:nowrap}
-.cheerbox input{font-size:12px;padding:5px 7px;flex:1 1 auto;width:0}
-.cheerbox .btn{padding:5px 9px;font-size:12px}
+.cheerbox form.row{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:6px}
+.cheerbox input{font-size:16px;padding:12px;flex:none;width:100%;min-height:48px;box-sizing:border-box}
+.cheerbox form .btn{padding:10px 12px;font-size:14px;flex:none;width:100%}
+.cheerbox .chips .btn,.cheerbox .chips button{flex:none}
 .got{color:var(--rose)}
 @media (max-width:380px){.vgrid{grid-template-columns:1fr}}
 .gpick{display:flex;gap:10px;margin-bottom:12px}
@@ -2784,7 +2786,7 @@ function renderVillage0(){
     got.forEach(function(c){var row=document.createElement('div');var nm=document.createElement('b');nm.textContent=memberName(c.from,c.name);nm.style.color='var(--ink)';var ms=document.createElement('span');ms.textContent=c.msg;var tm=document.createElement('em');var dd=new Date(c.at);tm.textContent=(c.date===tk?'오늘 ':(dd.getMonth()+1)+'/'+dd.getDate()+' ')+String(dd.getHours()).padStart(2,'0')+':'+String(dd.getMinutes()).padStart(2,'0');row.appendChild(nm);row.appendChild(ms);row.appendChild(tm);inbox.appendChild(row)})}
   if(!list.length){var e=document.createElement('p');e.className='vempty';e.textContent='아직 마을에 집이 하나도 없어요. 첫 번째 주민이 되어 보세요.';grid.appendChild(e)}
   list.forEach(function(m){var me=m.id===UID,today_=m.date===tk,dn=today_?(m.done|0):0,tt=today_?(m.total|0):0,all=tt>0&&dn>=tt;
-    var card=document.createElement('div');card.className='home-card'+(me?' me':'')+(all?' done':'');
+    var card=document.createElement('div');card.className='home-card'+(me?' me':'')+(all?' done':'')+(openCheer===m.id?' cheering':'');
     var cv=document.createElement('canvas');cv.width=160;cv.height=96;var nCh=cheersFor(m.id,true).length;drawWorld(cv.getContext('2d'),merge(m,{cheers:nCh}),false);card.appendChild(cv);
     var hc=document.createElement('div');hc.className='hc';
     var hn=document.createElement('div');hn.className='hn';var b=document.createElement('b');b.textContent=m.name||'주민';hn.appendChild(b);
