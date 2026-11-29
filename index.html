@@ -65,14 +65,16 @@ h2 small{font-size:12px;font-weight:400;color:var(--mute)}
 ul{list-style:none;margin:0;padding:0}
 .addtog{font:inherit;font-size:12px;cursor:pointer;background:none;border:0;color:var(--gold);padding:10px 2px 4px;text-align:left}
 .q .del.cf{color:var(--edge);background:var(--rose);font-size:12px;width:auto;padding:4px 8px}
-.q .ed{font:inherit;background:none;border:0;color:var(--mute);cursor:pointer;padding:4px;font-size:12px;flex:none}
+.q .ed{font:inherit;background:none;border:0;color:var(--mute);cursor:pointer;padding:6px 8px;font-size:18px;line-height:1;flex:none;min-width:36px;min-height:36px}
 .q .t input{width:100%;font:inherit;font-size:16px}
 .q{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:2px dashed var(--panel-lo)}
 .q:first-child{border-top:0}
 .q .ic{width:27px;height:27px;flex:none}
 .q .t{flex:1;min-width:0}
-.q .t b{display:block;font-size:16px;font-weight:400;overflow-wrap:anywhere}
-.q .t span{color:var(--mute)}
+.q .t b{display:block;font-size:16px;font-weight:400}
+.q .t span{color:var(--mute);display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.q .t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q .t span i{font-style:normal;display:inline}.q .t span .rw{color:var(--gold)}
 .q.on .t b{color:var(--mute);text-decoration:line-through}
 .chk{all:unset;cursor:pointer;width:28px;height:28px;flex:none;background:var(--edge);display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--mute)}
 .chk svg{width:20px;height:20px;visibility:hidden}
@@ -398,7 +400,7 @@ h3.sub.sp{margin-top:18px}
 .nudge{background:var(--edge);padding:8px 10px;margin:-2px 0 8px;display:flex;gap:8px;align-items:center;box-shadow:inset 3px 0 0 0 var(--gold)}
 .nudge.warn{box-shadow:inset 3px 0 0 0 var(--rose)}
 .nudge b{color:var(--gold);font-weight:700;white-space:nowrap;flex:none}.nudge span{min-width:0}.nudge.warn b{color:var(--rose)}
-.note1{margin-top:12px;padding-top:12px;border-top:2px solid var(--panel-lo);display:flex;flex-direction:column;gap:6px}
+.note1{display:flex;flex-direction:column;gap:10px}
 .note1 label{font-size:12px;color:var(--mute)}.note1 label small{color:var(--leaf);font-size:12px}
 .note1 input{flex:1 1 160px}
 .day.memo::before{content:"";position:absolute;left:4px;bottom:3px;width:4px;height:4px;background:var(--rose)}
@@ -553,7 +555,11 @@ button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .moods button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;min-width:44px}
 .moods button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--gold)}.moods button:focus-visible{outline:2px solid var(--ink)}
 .moods canvas{width:27px;height:27px;image-rendering:pixelated}.moods small{font-size:12px;color:var(--mute)}.moods button[aria-pressed="true"] small{color:var(--gold)}
-.qsep{list-style:none;padding:10px 2px 4px;font-size:12px;color:var(--mute);border-top:2px dashed var(--panel-lo)}
+.qsep{list-style:none;padding:8px 2px 2px;font-size:12px;color:var(--mute);border-top:2px dashed var(--panel-lo);display:flex;flex-direction:column;gap:2px}
+.qsep button{all:unset;cursor:pointer;color:var(--mute);font-size:12px;padding:4px 0}.qsep button:focus-visible{outline:2px solid var(--ink)}.qsep small{font-size:12px;color:var(--mute);opacity:.8}
+.qdel{margin-left:auto;font-size:12px;padding:8px 10px}.qdel.cf{background:var(--rose);color:var(--edge)}
+#addf{display:flex;flex-direction:column;gap:10px;padding-top:6px}#addf[hidden]{display:none}#addf .addgo{width:100%}
+.addmeta{flex-wrap:wrap}
 .q.opt:not(.on){opacity:.6}
 .q .t .rp{font-style:normal;color:#8fe3ff;margin-right:2px}.q .t .rp.ok{color:var(--leaf)}
 .qedit{list-style:none;display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--edge);margin:0 0 6px}.qedit input{font:inherit;font-size:16px;flex:none;width:100%;box-sizing:border-box}
@@ -650,8 +656,7 @@ body.gated{overflow:hidden}
       <div class="row">
         <input id="nn" placeholder="새 퀘스트 이름 (예: 스트레칭 10분)" aria-label="퀘스트 이름" maxlength="30">
       </div>
-      <div id="addRep"></div>
-      <div class="row">
+      <div class="row addmeta">
         <select id="nc" aria-label="종류">
           <option value="fit">운동</option><option value="book">독서</option><option value="pen">글쓰기</option><option value="life" selected>생활</option><option value="mind">마음</option><option value="study">공부</option><option value="hobby">취미</option>
         </select>
@@ -660,16 +665,13 @@ body.gated{overflow:hidden}
           <label><input type="radio" name="nd" value="2"><span>★★ 보통 <em id="slot2"></em></span></label>
           <label><input type="radio" name="nd" value="3"><span>★★★ 어려움 <em id="slot3"></em></span></label>
         </div>
-        <button class="btn" type="submit" id="addBtn">퀘스트 추가</button>
       </div>
+      <div id="addRep"></div>
+      <button class="btn addgo" type="submit" id="addBtn">퀘스트 추가</button>
       <p class="slotnote" id="slotNote"></p>
     </form>
-    <form class="note1" id="noteF">
-      <label for="noteIn">오늘 한 줄 <small id="noteHint"></small></label>
-      <div class="moods" id="moods" role="group" aria-label="오늘 기분"></div>
-      <div class="row"><input id="noteIn" maxlength="60" placeholder="오늘 어땠나요? 한 줄로 남겨요"><button class="btn" type="submit" id="noteBtn">남기기</button></div>
-    </form>
   </section>
+
 
   <section class="frame chal" id="chalSec">
     <h2>오늘의 도전 <small id="chalDate"></small></h2>
@@ -678,6 +680,14 @@ body.gated{overflow:hidden}
       <div class="t"><b id="chalTxt"></b><span id="chalSub"></span></div>
       <button class="btn" type="button" id="chalBtn">도전 성공</button>
     </div>
+  </section>
+
+  <section class="frame">
+    <h2>오늘 한 줄 <small id="noteHint"></small></h2>
+    <form class="note1" id="noteF">
+      <div class="moods" id="moods" role="group" aria-label="오늘 기분"></div>
+      <div class="row"><input id="noteIn" maxlength="60" placeholder="오늘 어땠나요? 한 줄로 남겨요" aria-label="오늘 한 줄"><button class="btn" type="submit" id="noteBtn">남기기</button></div>
+    </form>
   </section>
 
   <section class="frame">
@@ -1383,7 +1393,7 @@ var LOVE_LINES=['오늘도 너무 무리하지 마','네가 꾸준한 게 제일
 function josa(w,a,b){var c=w.charCodeAt(w.length-1);if(c<0xAC00||c>0xD7A3)return w+a;return w+((c-0xAC00)%28?b:a)}
 function clampI(v,a){v=v|0;return v<0?0:v>=a.length?a.length-1:v}
 function active(){return S.routines.filter(function(r){return!r.off})}
-var WD=['일','월','화','수','목','금','토'];
+var WD=['일','월','화','수','목','금','토'],QOPT=false;
 function onDay(r,k){return!r.days||!r.days.length||r.days.indexOf(parseKey(k).getDay())>=0}
 function isReq(r){return!r.wk&&onDay(r,S.date||today())}
 function req(){return active().filter(isReq)}
@@ -2409,12 +2419,13 @@ function render(){try{bgmUpdate()}catch(e){}
   document.getElementById('streak').textContent=S.streak+'일';document.getElementById('streakM').textContent='이달 '+monthDone()+'일 해냄';renderBack();renderRepNote();
   var A=active(),RQ=A.filter(isReq),n=RQ.filter(function(r){return S.done[r.id]}).length;document.getElementById('prog').textContent=A.length&&!RQ.length?'오늘은 쉬는 날':n+' / '+RQ.length+' 완료';
   var l=document.getElementById('list');l.innerHTML='';
-  if(!A.length){l.innerHTML='<li class="empty">퀘스트가 없어요. 첫 퀘스트를 추가해 보세요.</li>';var af=document.getElementById('addf');if(af.hidden){af.hidden=false;document.getElementById('addTog').hidden=true}}else document.getElementById('addTog').hidden=false;
+  if(!A.length){l.innerHTML='<li class="empty">퀘스트가 없어요. 첫 퀘스트를 추가해 보세요.</li>';var af=document.getElementById('addf');if(af.hidden){af.hidden=false;document.getElementById('addTog').hidden=true}}else{var at=document.getElementById('addTog'),af2=document.getElementById('addf');at.hidden=false;at.setAttribute('aria-expanded',!af2.hidden);at.textContent=af2.hidden?'+ 새 퀘스트 추가':'− 닫기'}
   var OPT=A.filter(function(r){return!isReq(r)}),srt=function(a,b){return a.d-b.d};RQ.sort(srt).concat(OPT.sort(srt)).forEach(function(r,qi){var w=reward(r),on=!!S.done[r.id],cat=CATS[r.c],opt=!isReq(r);
-    if(opt&&qi===RQ.length){var sep=document.createElement('li');sep.className='qsep';sep.textContent=RQ.length?'오늘은 쉬어도 되는 퀘스트 · 해도 보상은 받아요':'오늘은 정해진 퀘스트가 없어요 · 해도 보상은 받아요';l.appendChild(sep)}
-    var wn=r.wk?wkCnt(r):0,tag=r.wk?(wn>=r.wk?'주 '+r.wk+'회 달성 ✓':'이번 주 '+wn+'/'+r.wk):schedLab(r);
+    if(opt&&qi===RQ.length){var sep=document.createElement('li');sep.className='qsep';var sb=document.createElement('button');sb.type='button';sb.setAttribute('aria-expanded',QOPT);sb.textContent=(QOPT?'▾ ':'▸ ')+(RQ.length?'오늘은 쉬어도 되는 퀘스트 ':'오늘은 정해진 퀘스트가 없어요 · 쉬어도 되는 퀘스트 ')+OPT.length+'개';sb.addEventListener('click',function(){QOPT=!QOPT;render()});sep.appendChild(sb);if(QOPT){var sm=document.createElement('small');sm.textContent='해도 보상은 똑같이 받아요';sep.appendChild(sm)}l.appendChild(sep)}
+    if(opt&&!QOPT)return;
+    var wn=r.wk?wkCnt(r):0,tag=r.wk?(wn>=r.wk?'주 '+r.wk+'회 ✓':'주 '+wn+'/'+r.wk):schedLab(r);
     var li=document.createElement('li');li.className='q'+(on?' on':'')+(opt?' opt':'');
-    li.innerHTML='<button class="chk" type="button" data-t="'+r.id+'" aria-pressed="'+on+'" aria-label="'+esc(r.n)+' 완료 표시">'+CHECK+'</button><span class="ic"></span><div class="t"><b>'+esc(r.n)+'</b><span><em class="rp'+(r.wk&&wn>=r.wk?' ok':'')+'">'+tag+'</em> '+cat.n+' · '+'★'.repeat(r.d)+' · +'+w.xp+'&nbsp;EXP · +'+w.gold+'&nbsp;G</span></div><button class="ed" type="button" data-e="'+r.id+'" aria-label="'+esc(r.n)+' 이름과 반복 바꾸기">✎</button><button class="del" type="button" data-d="'+r.id+'" aria-label="'+esc(r.n)+' 삭제">×</button>';
+    li.innerHTML='<button class="chk" type="button" data-t="'+r.id+'" aria-pressed="'+on+'" aria-label="'+esc(r.n)+' 완료 표시">'+CHECK+'</button><span class="ic"></span><div class="t"><b>'+esc(r.n)+'</b><span>'+(r.wk||r.days?'<em class="rp'+(r.wk&&wn>=r.wk?' ok':'')+'">'+tag+'</em> · ':'')+'<i class="st">'+'★'.repeat(r.d)+'</i> · <i class="rw">+'+w.gold+' G</i></span></div><button class="ed" type="button" data-e="'+r.id+'" aria-label="'+esc(r.n)+' 설정">⋯</button>';
     var ic=mapCanvas(ICONS[r.c],{a:cat.a,b:cat.b});ic.className='ic';li.replaceChild(ic,li.querySelector('span.ic'));l.appendChild(li)});
   renderSlots();renderNote();renderNudge();renderChal();renderOff();renderWeekly();renderWork();renderLove();renderHairPick();renderLookShop();
   var sh=document.getElementById('shop');sh.innerHTML='';
@@ -2918,11 +2929,11 @@ document.getElementById('nextM').addEventListener('click',function(){viewM++;if(
 document.getElementById('list').addEventListener('click',function(e){var t=e.target.closest('[data-t]'),d=e.target.closest('[data-d]');
   var ed=e.target.closest('[data-e]');if(ed){var rid=+ed.dataset.e,rr=S.routines.filter(function(x){return x.id===rid})[0];if(!rr)return;var li=ed.closest('li');if(li.nextSibling&&li.nextSibling.classList&&li.nextSibling.classList.contains('qedit')){li.nextSibling.remove();return}document.querySelectorAll('#list .qedit').forEach(function(x){x.remove()});
     var box=document.createElement('li');box.className='qedit';var inp=document.createElement('input');inp.maxLength=30;inp.value=rr.n;inp.setAttribute('aria-label','퀘스트 이름');box.appendChild(inp);var RP=repPicker(rr);box.appendChild(RP.el);
-    var row=document.createElement('div');row.className='row';var sv=document.createElement('button');sv.type='button';sv.className='btn';sv.textContent='저장';var cc=document.createElement('button');cc.type='button';cc.className='btn ghost';cc.textContent='취소';row.appendChild(sv);row.appendChild(cc);box.appendChild(row);li.after(box);inp.focus();
+    var row=document.createElement('div');row.className='row';var sv=document.createElement('button');sv.type='button';sv.className='btn';sv.textContent='저장';var cc=document.createElement('button');cc.type='button';cc.className='btn ghost';cc.textContent='취소';row.appendChild(sv);row.appendChild(cc);var dl=document.createElement('button');dl.type='button';dl.className='del qdel';dl.dataset.d=rr.id;dl.textContent='퀘스트 삭제';dl.setAttribute('aria-label',rr.n+' 삭제');row.appendChild(dl);box.appendChild(row);li.after(box);inp.focus();
     cc.addEventListener('click',function(){box.remove()});
     sv.addEventListener('click',function(){var v=inp.value.trim();if(!v){toast('퀘스트 이름을 입력해 주세요');return}var st=RP.get();if(st===false)return;if(v!==rr.n){var old=rr.n;for(var hk in S.hist){var hd=S.hist[hk].d;if(hd){var ix=hd.indexOf(old);if(ix>=0)hd[ix]=v}}rr.n=v}delete rr.days;delete rr.wk;if(st.days)rr.days=st.days;if(st.wk)rr.wk=st.wk;fixAll();save();render();toast('퀘스트를 고쳤어요 · '+schedLab(rr))});
     inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();sv.click()}else if(ev.key==='Escape')box.remove()});return}
-  if(d&&!d.classList.contains('cf')){d.classList.add('cf');d.textContent='삭제?';setTimeout(function(){if(d.isConnected){d.classList.remove('cf');d.textContent='×'}},3000);return}
+  if(d&&!d.classList.contains('cf')){var d0=d.textContent;d.classList.add('cf');d.textContent='한 번 더 누르면 삭제';setTimeout(function(){if(d.isConnected){d.classList.remove('cf');d.textContent=d0}},3000);return}
   if(t)toggle(+t.dataset.t);else if(d){var id=+d.dataset.d,w=S.done[id];if(w&&typeof w==='object'){S.xp=Math.max(0,S.xp-w.xp);S.gold=Math.max(0,S.gold-w.gold)}S.routines=S.routines.filter(function(r){return r.id!==id});delete S.done[id];save();render()}});
 function repPicker(r){var st={m:r&&r.wk?'k':r&&r.days&&r.days.length?'w':'d',days:r&&r.days?r.days.slice():[1,3,5],wk:r&&r.wk||3};var el=document.createElement('div');el.className='rep';
   function draw(){el.innerHTML='';var lab=document.createElement('span');lab.className='replab';lab.textContent='반복';el.appendChild(lab);var seg=document.createElement('div');seg.className='repseg';
