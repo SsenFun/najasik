@@ -810,7 +810,6 @@ body.gated{overflow:hidden}
     </div>
     <div class="cal" id="cal"></div>
     <div class="legend">적음 <i style="background:var(--lv0)"></i><i style="background:var(--lv1)"></i><i style="background:var(--lv2)"></i><i style="background:var(--lv3)"></i><i style="background:var(--gold)"></i> 전부 완료</div>
-    <div class="ago" id="agoBox2" hidden></div>
     <div class="stats">
       <div><span>이번 달 이행률</span><b id="stRate"></b></div>
       <div><span>전부 완료한 날</span><b id="stPerfect"></b></div>
@@ -819,8 +818,9 @@ body.gated{overflow:hidden}
       <div><span>이번 달 집중</span><b id="stWork"></b></div>
       <div><span>이번 달 주간 퀘스트</span><b id="stWeek"></b></div>
     </div>
-    <div class="dayinfo" id="dayinfo"></div>
     <div class="moodst" id="moodSt"></div>
+    <div class="dayinfo" id="dayinfo"></div>
+    <div class="ago" id="agoBox2" hidden></div>
     <div class="rates" id="rates"></div>
   </div>
  </section>
@@ -2651,7 +2651,7 @@ function fillAgo(box,jump){if(!box)return;var t=parseKey(today()),k=agoKey(t,1,0
   var h=(S.hist||{})[k],dd=document.createElement('div');dd.className='agod';
   if(h&&h.d&&h.d.length)dd.textContent='이날 해낸 퀘스트 '+h.d.length+(h.t?'/'+h.t:'')+'개 · '+h.d.slice(0,4).join(', ')+(h.d.length>4?' 외 '+(h.d.length-4)+'개':'');
   else dd.textContent=n?'이날은 퀘스트 기록이 없어요.':'이날은 한 줄을 남기지 않았어요.';box.appendChild(dd);
-  if(jump){var go=document.createElement('button');go.type='button';go.className='agogo';go.textContent='달력에서 그날 보기 ›';go.addEventListener('click',function(){viewY=dt.getFullYear();viewM=dt.getMonth();sel=k;renderCal();var di=document.getElementById('dayinfo');di&&di.scrollIntoView({block:'nearest',behavior:'smooth'})});box.appendChild(go)}}
+}
 function renderNote(){renderMoods();renderAgo();var tk=today(),v=S.notes[tk]||'',inp=document.getElementById('noteIn');if(document.activeElement!==inp)inp.value=v;
   document.getElementById('noteHint').textContent=v?'· 오늘 남겼어요':'· 처음 남기면 +'+(10+5*(S.books|0))+' G';document.getElementById('noteBtn').textContent=v?'고치기':'남기기'}
 function renderNudge(){var el=document.getElementById('nudge'),A=req(),left=A.filter(function(r){return!S.done[r.id]}).length,h=new Date().getHours();el.className='nudge';el.hidden=true;if(!A.length)return;
