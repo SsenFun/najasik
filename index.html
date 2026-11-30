@@ -433,7 +433,7 @@ h3.sub.sp{margin-top:18px}
 .ago .agoh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ago .agoh b{color:var(--gold);font-weight:700}.ago .agoh small{color:var(--mute);font-size:12px}
 .ago .agoq{display:flex;align-items:center;gap:8px;min-width:0}.ago .agoq canvas{width:18px;height:18px;image-rendering:pixelated;flex:none}.ago .agoq span{min-width:0;color:var(--ink);word-break:keep-all}
 .ago .agod{color:var(--mute);font-size:12px;word-break:keep-all}.ago .agogo{align-self:flex-start;font:inherit;font-size:12px;background:none;border:0;padding:2px 0;color:var(--gold);cursor:pointer}.ago .agogo:hover{text-decoration:underline}
-#agoBox2{margin:0 0 14px}
+#agoBox2{margin:12px 0 14px}
 .ago.empty{box-shadow:inset 3px 0 0 0 var(--mute)}.ago.empty .agoh b{color:var(--mute)}
 .day.memo::before{content:"";position:absolute;left:4px;bottom:3px;width:4px;height:4px;background:var(--rose)}
 .dayinfo .memo{display:block;color:var(--ink);margin-top:4px}
@@ -802,7 +802,6 @@ body.gated{overflow:hidden}
   <div class="winbar"><a class="back" href="#">‹ 메인</a><b>성장 기록</b></div>
   <div class="body">
     <div class="stabs subtabs" role="tablist" aria-label="성장 메뉴"><button type="button" role="tab" data-go="record" aria-selected="true">기록</button><button type="button" role="tab" data-go="report" aria-selected="false">리포트</button><button type="button" role="tab" data-go="reward" aria-selected="false">레벨</button><button type="button" role="tab" data-go="badge" aria-selected="false">업적</button></div>
-    <div class="ago" id="agoBox2" hidden></div>
     <p class="vnote">날짜를 누르면 그날 한 일이 보여요.</p>
     <div class="calhead">
       <button class="nav" id="prevM" type="button" aria-label="이전 달">‹</button>
@@ -811,6 +810,7 @@ body.gated{overflow:hidden}
     </div>
     <div class="cal" id="cal"></div>
     <div class="legend">적음 <i style="background:var(--lv0)"></i><i style="background:var(--lv1)"></i><i style="background:var(--lv2)"></i><i style="background:var(--lv3)"></i><i style="background:var(--gold)"></i> 전부 완료</div>
+    <div class="ago" id="agoBox2" hidden></div>
     <div class="stats">
       <div><span>이번 달 이행률</span><b id="stRate"></b></div>
       <div><span>전부 완료한 날</span><b id="stPerfect"></b></div>
@@ -2644,6 +2644,7 @@ function agoHas(k){var h=(S.hist||{})[k];return!!(S.notes[k]||(S.mood||{})[k]||(
 function renderAgo(){fillAgo(document.getElementById('agoBox'),false);fillAgo(document.getElementById('agoBox2'),true)}
 function fillAgo(box,jump){if(!box)return;var t=parseKey(today()),k=agoKey(t,1,0),has=agoHas(k);
   box.innerHTML='';box.hidden=false;box.className='ago'+(has?'':' empty');var hd=document.createElement('div');hd.className='agoh';var b=document.createElement('b');b.textContent='📅 1년 전 오늘';hd.appendChild(b);box.appendChild(hd);
+  if(!has&&!jump){box.hidden=true;return}
   if(!has){var e=document.createElement('div');e.className='agod';e.textContent=jump?'아직 1년 전 기록이 없어요. 오늘 남긴 기록이 1년 뒤 여기에 나타나요.':'오늘 남긴 한 줄은 1년 뒤 오늘 여기에 다시 나타나요.';box.appendChild(e);return}
   var dt=parseKey(k),sm=document.createElement('small');sm.textContent=dt.getFullYear()+'년 '+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 ('+'일월화수목금토'[dt.getDay()]+')';hd.appendChild(sm);
   var M=moodOf((S.mood||{})[k]|0),n=S.notes[k];if(n||M){var q=document.createElement('div');q.className='agoq';if(M)q.appendChild(moodFace(M));var sp=document.createElement('span');sp.textContent=n?'“'+n+'”':'기분 '+M.n;q.appendChild(sp);box.appendChild(q)}
