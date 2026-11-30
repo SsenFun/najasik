@@ -493,6 +493,11 @@ h3.sub.sp{margin-top:18px}
 .shop .eff{color:var(--leaf);display:block}
 .shop .ln{display:block}.shop .lock.ln{font-size:12px}
 .shop .t .stg{font-size:11px;color:var(--mute);white-space:nowrap;font-weight:400;margin-left:4px}
+.shop .t .lsoft{display:block;color:var(--mute);font-size:11px;opacity:.8}
+.lhead{color:var(--mute);font-size:12px;margin:0 0 4px}.lhead.done{color:var(--gold);margin:8px 0 0}
+.shop.lrow{align-items:center;padding:8px 0}.shop.lrow.now{background:var(--edge);box-shadow:inset 3px 0 0 0 var(--leaf);padding-left:8px;padding-right:8px;border-top-color:transparent}.shop.lrow.now+.shop{border-top-color:transparent}
+.shop.lrow.had{opacity:.55}.shop.lrow.far .pv{opacity:.6}.shop.lrow.far .t b{color:var(--mute)}.shop.lrow .t b{font-size:15px}
+.lst{flex:none;min-width:64px;text-align:center;font-size:12px;white-space:nowrap}.lst.now{color:var(--leaf);font-weight:700}.lst.had{color:var(--mute)}.lst.far{color:var(--gold);display:flex;flex-direction:column;line-height:1.3}.lst.far small{color:var(--mute);font-size:11px}
 .btn.pb{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;line-height:1.15}.btn.pb small{font-size:11px;font-weight:400;white-space:nowrap}
 .pcust{margin-top:14px;padding-top:12px;border-top:2px dashed var(--panel-lo)}
 .pcust h3.sub{margin:10px 0 6px}
@@ -853,6 +858,7 @@ body.gated{overflow:hidden}
     <div id="paneG">
       <div class="bonus" id="bonusBox"></div>
       <p class="vnote">한 단계씩 올릴 때마다 키우기에 도움이 되는 보너스가 커져요.</p>
+      <div class="dchips" id="gchips" role="tablist" aria-label="생활 종류"></div>
       <div id="shop"></div>
     </div>
     <div id="paneK" hidden>
@@ -2578,27 +2584,40 @@ function render(){try{bgmUpdate()}catch(e){}try{renderMailPop()}catch(e){}
     var ic=mapCanvas(ICONS[r.c],{a:cat.a,b:cat.b});ic.className='ic';li.replaceChild(ic,li.querySelector('span.ic'));l.appendChild(li)});
   renderSlots();renderNote();renderNudge();renderChal();renderOff();renderWeekly();renderWork();renderLove();renderHairPick();renderLookShop();
   var sh=document.getElementById('shop');sh.innerHTML='';
-  SHOP.forEach(function(g){var k=g.k,a=g.a,cur=S[k]|0,nx=cur+1,max=nx>=a.length,idx=max?cur:nx,item=a[idx];
-    var div=document.createElement('div');div.className='shop';
-    var pv=document.createElement('div');pv.className='pv';var cv=document.createElement('canvas'),cx;
-    if(k==='home'){cv.width=50;cv.height=80;cv.style.width='44px';drawHome(cv.getContext('2d'),idx,(50-item.w)/2|0,79,false,false)}
-    else if(k==='car'){cv.width=42;cv.height=28;cv.style.width='64px';drawCar(cv.getContext('2d'),idx,42-((42-item.w)/2|0),27)}
-    else if(k==='bank'){cv.width=30;cv.height=26;cv.style.width='60px';cx=cv.getContext('2d');var tb=Math.max(1,idx);drawBank(cx,tb,Math.max(0,(30-(tb>=7?24:tb>=5?14:12))/2|0),25)}
-    else if(k==='books'||k==='gym'){cv.width=48;cv.height=56;cv.style.width='60px';cx=cv.getContext('2d');var ti=Math.max(1,idx);(k==='books'?drawBooks:k==='gym'?drawGym:drawBank)(cx,ti,Math.max(0,(48-(a[ti].w||10))/2|0),55)}
-    else{cv.width=16;cv.height=30;cv.style.width='40px';cx=cv.getContext('2d');if(k==='pet')drawPet(cx,idx,(16-item.w)/2|0,29,false);else drawPlant(cx,idx,(16-item.w)/2|0,29)}
-    pv.appendChild(cv);div.appendChild(pv);
-    var t=document.createElement('div');t.className='t';var roomLock=!max&&item.room&&S.home<HOBBY_HOME,locked=!max&&(I.lv<item.lv||roomLock);
-    var L0=LIFE[k],eff=k==='bank'?'<span class="eff">매일 이자 '+(BANK[cur].r?BANK[cur].r+'% (최대 '+BANK[cur].cap+'G)':'없음')+(max?'':' → '+BANK[idx].r+'% (최대 '+BANK[idx].cap+'G)')+'</span>':'<span class="eff">'+L0.lab+' +'+(cur*L0.per)+'%'+(max?'':' → +'+(idx*L0.per)+'%')+'</span>';
-    t.innerHTML=max?'<b>'+item.n+' <small class="stg">최고 단계</small></b><span class="ln">'+g.label+' · '+(a.length-1)+'단계 모두 채웠어요</span>'+eff:'<b>'+item.n+' <small class="stg">'+idx+'/'+(a.length-1)+'단계</small></b><span class="ln">'+g.label+' · 지금: '+a[cur].n+'</span>'+eff+(roomLock?'<span class="lock ln">투룸 빌라부터 들일 수 있어요 · 방이 하나 더 필요해요</span>':I.lv<item.lv?'<span class="lock ln">Lv.'+item.lv+'에 열려요</span>':'');
-    div.appendChild(t);
-    if(!max){var b=document.createElement('button');b.className='btn';b.type='button';b.innerHTML=(locked?'잠김':g.verb)+'<small>'+fmtBig(item.p)+'&nbsp;G</small>';b.className='btn pb';b.disabled=locked||S.gold<item.p;b.addEventListener('click',function(){buy(k)});div.appendChild(b)}
-    sh.appendChild(div)});
+  renderLifeShop(sh,I);
   renderRewards(I);renderDShop();
   var bx=document.getElementById('bonusBox');bx.innerHTML='';var nb=SHOP.filter(function(g){return (S[g.k]|0)||!(g.k==='books'||g.k==='gym'||g.k==='bank')}).length;
   if(foldHead(bx,'bonus','지금 받는 생활 보너스 '+nb+'개','',''))SHOP.forEach(function(g){var lvk=S[g.k]|0;if(!lvk&&(g.k==='books'||g.k==='gym'||g.k==='bank'))return;var r=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=g.label+' '+g.a[lvk].n+' · '+LIFE[g.k].lab;b.textContent=g.k==='bank'?BANK[lvk].r+'% · 최대 '+BANK[lvk].cap+'G':'+'+Math.round(lifeB(g.k)*100)+'%';r.appendChild(a);r.appendChild(b);bx.appendChild(r)});
   ['m','f'].forEach(function(g){var c=document.getElementById('pv'+g).getContext('2d');c.clearRect(0,0,20,28);drawChar(c,si,0,0,{g:g})});
   renderCal();drawScene();updateTiles()}
 
+var gGroup='home';
+function lifePv(k,a,idx){var item=a[idx],cv=document.createElement('canvas'),cx;
+  if(k==='home'){cv.width=50;cv.height=80;cv.style.width='44px';drawHome(cv.getContext('2d'),idx,(50-item.w)/2|0,79,false,false)}
+  else if(k==='car'){cv.width=42;cv.height=28;cv.style.width='60px';drawCar(cv.getContext('2d'),idx,42-((42-item.w)/2|0),27)}
+  else if(k==='bank'){cv.width=30;cv.height=26;cv.style.width='54px';cx=cv.getContext('2d');var tb=Math.max(1,idx);drawBank(cx,tb,Math.max(0,(30-(tb>=7?24:tb>=5?14:12))/2|0),25)}
+  else if(k==='books'||k==='gym'){cv.width=48;cv.height=56;cv.style.width='52px';cx=cv.getContext('2d');var ti=Math.max(1,idx);(k==='books'?drawBooks:drawGym)(cx,ti,Math.max(0,(48-(a[ti].w||10))/2|0),55)}
+  else{cv.width=16;cv.height=30;cv.style.width='36px';cx=cv.getContext('2d');if(k==='pet')drawPet(cx,idx,(16-item.w)/2|0,29,false);else drawPlant(cx,idx,(16-item.w)/2|0,29)}
+  return cv}
+function renderLifeShop(sh,I){var ch=document.getElementById('gchips');
+  if(ch&&!ch.childNodes.length)SHOP.forEach(function(g){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.k=g.k;b.textContent=g.label;b.addEventListener('click',function(){gGroup=g.k;render()});ch.appendChild(b)});
+  if(ch)ch.querySelectorAll('button').forEach(function(b){var g=SHOP.filter(function(x){return x.k===b.dataset.k})[0],cur=S[g.k]|0;b.setAttribute('aria-selected',b.dataset.k===gGroup)});
+  var g=SHOP.filter(function(x){return x.k===gGroup})[0]||SHOP[0],k=g.k,a=g.a,cur=S[k]|0,L0=LIFE[k];
+  var hd=document.createElement('p');hd.className='lhead';hd.textContent='받는 보너스 · '+L0.lab;sh.appendChild(hd);
+  a.forEach(function(item,idx){if(idx===0&&(k==='pet'||k==='plant'||k==='books'||k==='gym'||k==='bank'))return;
+    var div=document.createElement('div');div.className='shop lrow'+(idx===cur?' now':idx<cur?' had':idx>cur+1?' far':'');
+    var pv=document.createElement('div');pv.className='pv';pv.appendChild(lifePv(k,a,idx));div.appendChild(pv);
+    var t=document.createElement('div');t.className='t';var bb=document.createElement('b');bb.textContent=item.n+' ';var sm=document.createElement('small');sm.className='stg';sm.textContent=idx===0?'기본':idx+'단계';bb.appendChild(sm);t.appendChild(bb);
+    var ef=document.createElement('span');ef.className='eff';ef.textContent=k==='bank'?'매일 이자 '+BANK[idx].r+'% · 최대 '+BANK[idx].cap+'G':idx?L0.lab+' +'+(idx*L0.per)+'%':'보너스 없음';t.appendChild(ef);
+    var roomLock=item.room&&S.home<HOBBY_HOME,lvLock=I.lv<item.lv;
+    if(idx>cur&&(roomLock||lvLock)){var lk=document.createElement('span');lk.className=idx===cur+1?'lock ln':'ln lsoft';lk.textContent=roomLock?'투룸 빌라부터 들일 수 있어요':'Lv.'+item.lv+'에 열려요';t.appendChild(lk)}
+    div.appendChild(t);
+    if(idx===cur){var st=document.createElement('span');st.className='lst now';st.textContent='지금';div.appendChild(st)}
+    else if(idx<cur){var st2=document.createElement('span');st2.className='lst had';st2.textContent='지나옴';div.appendChild(st2)}
+    else if(idx===cur+1){var b=document.createElement('button');b.type='button';b.className='btn pb';var locked=roomLock||lvLock;b.innerHTML=(locked?'잠김':g.verb)+'<small>'+fmtBig(item.p)+'&nbsp;G</small>';b.disabled=locked||S.gold<item.p;b.addEventListener('click',function(){buy(k)});div.appendChild(b)}
+    else{var st3=document.createElement('span');st3.className='lst far';st3.innerHTML=fmtBig(item.p)+'&nbsp;G<small>앞 단계부터</small>';div.appendChild(st3)}
+    sh.appendChild(div)});
+  if(cur>=a.length-1){var mx=document.createElement('p');mx.className='lhead done';mx.textContent='★ '+g.label+' 최고 단계를 모두 채웠어요';sh.appendChild(mx)}}
 function ownBag(kind){return kind==='o'?S.ownO:kind==='t'?S.ownT:S.ownH}
 var BASIC_HAIR_P=2;
 function lookP(kind,it){return it.p||(kind==='h'?BASIC_HAIR_P:0)}
