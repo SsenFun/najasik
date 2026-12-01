@@ -516,6 +516,7 @@ h3.sub.sp{margin-top:18px}
 @keyframes mpop{50%{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.mailpop{animation:none}}
 .mlist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto}
+.wkxp{margin:8px 0 0;font-size:12px;color:var(--gold);word-break:keep-all}.wkxp.done{color:var(--mute)}
 .mgift{background:#ffe9a8;color:#2a1a10;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;box-shadow:0 0 0 2px var(--edge),inset 0 0 0 2px #e0a820}
 .mgift b{font-size:14px}.mgift p{margin:0;font-size:13px;grid-column:1;overflow-wrap:anywhere;word-break:keep-all}.mgift em{font-style:normal;font-size:13px;color:#7a4a10;grid-column:1;font-weight:700}
 .mgift .gget{grid-column:2;grid-row:1/4;font-size:13px;padding:8px 12px}
@@ -971,6 +972,7 @@ body.gated{overflow:hidden}
       <div><span>이번 달 집중</span><b id="wkMonth"></b></div>
       <div><span>누적 급여</span><b id="wkEarn"></b></div>
     </div>
+    <p class="wkxp" id="wkXp"></p>
     <p class="note2">타이머는 페이지를 닫아도 계속 흘러요. 1시간이 지나면 다음에 열 때 급여가 들어와요. 일이 끝나면 10분 쉬어야 다음 일을 시작할 수 있어요.</p>
   </div>
  </section>
@@ -1555,7 +1557,8 @@ var COIN=['..aaa..','.abbba.','abbcbba','abbcbba','abbcbba','.abbba.','..aaa..']
 var FLAME=['...a...','..aa...','..aba..','.abba..','.abbba.','abbcbba','abcccba','.abcba.'];
 
 /* ---------- work / weekly / love / slots ---------- */
-var WORK_MS=36e5,CD_MS=6e5;
+var WORK_MS=36e5,CD_MS=6e5,WORK_XP=20,WORK_XP_CLEAN=10,WORK_XP_N=2;
+function workXpLeft(){var dk=today();return Math.max(0,WORK_XP_N-(S.workXp&&S.workXp.d===dk?S.workXp.n:0))}
 var JOBS=[{k:'cvs',n:'편의점 알바',lv:1,w:50,d:'밤샘 계산대와 진열'},{k:'cafe',n:'카페 바리스타',lv:4,w:80,d:'라떼아트는 덤'},{k:'tutor',n:'학원 보조강사',lv:6,w:100,d:'채점하고 질문 받아 주기'},{k:'office',n:'사무 보조',lv:9,w:120,d:'엑셀과 서류 정리'},{k:'editor',n:'영상 편집자',lv:12,w:150,d:'컷 편집에 자막까지'},{k:'design',n:'디자이너',lv:16,w:180,d:'로고부터 포스터까지'},{k:'writer',n:'작가',lv:25,w:250,d:'원고 마감과의 싸움'},{k:'photo',n:'사진작가',lv:30,w:300,d:'화보와 행사 촬영'},{k:'studio',n:'공방 대표',lv:35,w:350,d:'내 이름을 건 작업실'}];
 function jobOf(k){return JOBS.filter(function(j){return j.k===k})[0]||JOBS[0]}
 function bestJob(lv){var b=JOBS[0];JOBS.forEach(function(j){if(j.lv<=lv)b=j});return b}
@@ -2921,15 +2924,15 @@ function sndUI(){var b=document.getElementById('sndBtn');if(!b)return;b.setAttri
 function chime(){sfxPlay('chime');return;if(!AC||!SND)return;try{[523,659,784,1047].forEach(function(fr,i){var o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+i*.13;o.type='square';o.frequency.value=fr;g.gain.setValueAtTime(.05,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.12);o.connect(g);g.connect(outNode());o.start(t0);o.stop(t0+.13)})}catch(e){}}
 function requestWake(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){WL=w;w.addEventListener&&w.addEventListener('release',function(){WL=null})},function(){})}catch(e){}}
 function releaseWake(){try{if(WL)WL.release()}catch(e){}WL=null}
-function awayUI(){var el=document.getElementById('wkAway');if(!S.work)return;var n=S.work.away|0;el.innerHTML='';var b=document.createElement('b');b.textContent='딴짓 '+n+'회';if(n)b.className='bad';el.appendChild(b);var s=document.createElement('span');var bn=Math.round(wageOf(jobOf(S.work.job))*.2);s.textContent=n?'이번 시간은 보너스가 없어요':'이대로 끝내면 보너스 +'+bn+' G';el.appendChild(s);var s3=document.createElement('span');s3.textContent='앱을 벗어나면 딴짓으로 세요';s=s3;el.appendChild(s)}
+function awayUI(){var el=document.getElementById('wkAway');if(!S.work)return;var n=S.work.away|0;el.innerHTML='';var b=document.createElement('b');b.textContent='딴짓 '+n+'회';if(n)b.className='bad';el.appendChild(b);var s=document.createElement('span');var bn=Math.round(wageOf(jobOf(S.work.job))*.2);var xl=workXpLeft()>0;s.textContent=n?'이번 시간은 보너스가 없어요':'이대로 끝내면 보너스 +'+bn+' G'+(xl?' · 경험치 +'+WORK_XP_CLEAN:'');el.appendChild(s);var s3=document.createElement('span');s3.textContent='앱을 벗어나면 딴짓으로 세요';s=s3;el.appendChild(s)}
 function awayBack(){if(S&&S.work&&S.work.awayAt){var gone=Date.now()-S.work.awayAt;if(gone>2000)S.work.away=(S.work.away|0)+1;S.work.awayAt=null;save()}}
 function startWork(){if(workState()!=='idle')return;syncJob();var j=jobOf(S.job);if(info(S.xp).lv<j.lv)return;ensureAudio();S.work={job:j.k,start:Date.now(),away:0};requestWake();save();render();toast(j.n+' 시작! 1시간 동안 집중해요')}
 function checkWork(){if(!S.work||Date.now()<S.work.start+WORK_MS)return false;awayBack();var j=jobOf(S.work.job),end=S.work.start+WORK_MS,dk=keyOf(new Date(end));
-  var aw=S.work.away|0,base=wageOf(j),bon=aw===0?Math.round(base*.2):0,pay=base+bon;if(aw===0)S.cnt.clean=(S.cnt.clean|0)+1;S.gold+=pay;S.earned=(S.earned||0)+pay;S.workLog[dk]=(S.workLog[dk]||0)+60;S.workCd=end+CD_MS;S.work=null;if(S.partner)loveAdd(2);
-  banner('일 끝! +'+pay+' G',j.n+' 1시간 완료'+(aw===0?' · 딴짓 0회 보너스 +'+bon+' G':' · 딴짓 '+aw+'회'));toast(aw===0?'딴짓 0회! 보너스 +'+bon+' G까지 총 +'+pay+' G':'1시간 집중 완료! +'+pay+' G · 딴짓 '+aw+'회 · 다음엔 0회에 도전해요');document.body.classList.remove('focus');chime();releaseWake();save();render();return true}
+  var aw=S.work.away|0,base=wageOf(j),bon=aw===0?Math.round(base*.2):0,pay=base+bon;if(aw===0)S.cnt.clean=(S.cnt.clean|0)+1;S.gold+=pay;S.earned=(S.earned||0)+pay;S.workLog[dk]=(S.workLog[dk]||0)+60;S.workCd=end+CD_MS;S.work=null;if(S.partner)loveAdd(2);var WX=S.workXp&&S.workXp.d===dk?S.workXp:{d:dk,n:0},gx=0;if(WX.n<WORK_XP_N){gx=WORK_XP+(aw===0?WORK_XP_CLEAN:0);WX.n++;S.workXp=WX;var bl0=info(S.xp).lv;S.xp+=gx;levelCheck(bl0)}var xs=gx?' · 경험치 +'+gx:'';
+  banner('일 끝! +'+pay+' G'+xs,j.n+' 1시간 완료'+(aw===0?' · 딴짓 0회 보너스 +'+bon+' G':' · 딴짓 '+aw+'회'));toast(aw===0?'딴짓 0회! 보너스 +'+bon+' G까지 총 +'+pay+' G'+xs:'1시간 집중 완료! +'+pay+' G'+xs+' · 딴짓 '+aw+'회 · 다음엔 0회에 도전해요');document.body.classList.remove('focus');chime();releaseWake();save();render();return true}
 function updateWorkClock(){if(!S)return;var st=workState(),now=Date.now();if(st==='done'){checkWork();return}
   var j=jobOf(st==='working'?S.work.job:S.job),cl=document.getElementById('wkClock'),bar=document.getElementById('wkBar'),sb=document.getElementById('wkStatus'),bs=document.getElementById('wkStart'),bq=document.getElementById('wkQuit'),pw=document.getElementById('pwork'),tw=document.getElementById('tWork');
-  document.getElementById('wkWage').textContent=j.n+' · 시급 '+wageOf(j)+' G';cl.className='clock';
+  document.getElementById('wkWage').textContent=j.n+' · 시급 '+wageOf(j)+' G';var wx=document.getElementById('wkXp');if(wx){var xl=workXpLeft();wx.textContent=xl?'⭐ 오늘 경험치 보상 '+xl+'번 남음 · 1시간 완료 +'+WORK_XP+' (딴짓 0회면 +'+(WORK_XP+WORK_XP_CLEAN)+')':'⭐ 오늘 경험치 보상은 다 받았어요 · 지금부터는 급여만 들어와요';wx.className='wkxp'+(xl?'':' done')}cl.className='clock';
   document.body.classList.toggle('focus',st==='working');document.getElementById('wkAway').hidden=st!=='working';document.getElementById('wkCalm').hidden=st!=='working';document.getElementById('wkLock').hidden=st!=='working';
   if(st==='working'){var rem=S.work.start+WORK_MS-now;var CQ=['휴대폰은 엎어 두고, 지금 할 일 하나만 해요.','숨을 길게 한 번 쉬고 다시 집중해요.','알림은 나중에 봐도 괜찮아요.','조금 지루해도 괜찮아요. 그게 집중이에요.','끝나면 '+S.name+'의 지갑이 두둑해져요.','물 한 모금 마시고 이어서 해요.'];document.getElementById('wkCalm').textContent=CQ[Math.floor((WORK_MS-rem)/300000)%CQ.length];cl.textContent=fmt(rem);cl.classList.add('run');bar.style.width=Math.round((1-rem/WORK_MS)*100)+'%';sb.innerHTML='';var s1=document.createElement('b');s1.textContent=josa(j.n,'로서','으로서')+' 일을 하는 중이에요.';sb.appendChild(s1);var s2=document.createElement('span');s2.textContent='끝나면 '+wageOf(j)+' G가 들어와요.';sb.appendChild(s2);awayUI();bs.hidden=true;bq.hidden=false;pw.hidden=false;pw.textContent='집중 '+fmt(rem);tw.textContent='집중하는 중 · '+fmt(rem)}
   else if(st==='rest'){var rr=S.workCd-now;cl.textContent=fmt(rr);cl.classList.add('rest');bar.style.width=Math.round((1-rr/CD_MS)*100)+'%';sb.textContent='쉬는 시간이에요. 물 한 잔 마시고 몸을 풀어요.';bs.hidden=false;bs.disabled=true;bs.textContent='쉬는 중';bq.hidden=true;pw.hidden=true;tw.textContent='쉬는 시간 '+fmt(rr)}
