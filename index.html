@@ -516,6 +516,9 @@ h3.sub.sp{margin-top:18px}
 @keyframes mpop{50%{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.mailpop{animation:none}}
 .mlist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto}
+.mgift{background:#ffe9a8;color:#2a1a10;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;box-shadow:0 0 0 2px var(--edge),inset 0 0 0 2px #e0a820}
+.mgift b{font-size:14px}.mgift p{margin:0;font-size:13px;grid-column:1;overflow-wrap:anywhere;word-break:keep-all}.mgift em{font-style:normal;font-size:13px;color:#7a4a10;grid-column:1;font-weight:700}
+.mgift .gget{grid-column:2;grid-row:1/4;font-size:13px;padding:8px 12px}
 .mletter{background:#f4ecd8;color:#2a1a10;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;box-shadow:0 0 0 2px var(--edge)}
 .mletter.new{box-shadow:0 0 0 2px var(--edge),inset 4px 0 0 #e0303a}
 .mletter b{font-size:14px}.mletter em{font-style:normal;font-size:12px;color:#8a6a4a;grid-column:1}
@@ -1022,7 +1025,7 @@ body.gated{overflow:hidden}
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="mailM" hidden>
   <div class="frame mbox mailbox2" role="dialog" aria-modal="true" aria-labelledby="mailT">
-    <div class="vhead"><h2 id="mailT">📮 우편함</h2><p id="mailSub">최근 7일 동안 받은 편지예요</p></div>
+    <div class="vhead"><h2 id="mailT">📮 우편함</h2><p id="mailSub">업적 보상과 최근 7일 동안 받은 편지예요</p></div>
     <div class="mlist" id="mailList"></div>
     <button class="btn ghost vexit" type="button" id="mailClose">나가기</button>
   </div>
@@ -2045,7 +2048,7 @@ function mailUnread(){if(!UID||!joined)return 0;var seen=(+S.mailSeen||0);return
 function myAcc(){var a={};DSHOP.forEach(function(it){if(!it.use&&it.g!=='title'&&S.own[it.k]&&S.wear[it.k])a[it.k]=1});return a}
 function myTitle(){return cleanT(S.ttext)}
 function myStyle(){return ownStyle(S.tstyle)&&TSTY[S.tstyle]?S.tstyle:'s_basic'}
-function sceneState(){var A0=myAcc();return{mail:joined?{style:mailStyle(A0),unread:mailUnread()}:null,hap:hapNow(),hat:S.hat,hair:S.hair,outfit:S.outfit,acc:myAcc(),home:S.home,car:S.car,plant:S.plant,pet:S.pet,dragC:S.dragC||'black',books:S.books|0,gym:S.gym|0,bank:S.bank|0,lv:info(S.xp).lv,gender:S.gender,cheers:UID?cheersFor(UID,true).length:0,partner:S.partner?{g:partnerG(),look:partnerLook()}:null,working:workState()==='working'}}
+function sceneState(){var A0=myAcc();return{mail:{style:mailStyle(A0),unread:mailUnread()+(achReady().length?1:0)},hap:hapNow(),hat:S.hat,hair:S.hair,outfit:S.outfit,acc:myAcc(),home:S.home,car:S.car,plant:S.plant,pet:S.pet,dragC:S.dragC||'black',books:S.books|0,gym:S.gym|0,bank:S.bank|0,lv:info(S.xp).lv,gender:S.gender,cheers:UID?cheersFor(UID,true).length:0,partner:S.partner?{g:partnerG(),look:partnerLook()}:null,working:workState()==='working'}}
 var place='out',trans=null,juiceT0=0,floats=[],confetti=[],juiceUntil=0;
 var DIG={'0':['111','101','101','101','111'],'1':['010','110','010','010','111'],'2':['111','001','111','100','111'],'3':['111','001','111','001','111'],'4':['101','101','111','001','001'],'5':['111','100','111','001','111'],'6':['111','100','111','101','111'],'7':['111','001','010','010','010'],'8':['111','101','111','101','111'],'9':['111','101','111','001','111'],'+':['000','010','111','010','000']};
 function pxText(c,s,x,y,col){for(var i=0;i<s.length;i++){var g=DIG[s[i]];if(!g)continue;for(var r=0;r<5;r++)for(var q=0;q<3;q++)if(g[r][q]==='1'){px(c,x+i*4+q+1,y+r+1,1,1,OUT);px(c,x+i*4+q,y+r,1,1,col)}}}
@@ -3103,9 +3106,10 @@ function renderVillage0(){
     var lines=['[나자식키우기 성장 마을 · '+(new Date().getMonth()+1)+'/'+new Date().getDate()+']'];list.forEach(function(m){var td=m.date===tk&&m.total;lines.push((td&&m.done>=m.total?'★ ':'· ')+(m.name||'주민')+' Lv.'+(m.lv|0)+' — '+(td?'오늘 '+m.done+'/'+m.total:'아직')+', 연속 '+(m.streak|0)+'일'+(m.chal===tk?', 도전 성공':''))});var V2=vgState();lines.splice(1,0,'오늘의 도전: '+chalOf(tk),'이번 주 공동 목표: '+V2.sum+'/'+V2.target);
     var tx=lines.join('\n');try{navigator.clipboard.writeText(tx).then(function(){toast('복사했어요. 습관방에 붙여넣어 보세요')},function(){toast('복사가 막혀 있어요')})}catch(e){toast('복사가 막혀 있어요')}});
   if(list.length)act.appendChild(cp)}
-function renderMailPop(){var b=document.getElementById('mailPop');if(!b)return;var n=mailUnread();b.hidden=!n;if(n)b.textContent='📮 편지 '+n+'통'}
+function renderMailPop(){var b=document.getElementById('mailPop');if(!b)return;var n=mailUnread(),r=achReady().length;b.hidden=!(n||r);b.textContent=n&&r?'📮 편지 '+n+'통 · 🎁 보상':r?'🎁 업적 보상 도착':'📮 편지 '+n+'통';b.setAttribute('aria-label',(n?'새 편지 '+n+'통':'')+(n&&r?', ':'')+(r?'받을 업적 보상 '+r+'개':'')+' — 우편함 열기')}
 function openMail(){var L=document.getElementById('mailList');L.innerHTML='';var seen=(+S.mailSeen||0),list=UID?cheersFor(UID,false):[];
-  if(!list.length){var e=document.createElement('p');e.className='mempty';e.textContent=joined?'아직 받은 편지가 없어요. 먼저 이웃에게 편지를 써 보세요!':'마을에 내 집을 지으면 우체통이 생겨요.';L.appendChild(e)}
+  var R=achReady();if(R.length){var g=document.createElement('div');g.className='mgift';var gh=document.createElement('b');gh.textContent='🏆 업적 보상이 도착했어요';var gl=document.createElement('p');gl.textContent=R.slice(0,3).map(function(a){return '「'+a.n+'」'}).join(' ')+(R.length>3?' 외 '+(R.length-3)+'개':'');var sum=R.reduce(function(t,a){return t+a.dia},0),tl=R.filter(function(a){return a.title}).length;var gs=document.createElement('em');gs.textContent='💎 다이아 +'+sum+(tl?' · 칭호 문양 '+tl+'개':'');var gb=document.createElement('button');gb.type='button';gb.className='btn gget';gb.textContent='모두 받기';gb.addEventListener('click',function(){claimAll();openMail()});g.appendChild(gh);g.appendChild(gl);g.appendChild(gs);g.appendChild(gb);L.appendChild(g)}
+  if(!list.length){var e=document.createElement('p');e.className='mempty';e.textContent=joined?'아직 받은 편지가 없어요. 먼저 이웃에게 편지를 써 보세요!':'마을에 내 집을 지으면 이웃에게 편지를 받을 수 있어요.';L.appendChild(e)}
   list.forEach(function(c){var d=document.createElement('div');d.className='mletter'+(c.at>seen?' new':'');var nm=document.createElement('b');nm.textContent=memberName(c.from,c.name);var ms=document.createElement('p');ms.textContent=c.msg;var tm=document.createElement('em');var dd=new Date(c.at);tm.textContent=(c.date===today()?'오늘 ':(dd.getMonth()+1)+'/'+dd.getDate()+' ')+String(dd.getHours()).padStart(2,'0')+':'+String(dd.getMinutes()).padStart(2,'0');d.appendChild(nm);d.appendChild(ms);d.appendChild(tm);
     if(joined&&canWrite&&members.some(function(m){return m.id===c.from})){var r=document.createElement('button');r.type='button';r.className='rep';r.textContent='답장 쓰기';r.setAttribute('aria-label',memberName(c.from,c.name)+'에게 답장 쓰기');r.addEventListener('click',function(){closeMail();openVisit(c.from,'out')});d.appendChild(r)}L.appendChild(d)});
   S.mailSeen=Date.now();save();renderMailPop();var M=document.getElementById('mailM');M.hidden=false;setTimeout(function(){document.getElementById('mailClose').focus()},0)}
@@ -3295,7 +3299,7 @@ function go(h){if(location.hash.replace('#','')===h)route();else location.hash=h
 document.getElementById('scene').addEventListener('click',function(e){if(trans)return;var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*160,y=(e.clientY-r.top)/r.height*96,cp=charPos(place,sceneState());
   if(x>=cp.ox+2&&x<=cp.ox+18&&y>=cp.oy){if(!S.setDone){openSet(true);document.getElementById('setF').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}else openLookShop();return}
   if(cp.px!=null&&x>=cp.px+2&&x<=cp.px+18&&y>=cp.oy){go('love');return}
-  if(place==='out'&&joined&&x>=mailX(S.home)-2&&x<=mailX(S.home)+11&&y>=60&&y<=80){openMail();return}
+  if(place==='out'&&x>=mailX(S.home)-2&&x<=mailX(S.home)+11&&y>=60&&y<=80){openMail();return}
   if(place==='out'){if(x<=6+HOMES[clampI(S.home,HOMES)].w+2&&y>=10){goPlace('in');return}if(x>=118&&S.car>0){go('shop');return}}});
 drawMap(document.getElementById('flame').getContext('2d'),FLAME,{a:'#d9482b',b:'#ff8a3a',c:'#ffd84a'},0,0);
 load();if(TRIAL)document.getElementById('trialB').hidden=false;awayBack();render();checkWork();updateDoor();renderVillage();startVillage();route();if(!S.setDone)openSet(true);else showAtt();
