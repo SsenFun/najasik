@@ -535,6 +535,11 @@ h3.sub.sp{margin-top:18px}
 .vtabs button{font:inherit;font-size:14px;cursor:pointer;border:0;padding:8px 4px;background:transparent;color:var(--mute)}
 .vtabs button[aria-selected="true"]{background:var(--panel-hi);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
 .vtabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.spvopt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spvopt .vtabs button{font-size:13px;padding:7px 4px}
+.spvsw{justify-content:center;margin:0 auto}
+.spvfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.spvfoot .price{font-size:15px}.spvfoot .btn{min-width:120px}
+.shop.pvok{cursor:pointer}.shop.pvok .pv{position:relative}.shop.pvok .pv::after{content:'';position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Ccircle cx='4.5' cy='4.5' r='2.6' fill='none' stroke='%231a1430' stroke-width='1.4'/%3E%3Cpath d='M6.5 6.5l2.6 2.6' stroke='%231a1430' stroke-width='1.6'/%3E%3C/svg%3E") center/9px no-repeat;box-shadow:0 0 0 1px var(--edge)}
+@media (hover:hover){.shop.pvok:hover .t b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
 .visitsc{box-shadow:0 0 0 3px var(--edge)}.visitsc canvas{width:100%;height:auto;image-rendering:pixelated;display:block}
 .vcheer{background:var(--panel-lo);padding:12px;display:flex;flex-direction:column;gap:8px}
 .vcheer h3{margin:0;font-size:14px;color:var(--rose)}
@@ -1030,6 +1035,16 @@ body.gated{overflow:hidden}
     <div class="vhead"><h2 id="mailT">📮 우편함</h2><p id="mailSub">업적 보상과 최근 7일 동안 받은 편지예요</p></div>
     <div class="mlist" id="mailList"></div>
     <button class="btn ghost vexit" type="button" id="mailClose">나가기</button>
+  </div>
+</div>
+<div class="modal" id="spvM" hidden>
+  <div class="frame mbox visitbox spvbox" role="dialog" aria-modal="true" aria-labelledby="spvT">
+    <div class="vhead"><h2 id="spvT"></h2><p id="spvD"></p></div>
+    <div class="visitsc"><canvas id="spvC" width="160" height="96" aria-label="미리보기 장면"></canvas></div>
+    <div class="spvopt"><div class="vtabs" id="spvSky" role="tablist" aria-label="배경 시간"><button type="button" role="tab" data-v="day">☀ 낮</button><button type="button" role="tab" data-v="night">☾ 밤</button></div><div class="vtabs" id="spvZoom" role="tablist" aria-label="보는 범위"><button type="button" role="tab" data-v="near">가까이</button><button type="button" role="tab" data-v="far">전체</button></div></div>
+    <div class="dragsw spvsw" id="spvX" hidden role="radiogroup" aria-label="아기 용 색 고르기"></div>
+    <div class="spvfoot"><span id="spvP" class="price"></span><button class="btn" type="button" id="spvBuy"></button></div>
+    <button class="btn ghost vexit" type="button" id="spvClose">닫기</button>
   </div>
 </div>
 <div class="modal" id="visitM" hidden>
@@ -1794,7 +1809,7 @@ function drawMailV(c,x,base,style,unread,f){var flagUp=unread>0,top;
   if(unread>0){var ay=top-7-((f>>2)%2&&!reduce?2:0),ax=x+3;px(c,ax-1,ay-1,3,4,OUT);px(c,ax-3,ay+2,7,1,OUT);px(c,ax-2,ay+3,5,1,OUT);px(c,ax-1,ay+4,3,1,OUT);px(c,ax,ay+5,1,1,OUT);px(c,ax,ay,1,3,'#ff3a3a');px(c,ax-2,ay+2,5,1,'#ff3a3a');px(c,ax-1,ay+3,3,1,'#ff3a3a');px(c,ax,ay+4,1,1,'#ff3a3a')}}
 var FLIES=[[20,62],[48,70],[96,58],[118,72],[140,64],[70,66],[8,72]];
 function drawFlies(c,f,an){FLIES.forEach(function(p,i){if(an&&((f>>1)+i*3)%7<2)return;var dx=an?Math.round(Math.sin((f+i*9)/8)*3):0,dy=an?Math.round(Math.cos((f+i*5)/9)*2):0;px(c,p[0]+dx,p[1]+dy,1,1,'#e8ff7a');c.fillStyle='rgba(232,255,122,.25)';c.fillRect(p[0]+dx-1,p[1]+dy-1,3,3)})}
-var FALL=(function(){var s=11,a=[];function r(){s=(s*16807)%2147483647;return s/2147483647}for(var i=0;i<90;i++)a.push([r()*160|0,r()*96|0,r()]);return a})();
+var FALL=(function(){var s=11,a=[];function r(){s=(s*16807)%2147483647;return s/2147483647}for(var i=0;i<72;i++)a.push([r()*160|0,r()*96|0,r()]);return a})();
 function drawFall(c,f,an,k){FALL.forEach(function(p,i){var sp=k==='snow'?.35+p[2]*.3:.25+p[2]*.2,y=(p[1]+(an?f*sp:0))%100-2,x=(p[0]+(an?Math.round(Math.sin((f+i*7)/12)*(k==='snow'?2:4)):0)+160)%160;
   x=x|0;y=y|0;
   if(k==='snow'){if(p[2]>.72){px(c,x+1,y,1,3,'#ffffff');px(c,x,y+1,3,1,'#ffffff');px(c,x,y,1,1,'#dff3ff');px(c,x+2,y+2,1,1,'#dff3ff')}else if(p[2]>.35)px(c,x,y,2,2,'#ffffff');else px(c,x,y,1,1,'#f0f8ff')}
@@ -2570,7 +2585,7 @@ document.querySelectorAll('[data-play]').forEach(function(b){b.addEventListener(
 document.getElementById('fishBtn').addEventListener('click',fishTap);document.getElementById('fishC').addEventListener('click',fishTap);document.getElementById('brBtn').addEventListener('click',brTap);document.getElementById('tabFish').addEventListener('click',function(){setPlayTab('fish')});document.getElementById('tabBr').addEventListener('click',function(){setPlayTab('br')});
 document.querySelectorAll('.tiles a.tile').forEach(function(a){a.addEventListener('click',function(e){var v=a.getAttribute('href').slice(1);if(obLocked(v)){e.preventDefault();toast(josa(OB_NAME[v],'는','은')+' '+OB_UNLOCK[v]+'일차에 열려요')}})});
 document.getElementById('hapBtn').addEventListener('click',openHap);
-document.getElementById('mailPop').addEventListener('click',openMail);document.getElementById('mailClose').addEventListener('click',closeMail);document.getElementById('mailM').addEventListener('click',function(e){if(e.target===this)closeMail()});document.getElementById('mailM').addEventListener('keydown',function(e){if(e.key==='Escape')closeMail()});document.getElementById('visitClose').addEventListener('click',closeVisit);document.getElementById('visitM').addEventListener('keydown',function(e){if(e.key==='Escape')closeVisit()});document.getElementById('visitM').addEventListener('click',function(e){if(e.target===this)closeVisit()});document.getElementById('hapClose').addEventListener('click',function(){document.getElementById('hapM').hidden=true;document.getElementById('hapBtn').focus()});
+document.getElementById('mailPop').addEventListener('click',openMail);document.getElementById('mailClose').addEventListener('click',closeMail);document.getElementById('spvClose').addEventListener('click',closeSpv);document.getElementById('spvM').addEventListener('click',function(e){if(e.target===this)closeSpv()});document.getElementById('spvSky').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!SPV)return;SPV.sky=b.dataset.v;spvSeg('spvSky',SPV.sky);spvDraw()});document.getElementById('spvZoom').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!SPV)return;SPV.zoom=b.dataset.v;spvSeg('spvZoom',SPV.zoom);spvDraw()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&SPV)closeSpv()});document.getElementById('mailM').addEventListener('click',function(e){if(e.target===this)closeMail()});document.getElementById('mailM').addEventListener('keydown',function(e){if(e.key==='Escape')closeMail()});document.getElementById('visitClose').addEventListener('click',closeVisit);document.getElementById('visitM').addEventListener('keydown',function(e){if(e.key==='Escape')closeVisit()});document.getElementById('visitM').addEventListener('click',function(e){if(e.target===this)closeVisit()});document.getElementById('hapClose').addEventListener('click',function(){document.getElementById('hapM').hidden=true;document.getElementById('hapBtn').focus()});
 document.getElementById('hapM').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
 var USE_IC={
  dragdye:{m:['...aaa...','..abcda..','.abcccda.','abccecdda','abceeecda','abcceccda','.abcccda.','..abbda..','...aaa...'],p:{a:'#1a1430',b:'#ff7a9a',c:'#ffd84a',d:'#6ab8f0',e:'#5ac06a'}},
@@ -2591,7 +2606,7 @@ var USE_IC={
  title:{m:['kkkkkkk','kaaaaak','kabbbak','kaaaaak','.kakak.','.ka.ak.','.kk.kk.'],p:{k:OUT,a:'#ffc94a',b:'#fff0b0'}}};
 var OUT_PV={shoot:['night',100,0],airb:['day',100,4],fire:['night',66,0],snow:['night',72,16],petal:['day',72,16],firefly:['night',100,50],bird:['day',56,4],mb_heart:['day',40,56],mb_bird:['day',40,56],mb_cat:['day',40,56],aurora:['night',40,2]};
 function cropScene(k,room){var big=document.createElement('canvas');big.width=160;big.height=96;var bc=big.getContext('2d'),a={},st=sceneState();a[k]=1;st.acc=a;st.partner=null;st.working=false;st.pet=0;st.mail=k.indexOf('mb_')===0?{style:k,unread:0}:null;
-  var cfg=room?['night',0,0]:OUT_PV[k];SKYF=cfg[0];try{if(room)drawRoom(bc,st,false);else{drawWorld(bc,st,false);if(k==='snow'||k==='petal')[17,41,66,93,121].forEach(function(ff){drawFall(bc,ff,true,k)})}}finally{SKYF=null}
+  var cfg=room?['night',0,0]:OUT_PV[k];SKYF=cfg[0];try{if(room)drawRoom(bc,st,false);else{drawWorld(bc,st,false);if(k==='snow'||k==='petal')[17,52,93,121].forEach(function(ff){drawFall(bc,ff,true,k)})}}finally{SKYF=null}
   var x0=cfg[1],y0=cfg[2],cw=32,chh=32;if(k.indexOf('mb_')===0){x0=mailX(st.home)-5;y0=56;cw=22;chh=22}if(room){var RM=ROOMS[clampI(S.home,HOMES)],cpx=charPos('in',st),W=RM.R-RM.L;var FX=function(fr){return RM.L+Math.round(W*fr)-16};var m={lights:[RM.L,0],hang:[FX(.2),0],balloons:[RM.L,0],rug:[cpx.ox-6,66],robot:[RM.L+Math.round((W-24)*.3)-4,66],bubbles:[RM.L+Math.round(W*.5),40],mood:[RM.L,0],fan:[FX(.32),0],dream:[Math.min(RM.R-32,FX(.9)),0],neon:[FX(.7),0],chand:[FX(.5),2]}[k]||[RM.L,0];x0=m[0];y0=m[1]}
   var cv=document.createElement('canvas');cv.width=cw;cv.height=chh;cv.style.width='64px';cv.style.height='64px';cv.getContext('2d').drawImage(big,x0,y0,cw,chh,0,0,cw,chh);return cv}
 function dPreview(k){var cv=document.createElement('canvas'),c,it=DSHOP.filter(function(x){return x.k===k})[0];
@@ -2629,7 +2644,7 @@ function renderDGroup(ds,dGroup){ds.innerHTML='';
     if(!it.use&&(S.own[it.k]||it.free)){btn.className='btn ghost';btn.textContent=it.g==='title'?(on?'쓰는 중':'쓰기'):(on?'끄기':'켜기');if(it.g==='title'&&on)btn.disabled=true;btn.addEventListener('click',function(){dwear(it.k)})}
     else if(it.prize){btn.className='btn ghost';btn.textContent='한정';btn.disabled=true}
     else{btn.className='btn';btn.textContent=it.use?'사용':'구매';btn.disabled=S.dia<it.p||!!blk;btn.addEventListener('click',function(){if(it.k==='regender'&&!btn.dataset.c){btn.dataset.c='1';btn.textContent='한 번 더';setTimeout(function(){btn.dataset.c='';btn.textContent='사용'},3000);return}dbuy(it.k)})}
-    div.appendChild(btn);ds.appendChild(div)})});
+    div.appendChild(btn);if(it.g!=='title'&&!it.use)spvHook(div,{t:'d',k:it.k,it:it,charZ:it.g==='char'});ds.appendChild(div)})});
 
   var I=info(S.xp),h=document.getElementById('howdia'),ms=[3,7,14,21,30],nextS=ms.filter(function(x){return x>S.dsc})[0]||Math.ceil((S.dsc+1)/30)*30,nextL=Math.ceil((I.lv+1)/5)*5;
   h.innerHTML='';if(!foldHead(h,'howdia','다이아 얻는 법','지금 연속 '+S.streak+'일'))return;
@@ -2719,7 +2734,7 @@ function renderLifeShop(sh,I){var ch=document.getElementById('gchips');
     else if(idx<cur){var st2=document.createElement('span');st2.className='lst had';st2.textContent='지나옴';div.appendChild(st2)}
     else if(idx===cur+1){var b=document.createElement('button');b.type='button';b.className='btn pb';var locked=roomLock||lvLock;b.innerHTML=(locked?'잠김':g.verb)+'<small>'+fmtBig(item.p)+'&nbsp;G</small>';b.disabled=locked||S.gold<item.p;b.addEventListener('click',function(){buy(k)});div.appendChild(b)}
     else{var st3=document.createElement('span');st3.className='lst far';st3.innerHTML=fmtBig(item.p)+'&nbsp;G<small>앞 단계부터</small>';div.appendChild(st3)}
-    sh.appendChild(div)});
+    if(idx>0||k==='home'||k==='car')spvHook(div,{t:'life',g:k,idx:idx,charZ:false});sh.appendChild(div)});
   if(cur>=a.length-1){var mx=document.createElement('p');mx.className='lhead done';mx.textContent='★ '+g.label+' 최고 단계를 모두 채웠어요';sh.appendChild(mx)}}
 function ownBag(kind){return kind==='o'?S.ownO:kind==='t'?S.ownT:S.ownH}
 var BASIC_HAIR_P=2;
@@ -2744,7 +2759,7 @@ function lookRow(kind,it){var own=ownedLook(kind,it),g=myG(),on=kind==='o'?S.out
   var bt=document.createElement('button');bt.type='button';
   if(own){bt.className='btn ghost';bt.textContent=kind==='t'?(on?'벗기':'쓰기'):on?(kind==='o'?'입는 중':'하는 중'):(kind==='o'?'입기':'바꾸기');bt.disabled=on&&kind!=='t';bt.addEventListener('click',function(){wearLook(kind,it.id)})}
   else{bt.className='btn';bt.textContent=lock?'잠김':'구매';bt.disabled=!!lock||bal<lookP(kind,it);bt.addEventListener('click',function(){buyLook(kind,it.id)})}
-  div.appendChild(bt);return div}
+  div.appendChild(bt);spvHook(div,{t:'look',kind:kind,k:it.id,charZ:1});return div}
 function myBtn(look,label,sel,onClick){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',!!sel);var cv=document.createElement('canvas');cv.width=20;cv.height=28;drawPerson(cv.getContext('2d'),look,0,0);b.appendChild(cv);var sp=document.createElement('span');sp.textContent=label;b.appendChild(sp);b.addEventListener('click',onClick);return b}
 function wardrobe(box,kind,list){var g=myG(),own=list.filter(function(it){return ownedLook(kind,it)}),h=document.createElement('h3');h.className='sub';h.textContent='보유 · '+own.length+'개';box.appendChild(h);
   var gr=document.createElement('div');gr.className='hpick wgrid';
@@ -3119,6 +3134,31 @@ function openMail(){var L=document.getElementById('mailList');L.innerHTML='';var
   list.forEach(function(c){var d=document.createElement('div');d.className='mletter'+(c.at>seen?' new':'');var nm=document.createElement('b');nm.textContent=memberName(c.from,c.name);var ms=document.createElement('p');ms.textContent=c.msg;var tm=document.createElement('em');var dd=new Date(c.at);tm.textContent=(c.date===today()?'오늘 ':(dd.getMonth()+1)+'/'+dd.getDate()+' ')+String(dd.getHours()).padStart(2,'0')+':'+String(dd.getMinutes()).padStart(2,'0');d.appendChild(nm);d.appendChild(ms);d.appendChild(tm);
     if(joined&&canWrite&&members.some(function(m){return m.id===c.from})){var r=document.createElement('button');r.type='button';r.className='rep';r.textContent='답장 쓰기';r.setAttribute('aria-label',memberName(c.from,c.name)+'에게 답장 쓰기');r.addEventListener('click',function(){closeMail();openVisit(c.from,'out')});d.appendChild(r)}L.appendChild(d)});
   S.mailSeen=Date.now();save();renderMailPop();var M=document.getElementById('mailM');M.hidden=false;setTimeout(function(){document.getElementById('mailClose').focus()},0)}
+
+var SPV=null,SPVT=null;
+function spvHook(div,spec){div.classList.add('pvok');div.addEventListener('click',function(e){if(e.target.closest('button,input,select,a,[role=radio]'))return;openSpv(spec,div)})}
+function spvState(spec){var st=sceneState();st.partner=st.partner;var k=spec.k;
+  if(spec.charZ)st.pet=0;
+  if(spec.t==='look'){if(spec.kind==='o')st.outfit=k;else if(spec.kind==='t')st.hat=k;else{st.hair=k;st.hat=''}st.place='out'}
+  else if(spec.t==='d'){var it=spec.it;st.acc=merge(st.acc||{});st.acc[k]=1;if(k.indexOf('mb_')===0){st.mail=merge(st.mail||{},{style:k,unread:0});['mb_heart','mb_bird','mb_cat'].forEach(function(m){if(m!==k)delete st.acc[m]})}
+    if(it.grp)DSHOP.forEach(function(x){if(x.grp===it.grp&&x.k!==k)delete st.acc[x.k]});st.place=it.g==='room'?'in':'out'}
+  else if(spec.t==='life'){st[spec.g]=spec.idx;if(spec.g==='pet'&&spec.idx===8)st.dragC=(S.pet|0)>=8?(S.dragC||'black'):DRAGPICK;st.place=(spec.g==='home'||spec.g==='car'||spec.g==='pet')?'out':'in'}
+  return st}
+function spvDraw(){if(!SPV)return;var c=document.getElementById('spvC'),g=c.getContext('2d'),st=SPV.st,big=document.createElement('canvas');big.width=160;big.height=96;big.id='spvC';var bc=big.getContext('2d');
+  SKYF=SPV.sky;try{if(st.place==='in')drawRoom(bc,st,true);else drawWorld(bc,st,true)}finally{SKYF=null}
+  g.imageSmoothingEnabled=false;g.clearRect(0,0,160,96);
+  if(SPV.zoom==='near'&&SPV.charZ){var cp=charPos(st.place,st),cx=cp.ox+10,cy=cp.oy+12,w=80,h=48,x0=Math.max(0,Math.min(160-w,cx-w/2)),y0=Math.max(0,Math.min(96-h,cy-h/2+4));g.drawImage(big,x0,y0,w,h,0,0,160,96)}
+  else g.drawImage(big,0,0)}
+function spvSeg(id,val){document.querySelectorAll('#'+id+' button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.v===val)})}
+function openSpv(spec,row){var st=spvState(spec),nm=row.querySelector('.t b'),ds=row.querySelector('.t > span:not(.price):not(.own):not(.ln)'),pr=row.querySelector('.t .price, .t .own, :scope > .lst'),rb=row.querySelector(':scope > button.btn, :scope > .btn');
+  var isNow=sky()==='night'?'night':'day';SPV={spec:spec,st:st,sky:isNow,zoom:spec.charZ?'near':'far',charZ:!!spec.charZ,row:row};
+  document.getElementById('spvT').textContent=nm?nm.firstChild.textContent.trim():'';document.getElementById('spvD').textContent=ds?ds.textContent:'';
+  var p=document.getElementById('spvP');p.textContent=pr?pr.textContent:'';p.className=pr?pr.className:'price';
+  var bb=document.getElementById('spvBuy');if(rb){bb.hidden=false;bb.innerHTML=rb.innerHTML;bb.disabled=rb.disabled;bb.className=rb.className;bb.onclick=function(){rb.click();closeSpv()}}else bb.hidden=true;
+  var X=document.getElementById('spvX');X.innerHTML='';X.hidden=!(spec.t==='life'&&spec.g==='pet'&&spec.idx===8&&(S.pet|0)<8);if(!X.hidden)DRAGC.forEach(function(dc){var sb=document.createElement('button');sb.type='button';sb.setAttribute('role','radio');sb.setAttribute('aria-checked',DRAGPICK===dc[0]);sb.title=dc[1];sb.setAttribute('aria-label',dc[1]);sb.style.background=dc[2].c;sb.style.setProperty('--w',dc[2].W);sb.addEventListener('click',function(){DRAGPICK=dc[0];SPV.st.dragC=dc[0];X.querySelectorAll('button').forEach(function(q){q.setAttribute('aria-checked',q===sb)});render();var nr=document.querySelectorAll('#shop .shop.pvok');rb=nr[nr.length-1]&&nr[nr.length-1].querySelector(':scope > .btn');if(rb){bb.disabled=rb.disabled;bb.onclick=function(){rb.click();closeSpv()}}spvDraw()});X.appendChild(sb)});
+  document.getElementById('spvZoom').hidden=!spec.charZ;spvSeg('spvSky',SPV.sky);spvSeg('spvZoom',SPV.zoom);
+  document.getElementById('spvM').hidden=false;spvDraw();clearInterval(SPVT);SPVT=setInterval(spvDraw,250);setTimeout(function(){document.getElementById('spvClose').focus()},0)}
+function closeSpv(){document.getElementById('spvM').hidden=true;clearInterval(SPVT);SPVT=null;SPV=null}
 function closeMail(){document.getElementById('mailM').hidden=true}
 var VISIT={id:null,place:'out',raf:0};
 function visitMember(){return VISIT.id?(members.filter(function(m){return m.id===VISIT.id})[0]||null):null}
