@@ -874,13 +874,12 @@ body.gated{overflow:hidden}
     </div>
     <div id="paneK" hidden>
       <p class="vnote">꾸미기는 모두 다이아로 사요. 한 번 산 것은 언제든 다시 쓰거나 끌 수 있어요.</p>
-      <div class="dchips" id="kchips" role="tablist" aria-label="꾸미기 종류"><button type="button" role="tab" data-k="o" aria-selected="true">옷</button><button type="button" role="tab" data-k="t" aria-selected="false">모자</button><button type="button" role="tab" data-k="h" aria-selected="false">머리</button><button type="button" role="tab" data-k="char" aria-selected="false">악세사리</button><button type="button" role="tab" data-k="out" aria-selected="false">바깥 풍경</button><button type="button" role="tab" data-k="room" aria-selected="false">집 안 장식</button><button type="button" role="tab" data-k="title" aria-selected="false">칭호</button></div>
+      <div class="dchips" id="kchips" role="tablist" aria-label="꾸미기 종류"><button type="button" role="tab" data-k="o" aria-selected="true">옷</button><button type="button" role="tab" data-k="t" aria-selected="false">모자</button><button type="button" role="tab" data-k="h" aria-selected="false">머리</button><button type="button" role="tab" data-k="char" aria-selected="false">악세사리</button><button type="button" role="tab" data-k="out" aria-selected="false">바깥 풍경</button><button type="button" role="tab" data-k="title" aria-selected="false">칭호</button></div>
       <div class="kgrp" data-k="o"><div id="oshop"></div></div>
       <div class="kgrp" data-k="t" hidden><div id="tshop"></div></div>
       <div class="kgrp" data-k="h" hidden><div id="hshop"></div></div>
       <div class="kgrp" data-k="char" hidden><div id="dsx-char"></div></div>
       <div class="kgrp" data-k="out" hidden><div id="dsx-out"></div></div>
-      <div class="kgrp" data-k="room" hidden><div id="dsx-room"></div></div>
       <div class="kgrp" data-k="title" hidden><div id="dsx-title"></div></div>
     </div>
     <div id="paneD" hidden>
@@ -1322,17 +1321,6 @@ var DSHOP=[
  {k:'aurora',g:'out',n:'오로라',p:25,desc:'밤하늘에 초록빛 오로라가 일렁여요.'},
  {k:'rain',g:'out',n:'무지개',p:25,desc:'낮과 해질녘 하늘에 무지개가 떠요.'},
  {k:'fire',g:'out',n:'불꽃놀이',p:40,desc:'해질녘과 밤에 불꽃이 터져요.'},
- {k:'rug',g:'room',n:'동그란 러그',p:6,desc:'캐릭터 발밑에 까는 폭신한 러그예요.'},
- {k:'dream',g:'room',n:'드림캐처',p:6,desc:'천장 끝에 매다는 깃털 드림캐처예요. 살랑살랑 흔들려요.'},
- {k:'hang',g:'room',n:'행잉 플랜트',p:9,desc:'천장에 매다는 덩굴 화분이에요.'},
- {k:'lights',g:'room',n:'꼬마전구',p:12,desc:'천장을 따라 알록달록한 전구가 깜빡여요.'},
- {k:'balloons',g:'room',n:'풍선 다발',p:12,desc:'천장 구석에 둥실 떠 있는 풍선 다발이에요.'},
- {k:'fan',g:'room',n:'실링팬',p:15,desc:'천장에서 빙글빙글 도는 우드 실링팬과 전구예요.'},
- {k:'bubbles',g:'room',n:'비눗방울',p:18,desc:'방 안 가득 비눗방울이 둥실둥실 떠올라요.'},
- {k:'robot',g:'room',n:'로봇 청소기',p:22,desc:'바닥을 왔다 갔다 하며 청소해요.'},
- {k:'mood',g:'room',n:'무드 조명',p:25,desc:'방 전체가 어두운 보랏빛으로 바뀌고 천장에 LED 띠가 흘러요.'},
- {k:'neon',g:'room',n:'네온 하트 사인',p:30,desc:'천장에 매단 핑크 네온 하트. 방 안을 분홍빛으로 물들여요.'},
- {k:'chand',g:'room',n:'크리스탈 샹들리에',p:45,desc:'방 한가운데 빛나는 황금 샹들리에. 크리스탈이 반짝이고 방 전체에 따뜻한 빛이 퍼져요.'},
  {k:'s_basic',g:'title',n:'기본',p:0,desc:'누구나 쓸 수 있어요.',free:true},
  {k:'s_ribbon',g:'title',n:'리본',p:5,desc:'분홍 리본이 달려요.'},
  {k:'s_leaf',g:'title',n:'새싹',p:5,desc:'파릇파릇한 새싹이에요.'},
@@ -1352,7 +1340,7 @@ var DSHOP=[
  {k:'s_legend',g:'title',n:'전설',p:0,desc:'한정 문양 · 업적 「Lv.50」 보상이에요.',prize:true},
  {k:'s_home',g:'title',n:'드림하우스',p:0,desc:'한정 문양 · 업적 「생활 올 마스터」 보상이에요.',prize:true}];
 (function(){var gi={},i=0;DSHOP.forEach(function(x,j){if(!(x.g in gi))gi[x.g]=i++;x._o=j});DSHOP.sort(function(a,b){return gi[a.g]-gi[b.g]||(a.g==='char'?(a.p-b.p):0)||a._o-b._o})})();
-var DGROUPS=[['use','소모품 · 쓰면 사라져요'],['char','악세사리'],['out','바깥 풍경'],['room','집 안 장식'],['title','칭호 · 문구는 직접 쓰고 문양을 골라요']];
+var DGROUPS=[['use','소모품 · 쓰면 사라져요'],['char','악세사리'],['out','바깥 풍경'],['title','칭호 · 문구는 직접 쓰고 문양을 골라요']];
 var TSTY={s_basic:{bg:'#24264a',fg:'#ffd84a',bd:'#ffd84a'},s_ribbon:{bg:'#ffd0e0',fg:'#a8305a',bd:'#ff7aa8',m:['a.....a','aa...aa','aaabaaa','.abbba.','aaabaaa','aa...aa','a.....a'],p:{a:'#ff7aa8',b:'#c83a6a'}},
  s_leaf:{bg:'#d8f5c8',fg:'#2f6a2a',bd:'#5fc46a',m:['....aa.','...aaa.','..aaba.','.aaba..','.aba...','.b.....','b......'],p:{a:'#5fc46a',b:'#2f7a3c'}},
  s_heart:{bg:'#ffe0e4',fg:'#b02a3a',bd:'#e0453a',m:['.aa.aa.','abaaaaa','aaaaaaa','.aaaaa.','..aaa..','...a...','.......'],p:{a:'#e0453a',b:'#ffb0b8'}},
@@ -1381,7 +1369,7 @@ function hapB(k){return HAP_T[hapTier(hapNow())][k]}
 function hapG(){if(!S.hapGot||S.hapGot.date!==today())S.hapGot={date:today(),q:{},all:0,note:0,chal:0,cs:0,cr:0};return S.hapGot}
 function hapAdd(n,why){var b=hapNow(),tb=hapTier(b);S.hap=Math.max(0,Math.min(100,b+n));if(S.cnt&&S.hap>(S.cnt.hapMax|0))S.cnt.hapMax=S.hap;var ta=hapTier(S.hap);if(n>0&&why)hapPop=why+' 행복도 +'+n;if(ta!==tb)hapTierMsg=ta>tb?'행복도 '+HAP_T[ta].n+' 단계가 됐어요!':'행복도가 '+HAP_T[ta].n+' 단계로 내려갔어요'}
 var hapPop='',hapTierMsg='';
-function comfort(){var c=Math.round((S.home|0)*.3+(S.pet|0)*.5+(S.plant|0)*.4);['lights','disco'].forEach(function(k){if(S.own[k]&&S.wear[k])c++});return Math.min(6,c)}
+function comfort(){var c=Math.round((S.home|0)*.3+(S.pet|0)*.5+(S.plant|0)*.4);return Math.min(6,c)}
 function fmtBig(n){n=n|0;if(n>=1e8)return(Math.floor(n/1e7)/10)+'억';if(n>=1e5)return Math.floor(n/1e4)+'만';return n.toLocaleString('ko-KR')}
 function fmtN(n){return(n|0).toLocaleString('ko-KR')}
 function boostOn(k){return!!(S&&S.boost&&S.boost.date===today()&&S.boost[k])}
@@ -1675,6 +1663,7 @@ function normalize(){
  if(S.own&&S.own.glasses&&!S.glRef){S.dia=(S.dia|0)+9;delete S.own.glasses;if(S.wear)delete S.wear.glasses;S.glRef=1;pendingNote=(pendingNote?pendingNote+' · ':'')+'동그란 안경이 상점에서 빠져서 다이아 9개를 돌려드렸어요'}
  if(S.work&&S.work.awayAt&&Date.now()<S.work.start+WORK_MS+600000){/* counted in awayBack on first check */}
  if(!S.roomV){var RMV={bunting:9,mobile:12,stars:22,disco:22},rf3=0;for(var rk in RMV)if(S.own&&S.own[rk]){rf3+=RMV[rk];delete S.own[rk];if(S.wear)delete S.wear[rk]}if(rf3){S.dia=(S.dia|0)+rf3;pendingNote=(pendingNote?pendingNote+' · ':'')+'없어진 집 안 장식 값 다이아 '+rf3+'개를 돌려드렸어요'}S.roomV=1}
+ if(!S.roomV2){var RMV2={rug:6,dream:6,hang:9,lights:12,balloons:12,fan:15,bubbles:18,robot:22,mood:25,neon:30,chand:45},rf4=0;for(var rk2 in RMV2)if(S.own&&S.own[rk2])rf4+=RMV2[rk2];if(rf4){S.dia=(S.dia|0)+rf4;pendingNote=(pendingNote?pendingNote+' · ':'')+'집 안 장식이 없어져서 산 값 다이아 '+rf4+'개를 돌려드렸어요'}S.roomV2=1}
  if(!S.pcV){if(S.partner){var pp=S.partner;pp.ownO=pp.ownO||{};pp.ownT=pp.ownT||{};if(pp.outfit&&S.ownO&&S.ownO[pp.outfit])pp.ownO[pp.outfit]=1;if(pp.hat&&S.ownT&&S.ownT[pp.hat])pp.ownT[pp.hat]=1}S.pcV=1}
  if(S.own&&S.own.mailbox&&!S.mbRef){delete S.own.mailbox;if(S.wear)delete S.wear.mailbox;S.dia=(S.dia|0)+6;pendingNote=(pendingNote?pendingNote+' · ':'')+'이제 우체통이 집 앞에 기본으로 생겨요. 예전에 산 빨간 우체통 값 6다이아를 돌려드렸어요';}S.mbRef=1;
  if(!S.wdia||typeof S.wdia!=='object')S.wdia={};var wdk=Object.keys(S.wdia).sort(function(a,b){return parseKey(a)-parseKey(b)});while(wdk.length>12)delete S.wdia[wdk.shift()];
@@ -3496,10 +3485,7 @@ function drawRoom(c,st,live){DRAGCUR=st.dragC||'black';
   else if(lv===7)roomHK(c,L,R,t,eve,f,an,on);
   else roomPH(c,L,R,t,eve,f,an,on);
   var cp=charPos('in',st);
-  drawRug(c,st,cp,L,R);
   var plv=clampI(st.pet,PETS);
-  drawRobot(c,st,f,an,L,R);
-  drawRoomAcc(c,st,f,an,L,R);
   drawFigures(c,st,cp,f,an,night,live);
   if(plv!==4)drawPetAt(c,(c.canvas.id||'x')+':in',plv,L+4,R-(PETS[plv].w|0)-4,cp.pet[0],cp.pet[1],cp.ox+10,f,an);
   if(plv===4)drawParrot(c,(c.canvas.id||'x')+':in',st,cp,f,an);
@@ -4061,7 +4047,7 @@ function dPreview(k){var cv=document.createElement('canvas'),c,it=DSHOP.filter(f
     else{var a={};a[k]=1;drawCharAcc(c,stageIdx(info(S.xp).lv),wideW?10:3,8,{g:S.gender,acc:a,look:{g:myG(),hair:S.hair,outfit:S.outfit,hat:S.hat}})}}
   return cv}
 var dGroup='char',RENAME_V='';
-function renderDShop(){renderDGroup(document.getElementById('dshop'),'use');['char','out','room','title'].forEach(function(g){var el=document.getElementById('dsx-'+g);if(el)renderDGroup(el,g)})}
+function renderDShop(){renderDGroup(document.getElementById('dshop'),'use');['char','out','title'].forEach(function(g){var el=document.getElementById('dsx-'+g);if(el)renderDGroup(el,g)})}
 function renderDGroup(ds,dGroup){ds.innerHTML='';
   if(dGroup==='title'){var te=document.createElement('div');te.className='tedit';var tl=document.createElement('label');tl.textContent='내 칭호 문구 · 최대 8자';tl.htmlFor='ttIn';te.appendChild(tl);var tr=document.createElement('div');tr.className='namef';var ti=document.createElement('input');ti.id='ttIn';ti.maxLength=8;ti.placeholder='예: 낭만술사';ti.value=S.ttext||'';tr.appendChild(ti);var tb2=document.createElement('button');tb2.type='button';tb2.className='btn';tb2.textContent='저장';tr.appendChild(tb2);te.appendChild(tr);
     var pvw=document.createElement('div');pvw.className='tprev';var pvl=document.createElement('span');pvl.textContent='미리보기';pvw.appendChild(pvl);var pvb=document.createElement('span');pvw.appendChild(pvb);te.appendChild(pvw);
@@ -4109,7 +4095,7 @@ function openHap(){var h=Math.round(hapNow()),tr=hapTier(h),T=HAP_T[tr],G=hapG()
   hd('오늘 올릴 수 있는 것');var nq=Object.keys(G.q).length;
   row('퀘스트 하나 끝낼 때마다 (오늘 '+nq+'개)','+2');row('오늘 퀘스트 전부 끝내기','+5',G.all?'ok':'');row('오늘의 도전 성공','+3',G.chal?'ok':'');row('오늘 한 줄 쓰기','+3',G.note?'ok':'');
   row('성장 마을에서 편지 보내기 ('+G.cs+'/3)','+2',G.cs>=3?'ok':'');row('편지 받기 ('+G.cr+'/3)','+2',G.cr>=3?'ok':'');
-  hd('매일 0시에 바뀌는 것');var cf=comfort();row('집·반려동물·식물·집 안 장식이 채워줘요 (최대 6)','+'+cf);if(S.partner)row(S.partner.name+'의 애정도 70 이상','+2',(S.partner.love|0)>=70?'':'neg');row('하루가 지나면 조금씩 줄어요','-3','neg');row('퀘스트를 하나도 안 한 날','-5 더','neg');
+  hd('매일 0시에 바뀌는 것');var cf=comfort();row('집·반려동물·식물이 채워줘요 (최대 6)','+'+cf);if(S.partner)row(S.partner.name+'의 애정도 70 이상','+2',(S.partner.love|0)>=70?'':'neg');row('하루가 지나면 조금씩 줄어요','-3','neg');row('퀘스트를 하나도 안 한 날','-5 더','neg');
   hd('단계별 효과');[[0,'지침 (0~29)','시무룩한 얼굴 · 비구름'],[1,'보통 (30~59)','효과 없음'],[2,'좋음 (60~84)','경험치 +10% · 시급 +10%'],[3,'최고 (85~100)','경험치 +20% · 시급 +15% · 복권 1~3등 확률 1.5배 · 웃는 얼굴']].forEach(function(r){row(r[1],r[2],'fx'+(tr===r[0]?' on':''))});
   var p=document.createElement('p');p.className='vnote';p.style.marginTop='8px';p.textContent='집을 넓히고 반려동물과 식물을 키울수록 매일 채워지는 행복이 커져요. 행복도는 성장 마을에도 보여요.';box.appendChild(p);
   document.getElementById('hapM').hidden=false;setTimeout(function(){document.getElementById('hapClose').focus()},0)}
