@@ -2229,20 +2229,29 @@ function persianRug(c,x,y,w,h){var B='#7a1e24',F='#b8323a',C='#f0dcc0',N='#24345
   var cx=x+(w>>1),cy=y+(h>>1),r=Math.min(5,(h>>1)-3);for(var d=-r;d<=r;d++){var k=r-Math.abs(d);px(c,cx-k*2,cy+d,k*4+1,1,N)}
   for(var d=-r+2;d<=r-2;d++){var k=r-2-Math.abs(d);px(c,cx-k*2,cy+d,k*4+1,1,G)}px(c,cx-1,cy,3,1,F);
   [[x+6,y+5],[x+w-7,y+5],[x+6,y+h-6],[x+w-7,y+h-6]].forEach(function(p){px(c,p[0]-1,p[1],3,1,N);px(c,p[0],p[1]-1,1,3,N);px(c,p[0],p[1],1,1,G)})}
+function floorLampJ(c,x,eve){var B='#b8893a',BH='#e8c070',BD='#7a5a22',S=eve?'#fff0c8':'#f2e8d4',SD=eve?'#f0d8a0':'#dccfb4',SH=eve?'#ffffff':'#fbf6ea';
+  if(eve)warmGlow(c,x-12,30,25,48,.12);
+  px(c,x,18,1,3,OUT);px(c,x-1,17,3,1,OUT);px(c,x,17,1,1,BH);
+  for(var i=0;i<10;i++){var hw=3+Math.round(i*0.45);px(c,x-hw-1,21+i,hw*2+3,1,OUT)}
+  for(var i=0;i<9;i++){var hw=3+Math.round(i*0.45);px(c,x-hw,21+i,hw*2+1,1,S);px(c,x-hw,21+i,1,1,SH);px(c,x+hw,21+i,1,1,SD);for(var k=x-hw+1;k<x+hw;k++)if(((k-x)%3+3)%3===1&&i>0)px(c,k,21+i,1,1,SD)}
+  px(c,x-7,30,15,2,OUT);px(c,x-6,30,13,1,'#8a5a32');px(c,x-6,31,13,1,'#c8a060');
+  px(c,x-1,32,3,42,OUT);px(c,x,32,1,42,B);px(c,x,32,1,42,B);for(var y=36;y<72;y+=12){px(c,x-2,y,5,3,OUT);px(c,x-1,y+1,3,1,BH);px(c,x-1,y,3,1,B)}
+  px(c,x-5,73,11,4,OUT);px(c,x-4,74,9,2,B);px(c,x-4,74,9,1,BH);px(c,x-3,75,7,1,BD);if(eve){c.fillStyle='rgba(255,236,190,.35)';c.fillRect(x-4,31,9,2)}}
 PHX.J1b={name:'화이트 웨인스코팅 거실 (수정)',out:PHX.A2t.out,room:function(c,L,R,t,eve,f,an,on){
-  px(c,L,0,R-L,70,'#f7f4ec');px(c,0,0,160,2,'#e4ddcc');px(c,L,40,R-L,25,'#ffffff');px(c,L,40,R-L,1,'#d8d0bc');px(c,L,41,R-L,1,'#ffffff');
-  for(var x=L+4;x<R-14;x+=20){px(c,x,45,16,16,'#ece6d6');px(c,x+1,46,14,14,'#ffffff')}
-  rBase(c,L,R,'#ffffff');oakFloor(c,L,R,'#d6a86e','#bc8c56');
-  gView(c,50,9,54,28,t,'#ffffff',27,null);px(c,48,38,58,2,'#ffffff');px(c,48,40,58,1,'#d8d0bc');
+  var WQ=window.J1W||{up:'#c8d0b4',top:'#a8b494',wa:'#f6f2e6',ln:'#c8c0a4',pn:'#e8e2d0'};
+  px(c,L,0,R-L,70,WQ.up);px(c,0,0,160,2,WQ.top);px(c,L,40,R-L,25,WQ.wa);px(c,L,40,R-L,1,WQ.ln);px(c,L,41,R-L,1,WQ.wa);
+  for(var x=L+4;x<R-14;x+=20){px(c,x,45,16,16,WQ.pn);px(c,x+1,46,14,14,WQ.wa)}
+  rBase(c,L,R,WQ.wa);oakFloor(c,L,R,'#d6a86e','#bc8c56');
+  gView(c,50,9,54,28,t,'#ffffff',27,null);px(c,48,38,58,2,WQ.wa);px(c,48,40,58,1,WQ.ln);
   px(c,38,4,80,2,OUT);px(c,39,4,78,1,'#8a5a32');px(c,36,3,3,4,OUT);px(c,117,3,3,4,OUT);
   var CC=window.J1C||'#2f4f8a';curtainF(c,40,1,6,46,26,CC);curtainF(c,115,-1,6,46,26,CC);
   // fireplace down to floor
   fireplaceW(c,122,40,32,30,an,f,'#b86048','#e4ddcc');for(var y=42,i=0;y<70;y+=3,i++){var inFb=y>=51;for(var x=122;x<154;x++){if(inFb&&x>=126&&x<=149)continue;px(c,x,y,1,1,'#9a4a38')}for(var x=122+(i%2?2:5);x<154;x+=6){if(inFb&&x>=126&&x<=149)continue;px(c,x,y-2,1,2,'#9a4a38')}}px(c,122,40,32,1,'#c87058');px(c,119,70,38,4,OUT);px(c,120,70,36,3,'#ece6da');px(c,120,70,36,1,'#ffffff');
   px(c,127,30,2,6,'#f4ecd8');px(c,127,29,2,1,eve?'#ffd84a':'#e8dcc4');px(c,147,30,2,6,'#f4ecd8');px(c,147,29,2,1,eve?'#ffd84a':'#e8dcc4');[[131,'#5e7a3e',7],[133,'#c86a50',8],[135,'#e8dcc4',6]].forEach(function(b){px(c,b[0],37-b[2],2,b[2],b[1]);px(c,b[0],37-b[2],2,1,dk(b[1],1.2))});px(c,130,36,8,1,OUT);px(c,139,32,6,5,OUT);px(c,140,33,4,4,'#c8764e');px(c,140,33,4,1,'#e08a5e');[[140,30],[142,28],[144,30],[141,31]].forEach(function(p){disc(c,p[0],p[1],1,'#5fb86a')});
-  c.save();c.translate(0,-8);floorLamp(c,9,eve,'#f4ecd8');c.restore();sofaQ(c,23,50,28,['#4a7ac8','#5e8cd6','#7aa4e4','#3e68b0','#2e5490','#8a5a32']);
-  persianRug(c,10,76,56,15);
-  var T='#8a5a36',TH='#b07a4e',TD='#5e3a22';px(c,23,77,30,5,OUT);px(c,24,78,28,1,TH);px(c,24,79,28,1,T);px(c,24,80,28,1,TD);[25,49].forEach(function(lx){px(c,lx-1,82,4,7,OUT);px(c,lx,82,2,6,T);px(c,lx,82,1,6,TH)});px(c,27,85,22,2,OUT);px(c,28,85,20,1,T);[30,34,38].forEach(function(bx,i){px(c,bx,84,3,1,['#c86a50','#e8dcc4','#5e7a3e'][i])});
-  rLaptop(c,31,68,on,f,an);px(c,46,72,4,5,OUT);px(c,47,73,2,4,'#ffffff');px(c,49,74,1,2,OUT);
+  floorLampJ(c,9,eve);sofaQ(c,22,50,36,['#4a7ac8','#5e8cd6','#7aa4e4','#3e68b0','#2e5490','#8a5a32']);
+  persianRug(c,12,76,56,15);
+  var T='#8a5a36',TH='#b07a4e',TD='#5e3a22';px(c,25,77,30,5,OUT);px(c,26,78,28,1,TH);px(c,26,79,28,1,T);px(c,26,80,28,1,TD);[27,51].forEach(function(lx){px(c,lx-1,82,4,7,OUT);px(c,lx,82,2,6,T);px(c,lx,82,1,6,TH)});px(c,29,85,22,2,OUT);px(c,30,85,20,1,T);[32,36,40].forEach(function(bx,i){px(c,bx,84,3,1,['#c86a50','#e8dcc4','#5e7a3e'][i])});
+  rLaptop(c,33,68,on,f,an);px(c,48,72,4,5,OUT);px(c,49,73,2,4,'#ffffff');px(c,51,74,1,2,OUT);
   if(eve)warmGlow(c,122,66,34,8,.12)}};
 
 PHX.J1c={name:'커튼 네이비',out:PHX.A2t.out,room:function(){window.J1C='#2f4f8a';PHX.J1b.room.apply(this,arguments);window.J1C=null}};
@@ -2932,7 +2941,7 @@ PHX.GA2={name:'벽돌 상가 고시원',out:function(c,x,base,night,blink){var W
   window.GNF=1;builtinDesk(c,R-30,28,58,'#d2b088',on,f,an);window.GNF=null;px(c,R-12,52,5,6,OUT);px(c,R-11,53,3,5,'#ffffff');
   c.save();c.translate(0,-3);var SW='#b8865a';px(c,R-23,71,14,4,OUT);px(c,R-22,71,12,2,'#d2a070');px(c,R-22,71,12,1,'#e8c090');px(c,R-22,73,12,1,dk(SW,.8));[R-21,R-12].forEach(function(lx){px(c,lx-1,75,3,10,OUT);px(c,lx,75,1,9,SW)});px(c,R-20,80,8,1,SW);c.restore();
   fluo(c,(L+R)>>1,6,eve);
-  px(c,L+32,84,32,9,OUT);px(c,L+33,85,30,7,'#e8e4da')}};
+  px(c,L+24,84,32,9,OUT);px(c,L+25,85,30,7,'#e8e4da')}};
 
 // GB 리모델링 고시텔;
 
