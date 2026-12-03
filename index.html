@@ -3497,8 +3497,6 @@ function drawRoom(c,st,live){DRAGCUR=st.dragC||'black';
   else roomPH(c,L,R,t,eve,f,an,on);
   var cp=charPos('in',st);
   drawRug(c,st,cp,L,R);
-  if(lv<HOBBY_HOME){var SP=[{b:[104,61],g:[90,96],p:[60,40]},{b:[86,80],g:[96,96],p:[106,59]},{b:[40,82],g:[14,95],p:[42,st.books?(st.books>=2?71:76):82]}][lv];if(st.books)drawBooks(c,Math.min(2,st.books),SP.b[0],SP.b[1]);if(st.gym)drawGym(c,Math.min(2,st.gym),SP.g[0],SP.g[1]);if(st.bank)drawBank(c,Math.min(2,st.bank),SP.p[0],SP.p[1])}
-  drawPlant(c,clampI(st.plant,PLANTS),cp.plant[0],cp.plant[1]);
   var plv=clampI(st.pet,PETS);
   drawRobot(c,st,f,an,L,R);
   drawRoomAcc(c,st,f,an,L,R);
@@ -3523,10 +3521,10 @@ function juice(xp,gold,big){if(reduce)return;var now=performance.now();juiceT0=n
   if(big){var cols=['#ffc94a','#ff7a8a','#5fd38d','#8fe3ff','#f4ecd8'];for(var i=0;i<46;i++)confetti.push({x:Math.random()*160,y:-4-Math.random()*20,vx:(Math.random()-.5)*20,vy:10+Math.random()*16,col:cols[i%5],t0:now+Math.random()*300})}
   juiceUntil=now+(big?2400:1300);requestAnimationFrame(juiceStep)}
 function juiceStep(){if(performance.now()<juiceUntil){drawScene();requestAnimationFrame(juiceStep)}else drawScene()}
-function drawScene(){var st=sceneState();if(place==='hobby'&&S.home<HOBBY_HOME)place='in';if(place==='in')drawRoom(sc,st,true);else if(place==='hobby')drawHobby(sc,st,true);else drawWorld(sc,st,true);if(trans)drawBars()}
+function drawScene(){var st=sceneState();if(place==='hobby')place='in';if(place==='in')drawRoom(sc,st,true);else if(place==='hobby')drawHobby(sc,st,true);else drawWorld(sc,st,true);if(trans)drawBars()}
 function drawBars(){var p=(performance.now()-trans.t0)/560,w=p<.5?p*2:Math.max(0,(1-p)*2),bw=Math.min(80,Math.round(w*80));if(bw<=0)return;px(sc,0,0,bw,96,'#0f1026');px(sc,160-bw,0,bw,96,'#0f1026');px(sc,bw-1,0,1,96,'#ffc94a');px(sc,160-bw,0,1,96,'#ffc94a')}
-function nextPlace(){return place==='out'?'in':place==='in'?(S&&S.home>=HOBBY_HOME?'hobby':'out'):'out'}
-function altPlace(){return place==='in'&&S&&S.home>=HOBBY_HOME?'out':place==='hobby'?'in':null}
+function nextPlace(){return place==='out'?'in':'out'}
+function altPlace(){return null}
 function updateDoor(){var b=document.getElementById('doorBtn'),n=nextPlace(),b2=document.getElementById('doorBtn2'),a=altPlace();b.textContent=n==='in'?'집 안으로 ▸':n==='hobby'?'취미방으로 ▸':place==='hobby'?'밖으로 ▸':'◂ 밖으로';b.setAttribute('aria-label',n==='in'?'집 안으로 들어가기':n==='hobby'?'취미방으로 가기':'집 밖으로 나가기');
   if(b2){b2.hidden=!a;if(a){b2.textContent=a==='out'?'◂ 밖으로':'◂ 거실로';b2.setAttribute('aria-label',a==='out'?'집 밖으로 나가기':'거실로 돌아가기')}}
   document.getElementById('scene').setAttribute('aria-label',place==='in'?'집 안 장면. 캐릭터를 누르면 캐릭터 설정이 열려요.':'집 밖 장면. 집을 누르면 집 안으로, 탈것을 누르면 상점으로 가요.')}
@@ -3559,7 +3557,7 @@ function toggle(id){
   levelCheck(before);
   save();render()}
 function buy(kind){var s=SHOP.filter(function(x){return x.k===kind})[0],a=s.a,nx=(S[kind]|0)+1;if(nx>=a.length||S.gold<a[nx].p||info(S.xp).lv<a[nx].lv)return;if(a[nx].room&&S.home<HOBBY_HOME)return;S.gold-=a[nx].p;S[kind]=nx;if(kind==='pet'&&nx===8)S.dragC=DRAGPICK;var hob=kind==='books'||kind==='gym'||kind==='bank';
-  if(kind==='home'&&nx===HOBBY_HOME){banner(a[nx].n+' 이사!','방이 하나 더 생겨서 취미방이 열렸어요');toast('집 안에서 「취미방으로」를 누르면 갈 수 있어요')}else{banner(a[nx].n+' '+s.verb+'!','');toast(a[nx].n+' '+s.verb+' 완료! '+(hob?(S.home>=HOBBY_HOME?'취미방에서 볼 수 있어요':'집 안 구석에 놓았어요'):kind==='pet'||kind==='plant'?'집 안에서 볼 수 있어요':'메인 화면에 나타나요'))}save();render()}
+  if(kind==='home'&&nx===HOBBY_HOME){banner(a[nx].n+' 이사!','이제 책장·운동 기구·저금통 3단계부터 살 수 있어요')}else{banner(a[nx].n+' '+s.verb+'!','');toast(a[nx].n+' '+s.verb+' 완료! '+(hob?(S.home>=HOBBY_HOME?'취미방에서 볼 수 있어요':'집 안 구석에 놓았어요'):kind==='pet'||kind==='plant'?'집 안에서 볼 수 있어요':'메인 화면에 나타나요'))}save();render()}
 
 var LOTTO=[{r:'1등',p:.005,dia:10,s:'crown'},{r:'2등',p:.015,dia:3,s:'dia'},{r:'3등',p:.05,dia:1,s:'star'},{r:'4등',p:.15,gold:100,s:'coin'},{r:'5등',p:.20,gold:30,s:'clover'}];
 var LOTTO_PRICE=100,LOTTO_MAX=3;function lottoMax(){return LOTTO_MAX+(boostOn('tix')?2:0)}
@@ -3855,7 +3853,7 @@ var ACH=[
  {k:'lv35',g:'life',n:'Lv.35',d:'레벨 35 달성',v:function(){return info(S.xp).lv},n0:35,dia:6},
  {k:'lv40',g:'life',n:'Lv.40',d:'레벨 40 달성',v:function(){return info(S.xp).lv},n0:40,dia:8},
  {k:'home1',g:'life',n:'독립',d:'원룸으로 첫 이사',v:function(){return S.home|0},n0:1,dia:1},
- {k:'home3',g:'life',n:'방이 하나 더',d:'투룸 빌라로 이사해 취미방 열기',v:function(){return S.home|0},n0:3,dia:2},
+ {k:'home3',g:'life',n:'방이 하나 더',d:'투룸 빌라로 이사하기',v:function(){return S.home|0},n0:3,dia:2},
  {k:'home7',g:'life',n:'기와집의 낭만',d:'한옥으로 이사',v:function(){return S.home|0},n0:7,dia:4},
  {k:'car1',g:'life',n:'첫 탈것',d:'탈것 처음 장만하기',v:function(){return S.car|0},n0:1,dia:1},
  {k:'pet1',g:'life',n:'첫 반려동물',d:'반려동물 처음 입양하기',v:function(){return S.pet|0},n0:1,dia:1},
@@ -3866,7 +3864,7 @@ var ACH=[
  {k:'gymM',g:'life',n:'홈짐 완성',d:'운동 기구 마지막 단계',v:function(){return S.gym|0},n0:8,dia:5},
  {k:'bank1',g:'life',n:'첫 저금통',d:'저금통 처음 마련하기',v:function(){return S.bank|0},n0:1,dia:1},
  {k:'bankM',g:'life',n:'VIP 고객',d:'은행 VIP 라운지',v:function(){return S.bank|0},n0:8,dia:5},
- {k:'hobbyM',g:'life',n:'취미방 완성',d:'책장·운동 기구·저금통 모두 마지막 단계',v:function(){return[S.books,S.gym,S.bank].filter(function(x){return x>=8}).length},n0:3,dia:10},
+ {k:'hobbyM',g:'life',n:'취미 올 마스터',d:'책장·운동 기구·저금통 모두 마지막 단계',v:function(){return[S.books,S.gym,S.bank].filter(function(x){return x>=8}).length},n0:3,dia:10},
  {k:'lifeG',g:'life',n:'생활 그랜드 마스터',d:'생활 7가지 모두 마지막 단계',v:function(){return[S.home,S.car,S.pet,S.plant,S.books,S.gym,S.bank].filter(function(x){return x>=8}).length},n0:7,dia:15},
  {k:'outfitM',g:'life',n:'옷장 부자',d:'옷 11벌 모으기',v:function(){return cntOwn(OUTFITS,S.ownO)},n0:11,dia:3},
  {k:'hatM',g:'life',n:'모자 수집가',d:'모자 6개 모두 모으기',v:function(){return cntOwn(HATS,S.ownT)},n0:6,dia:3},
@@ -4169,7 +4167,7 @@ function renderLifeShop(sh,I){var ch=document.getElementById('gchips');
     var t=document.createElement('div');t.className='t';var bb=document.createElement('b');bb.textContent=item.n+' ';var sm=document.createElement('small');sm.className='stg';sm.textContent=idx===0?'기본':idx+'단계';bb.appendChild(sm);t.appendChild(bb);
     var ef=document.createElement('span');ef.className='eff';ef.textContent=k==='bank'?'매일 이자 '+BANK[idx].r+'% · 최대 '+BANK[idx].cap+'G':idx?L0.lab+' +'+(idx*L0.per)+'%':'보너스 없음';t.appendChild(ef);
     var roomLock=item.room&&S.home<HOBBY_HOME,lvLock=I.lv<item.lv;
-    if(idx>cur&&(roomLock||lvLock)){var lk=document.createElement('span');lk.className=idx===cur+1?'lock ln':'ln lsoft';lk.textContent=roomLock?'투룸 빌라부터 들일 수 있어요':'Lv.'+item.lv+'에 열려요';t.appendChild(lk)}
+    if(idx>cur&&(roomLock||lvLock)){var lk=document.createElement('span');lk.className=idx===cur+1?'lock ln':'ln lsoft';lk.textContent=roomLock?'투룸 빌라부터 살 수 있어요':'Lv.'+item.lv+'에 열려요';t.appendChild(lk)}
     if(k==='pet'&&idx===8&&cur<8){var cr=document.createElement('div');cr.className='dragsw';cr.setAttribute('role','radiogroup');cr.setAttribute('aria-label','아기 용 색 고르기');DRAGC.forEach(function(dc){var sb=document.createElement('button');sb.type='button';sb.setAttribute('role','radio');sb.setAttribute('aria-checked',DRAGPICK===dc[0]);sb.title=dc[1];sb.setAttribute('aria-label',dc[1]);sb.style.background=dc[2].c;sb.style.setProperty('--w',dc[2].W);sb.addEventListener('click',function(){DRAGPICK=dc[0];render()});cr.appendChild(sb)});var cn=document.createElement('span');cn.className='ln lsoft';cn.textContent='고른 색: '+dragPal(DRAGPICK)[1]+' · 사면 이 색으로 와요';t.appendChild(cr);t.appendChild(cn)}
     if(k==='pet'&&idx===8&&cur>=8){var cn2=document.createElement('span');cn2.className='ln lsoft';cn2.textContent='색: '+dragPal(S.dragC||'black')[1]+' · 소모품의 용 물감으로 바꿀 수 있어요';t.appendChild(cn2)}
     div.appendChild(t);
@@ -4177,7 +4175,7 @@ function renderLifeShop(sh,I){var ch=document.getElementById('gchips');
     else if(idx<cur){var st2=document.createElement('span');st2.className='lst had';st2.textContent='지나옴';div.appendChild(st2)}
     else if(idx===cur+1){var b=document.createElement('button');b.type='button';b.className='btn pb';var locked=roomLock||lvLock;b.innerHTML=(locked?'잠김':g.verb)+'<small>'+fmtBig(item.p)+'&nbsp;G</small>';b.disabled=locked||S.gold<item.p;b.addEventListener('click',function(){buy(k)});div.appendChild(b)}
     else{var st3=document.createElement('span');st3.className='lst far';st3.innerHTML=fmtBig(item.p)+'&nbsp;G<small>앞 단계부터</small>';div.appendChild(st3)}
-    if(idx>0||k==='home'||k==='car')spvHook(div,{t:'life',g:k,idx:idx,charZ:false});sh.appendChild(div)});
+    if(k==='home'||k==='car'||k==='pet')spvHook(div,{t:'life',g:k,idx:idx,charZ:false});sh.appendChild(div)});
   if(cur>=a.length-1){var mx=document.createElement('p');mx.className='lhead done';mx.textContent='★ '+g.label+' 최고 단계를 모두 채웠어요';sh.appendChild(mx)}}
 function ownBag(kind){return kind==='o'?S.ownO:kind==='t'?S.ownT:S.ownH}
 var BASIC_HAIR_P=2;
@@ -4606,7 +4604,7 @@ function visitDraw(){var m=visitMember(),cv=document.getElementById('visitC');if
 function visitLoop(){if(document.getElementById('visitM').hidden){VISIT.raf=0;return}visitDraw();VISIT.raf=setTimeout(visitLoop,120)}
 function openVisit(id,place,toLetter){VISIT.id=id;VISIT.place=place||'out';var m=visitMember();if(!m)return;var nm=m.name||'주민';
   document.getElementById('visitT').textContent=nm+'의 집';var H=HOMES[clampI(m.home,HOMES)];document.getElementById('visitSub').textContent='Lv.'+(m.lv|0)+' · '+(H?H.n:'')+(m.tt?' · '+m.tt:'');
-  var tabs=document.getElementById('visitTabs');tabs.innerHTML='';var P=[['out','집 밖'],['in','집 안']];if((m.home|0)>=HOBBY_HOME)P.push(['hobby','취미방']);if(VISIT.place==='hobby'&&(m.home|0)<HOBBY_HOME)VISIT.place='in';
+  var tabs=document.getElementById('visitTabs');tabs.innerHTML='';var P=[['out','집 밖'],['in','집 안']];if(VISIT.place==='hobby')VISIT.place='in';
   P.forEach(function(p){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',VISIT.place===p[0]);b.textContent=p[1];b.addEventListener('click',function(){VISIT.place=p[0];openVisit(id,p[0])});tabs.appendChild(b)});
   renderVisitCheer();var M=document.getElementById('visitM'),was=M.hidden;M.hidden=false;if(was){setTimeout(function(){if(toLetter){var vc=document.getElementById('visitCheer');vc.scrollIntoView({block:'nearest'});var c1=vc.querySelector('button');if(c1)c1.focus({preventScroll:true})}else document.getElementById('visitClose').focus()},0)}if(!VISIT.raf)visitLoop();else visitDraw()}
 function renderVisitCheer(){var m=visitMember(),box=document.getElementById('visitCheer');box.innerHTML='';if(!m)return;
