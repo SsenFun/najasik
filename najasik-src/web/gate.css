@@ -1,0 +1,10 @@
+#loginGate{position:fixed;inset:0;z-index:200;background:var(--night);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+#loginGate[hidden]{display:none}
+.lgin{max-width:360px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center}
+.lgin h1{font-size:28px}
+.lgin p{margin:0;color:var(--ink);line-height:1.7}
+.kk{font:inherit;font-size:16px;font-weight:700;cursor:pointer;border:0;padding:14px;background:#FEE500;color:#191919;border-radius:6px}
+.kk:disabled{opacity:.7}
+.lgskip{font:inherit;font-size:12px;cursor:pointer;border:0;background:none;color:var(--mute);text-decoration:underline;padding:6px}
+.lgmsg{color:var(--rose)!important;font-size:12px}
+body.gated{overflow:hidden}
