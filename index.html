@@ -461,7 +461,6 @@ h3.sub.sp{margin-top:18px}
 .pmsg{margin:4px 0 0;text-align:center;font-weight:700;min-height:1.4em}
 .pbtn{justify-content:center;margin:10px 0 6px}
 #fishNote,#drNote,#lNote{margin-top:14px}
-body.kk{padding-top:58px}.kkbar{position:fixed;top:0;left:0;right:0;z-index:99999;padding-top:max(10px,env(safe-area-inset-top,0px))!important;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#ffd84a;color:#1e1b2e;font-size:13px;line-height:1.4;border-bottom:3px solid #1e1b2e}.kkbar button{flex:none;font:inherit;font-weight:700;padding:8px 10px;background:#1e1b2e;color:#ffd84a;border:0}
 #v-play.view,#v-lotto.view{gap:0}
 .drpad{display:flex;gap:10px;margin:10px 0 4px}.drpad[hidden]{display:none}.drpad button{flex:1;min-height:72px;font:inherit;font-size:22px;line-height:1;color:#1e1b2e;background:#ffd84a;border:3px solid #1e1b2e;box-shadow:0 4px 0 #1e1b2e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.drpad button small{font-size:12px}.drpad button.on,.drpad button:active{transform:translateY(3px);box-shadow:0 1px 0 #1e1b2e;background:#ffe68a}
 #fishNote,#brNote{text-align:center}
@@ -5011,7 +5010,6 @@ document.getElementById('scene').addEventListener('click',function(e){if(trans)r
   if(place==='out'&&x>=mailX(S.home)-2&&x<=mailX(S.home)+11&&y>=60&&y<=80){openMail();return}
   if(place==='out'){if(x<=6+HOMES[clampI(S.home,HOMES)].w+2&&y>=10){goPlace('in');return}if(x>=118&&S.plant>0){gGroup='plant';go('shop');render();return}}});
 drawMap(document.getElementById('flame').getContext('2d'),FLAME,{a:'#d9482b',b:'#ff8a3a',c:'#ffd84a'},0,0);
-(function(){try{if(!/KAKAOTALK/i.test(navigator.userAgent))return;var b=document.createElement('div');b.className='kkbar';b.setAttribute('role','note');b.innerHTML='<span>카카오톡 안에서는 기록이 따로 저장돼요. 평소 쓰던 앱이나 브라우저로 열어 주세요.</span><button type="button">바깥에서 열기</button>';b.querySelector('button').addEventListener('click',function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0])});document.body.insertBefore(b,document.body.firstChild);document.body.classList.add('kk')}catch(e){}})();
 load();if(TRIAL)document.getElementById('trialB').hidden=false;awayBack();render();checkWork();updateDoor();renderVillage();startVillage();route();if(!S.setDone)openSet(true);else showAtt();
 setInterval(updateWorkClock,1000);
 document.addEventListener('visibilitychange',function(){if(!S)return;if(document.visibilityState!=='visible'){if(workState()==='working'&&!S.work.awayAt){S.work.awayAt=Date.now();save()}return}awayBack();if(S.work)updateWorkClock();if(!checkWork()&&workState()==='working'&&!WL)requestWake();if(rollover()){save();render();showAtt()}});
