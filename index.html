@@ -1362,7 +1362,8 @@ function myG(){return S&&S.gender==='f'?'f':'m'}
 function partnerLookG(pg){return{g:pg,hair:pg==='f'?'f2':'m3',outfit:'o0',hat:''}}
 function partnerLook(){var pg=partnerG(),p=S&&S.partner,d=partnerLookG(pg);if(!p)return d;var h=hairOf(p.hair,pg);if(h.id!==p.hair||(h.p&&!(p.ownH||{})[h.id]))h=hairOf(d.hair,pg);
   var o=outfitOf(p.outfit);if(o.id!==p.outfit||(o.p&&!(p.ownO||{})[o.id]))o=OUTFITS[0];var tt=hatOf(p.hat);if(tt&&!(p.ownT||{})[tt.id])tt=null;return{g:pg,hair:h.id,outfit:o.id,hat:tt?tt.id:''}}
-function pPal(look){return look.outfit==='o0'?PARTNER_PAL[look.g]:null}
+/* 연인도 기본 옷(흰 티와 청바지)을 이름 그대로 입어요 */
+function pPal(look){return null}
 function drawChar(c,si,ox,oy,opt){opt=opt||{};var look=opt.look;if(!look){var g=opt.g?(opt.g==='f'?'f':'m'):myG();look={g:g,hair:S&&g===myG()?S.hair:null,outfit:S?S.outfit:'o0',hat:S?S.hat:''}}drawPerson(c,look,ox,oy,opt)}
 
 /* ---------- homes & vehicles ---------- */
@@ -4856,7 +4857,7 @@ function drawLoveBg(c,t,sh){var W=120,H=60,P=SKY[t],n=t==='night',d=t==='dusk';
 function renderLove(){var no=document.getElementById('loveNo'),yes=document.getElementById('loveYes'),ng=document.getElementById('loveNoGender');no.hidden=yes.hidden=ng.hidden=true;
   if(!S.gender){ng.hidden=false;document.getElementById('lvSince').textContent='';return}
   var pg=partnerG(),si=stageIdx(info(S.xp).lv);
-  if(!S.partner){no.hidden=false;var c=document.getElementById('lvPrev').getContext('2d');c.clearRect(0,0,120,60);drawCrushBg(c,sky());drawPerson(c,partnerLookG(pg),50,24,{pal:PARTNER_PAL[pg]});
+  if(!S.partner){no.hidden=false;var c=document.getElementById('lvPrev').getContext('2d');c.clearRect(0,0,120,60);drawCrushBg(c,sky());drawPerson(c,partnerLookG(pg),50,24);
     document.getElementById('lvIntro').textContent='마음에 드는 '+(pg==='f'?'여자':'남자')+'가 생겼어요! 이름을 지어 주고 매일 조금씩 다가가 보세요. 호감이 80을 넘으면 고백할 수 있어요. 단, 고백 기회는 2번뿐이에요.';fillPerks('lvPerks');document.getElementById('lvSince').textContent='';renderCrush();return}
   yes.hidden=false;var p=S.partner,c2=document.getElementById('lvCouple').getContext('2d');c2.clearRect(0,0,120,60);drawLoveBg(c2,sky());drawCharAcc(c2,si,38,24,{g:S.gender,acc:myAcc()});var pl2=partnerLook();drawPerson(c2,pl2,60,24,{pal:pPal(pl2)});drawMap(c2,HEART,{a:'#ff7a8a',b:'#ffc4d0'},57,22);
   var days=Math.round((parseKey(today())-parseKey(p.since))/864e5)+1;document.getElementById('lvSince').textContent=p.name+' · 사귄 지 '+days+'일';
