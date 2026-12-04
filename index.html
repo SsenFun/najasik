@@ -1121,13 +1121,12 @@ body.gated{overflow:hidden}
   window.claude={use:function(name){return ready().then(function(){if(!session)return null;if(name==='db')return DB;if(name==='user')return USER;return null})}};
   /* 로그인 화면 */
   function gate(){ready().then(function(s){var box=document.getElementById('loginGate'),out=document.getElementById('logoutBtn'),msg=document.getElementById('lgMsg');
-    if(out)out.hidden=!s;if(!box)return;var skip=false;try{skip=sessionStorage.getItem('najasik_skip')==='1'}catch(e){}
+    if(out)out.hidden=!s;if(!box)return;
     if(msg)msg.textContent=window.__loginErr?('로그인하지 못했어요: '+window.__loginErr):'';
-    box.hidden=!!s||(skip&&!window.__loginErr);document.body.classList.toggle('gated',!box.hidden)})}
+    box.hidden=!!s;document.body.classList.toggle('gated',!box.hidden)})}
   document.addEventListener('DOMContentLoaded',function(){
-    var g=document.createElement('div');g.id='loginGate';g.hidden=true;g.innerHTML='<div class="lgin"><h1>나자식키우기</h1><p>루틴을 지키면 내 캐릭터가 자라는 습관 RPG예요.<br>카카오로 로그인하면 기록이 저장돼 폰과 컴퓨터에서 이어지고, 성장 마을에서 함께해요.</p><button type="button" class="kk" id="kkBtn">카카오로 시작하기</button><button type="button" class="lgskip" id="lgSkip">로그인 없이 이 기기에서만 써보기</button><p class="lgmsg" id="lgMsg"></p></div>';document.body.appendChild(g);
+    var g=document.createElement('div');g.id='loginGate';g.hidden=true;g.innerHTML='<div class="lgin"><h1>나자식키우기</h1><p>루틴을 지키면 내 캐릭터가 자라는 습관 RPG예요.<br>카카오로 로그인하면 기록이 저장돼 폰과 컴퓨터에서 이어지고, 성장 마을에서 함께해요.</p><button type="button" class="kk" id="kkBtn">카카오로 시작하기</button><p class="lgmsg" id="lgMsg"></p></div>';document.body.appendChild(g);
     document.getElementById('kkBtn').addEventListener('click',function(){this.disabled=true;this.textContent='카카오로 이동하는 중…';window.najasikLogin()});
-    document.getElementById('lgSkip').addEventListener('click',function(){try{sessionStorage.setItem('najasik_skip','1')}catch(e){}g.hidden=true;document.body.classList.remove('gated')});
     var foot=document.querySelector('.foot');if(foot){var lo=document.createElement('button');lo.className='btn ghost';lo.type='button';lo.id='logoutBtn';lo.hidden=true;lo.textContent='로그아웃';lo.addEventListener('click',function(){var b=this;if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 로그아웃할까요? 한 번 더';setTimeout(function(){b.dataset.c='';b.textContent='로그아웃'},3000);return}window.najasikLogout()});foot.appendChild(lo);
       var li=document.createElement('button');li.className='btn ghost';li.type='button';li.id='loginBtn2';li.textContent='카카오 로그인';li.addEventListener('click',function(){window.najasikLogin()});foot.appendChild(li);ready().then(function(s){li.hidden=!!s})}
     gate()});
