@@ -461,6 +461,7 @@ h3.sub.sp{margin-top:18px}
 .pmsg{margin:4px 0 0;text-align:center;font-weight:700;min-height:1.4em}
 .pbtn{justify-content:center;margin:10px 0 6px}
 #fishNote,#drNote,#lNote{margin-top:14px}
+body.kk{padding-top:58px}.kkbar{position:fixed;top:0;left:0;right:0;z-index:99999;padding-top:max(10px,env(safe-area-inset-top,0px))!important;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#ffd84a;color:#1e1b2e;font-size:13px;line-height:1.4;border-bottom:3px solid #1e1b2e}.kkbar button{flex:none;font:inherit;font-weight:700;padding:8px 10px;background:#1e1b2e;color:#ffd84a;border:0}
 #v-play.view,#v-lotto.view{gap:0}
 .drpad{display:flex;gap:10px;margin:10px 0 4px}.drpad[hidden]{display:none}.drpad button{flex:1;min-height:72px;font:inherit;font-size:22px;line-height:1;color:#1e1b2e;background:#ffd84a;border:3px solid #1e1b2e;box-shadow:0 4px 0 #1e1b2e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.drpad button small{font-size:12px}.drpad button.on,.drpad button:active{transform:translateY(3px);box-shadow:0 1px 0 #1e1b2e;background:#ffe68a}
 #fishNote,#brNote{text-align:center}
@@ -1669,7 +1670,8 @@ function record(){if(!S.hist)S.hist={};var A=active();S.hist[S.date]={d:A.filter
 function fresh(){return{books:0,gym:0,bank:0,intLast:null,back:null,mlv:{},repSeen:{},crush:null,ttext:'',tstyle:'s_basic',fish:{},play:{date:'',n:0,br:''},vgWon:{},ob:{start:''},ach:{},achSeen:{},cnt:{early:0,earlyD:'',cheer:0,week:0,hapMax:50,bestSt:0,visitV:0},hap:50,hapGot:{},title:'',boost:{},lotto:{date:'',n:0,tot:0,dia:0,gold:0,best:0,log:[]},hat:'',ownT:{},chal:{},chalW:{},vgClaim:{},att:{},notes:{},noteGold:{},doneAt:0,hair:null,outfit:'o0',ownH:{},ownO:{},dia:0,dsc:0,shield:0,own:{},wear:{},name:'나',hist:{},pet:0,plant:0,real:{},claimed:1,xp:0,gold:0,streak:0,date:'',done:{},allDone:false,home:0,car:0,seq:0,weekly:[],wseq:0,wdone:{},workLog:{},job:'cvs',
  routines:[]}}
 function guess(r){if(r.c&&CATS[r.c])return r.c;var t=(r.i||'')+r.n;if(/공부|강의|인강|단어|영어|수학|시험|자격증|문제집|복습|예습|study/i.test(t))return'study';if(/취미|그림|드로잉|피아노|기타 연습|악기|사진|뜨개|노래|베이킹|게임|레고|프라모델/.test(t))return'hobby';if(/운동|🏃|헬스|달리|요가|산책/.test(t))return'fit';if(/책|📖|독서/.test(t))return'book';if(/글|✍|일기/.test(t))return'pen';if(/명상|감사|마음/.test(t))return'mind';return'life'}
-function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.routines)S=fresh();normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var BOOTUP=0,REMOTE_OK=false;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.routines)S=fresh();BOOTUP=+S.updated||0;normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var TRIAL=/*TRIAL*/false,TRIAL_LV=50;
 function trialTop(){if(!S)return;var need=0;for(var l=1;l<TRIAL_LV;l++)need+=100+(l-1)*80;if((S.xp|0)<need)S.xp=need;var lv=info(S.xp).lv;if((S.claimed|0)<lv)S.claimed=lv;if((S.gold|0)<1000000)S.gold=1000000;if((S.dia|0)<10000)S.dia=10000}
 function normalize(){
@@ -4722,7 +4724,7 @@ function notifyCheers(){if(!UID)return;if(S){var HG=hapG(),nr=Math.min(3,cheersF
   var fresh=cheersFor(UID,false).filter(function(c){return c.at>seen});
   if(fresh.length){if(seen)toast(memberName(fresh[0].from,fresh[0].name)+'님이 편지를 보냈어요: '+fresh[0].msg);try{localStorage.setItem(SEENKEY,String(fresh[0].at))}catch(e){}}}
 function scheduleSync(){if(!DB||!UID)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,1500)}
-function syncNow(){if(!DB||!UID)return;if(syncing){syncAgain=true;return}syncing=true;
+function syncNow(){if(!DB||!UID||!REMOTE_OK)return;if(syncing){syncAgain=true;return}syncing=true;
   var job=DB.doc('data/users/'+UID+'/state').set({s:JSON.parse(JSON.stringify(S))}).then(function(){if(joined&&canWrite&&!S.trial)return DB.doc('village/'+UID).set(summary())});
   job.catch(function(e){if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}}).then(function(){syncing=false;if(syncAgain){syncAgain=false;syncNow()}})}
 function joinVillage(){
@@ -4835,6 +4837,8 @@ function renderVisitCheer(){var m=visitMember(),box=document.getElementById('vis
   var fr=document.createElement('form');fr.className='row';var inp=document.createElement('input');inp.maxLength=30;inp.placeholder='직접 쓰기 (30자)';inp.setAttribute('aria-label',(m.name||'주민')+'에게 보낼 편지');var sb=document.createElement('button');sb.type='submit';sb.className='btn';sb.textContent='보내기';fr.appendChild(inp);fr.appendChild(sb);
   fr.addEventListener('submit',function(e){e.preventDefault();sendCheer(m.id,inp.value);setTimeout(renderVisitCheer,300)});box.appendChild(fr)}
 function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf){clearTimeout(VISIT.raf);VISIT.raf=0}VISIT.id=null}
+function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
+function startVillageRetry(){if(REMOTE_OK||!DB||!UID)return;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s,rx=rem&&+rem.xp||0,lx=+S.xp||0;if(rem&&rem.routines&&rx>lx){bakLocal('server');S=JSON.parse(JSON.stringify(rem));normalize();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}REMOTE_OK=true;scheduleSync()},function(){setTimeout(startVillageRetry,30000)})}
 function startVillage(){
   if(!window.claude||!window.claude.use){vState='off';renderVillage();return}
   Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){var db=r[0],user=r[1];
@@ -4844,8 +4848,11 @@ function startVillage(){
       if(user.can)Promise.resolve(user.can('data.write')).then(function(v){if(v===false){canWrite=false;renderVillage()}},function(){});
       DB.doc('data/users/'+UID+'/state').get().then(function(snap){
         var rem=snap.exists&&snap.data().s;
-        var locEmpty=!(S.xp>0)&&!Object.keys(S.hist||{}).some(function(k){var h=S.hist[k];return h&&h.d&&h.d.length});if(rem&&rem.routines&&((rem.updated||0)>(S.updated||0)||(locEmpty&&rem.xp>0))){S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();if(S.setDone){document.getElementById('setF').hidden=true;showAtt()}}
-        scheduleSync()},function(){});
+        var locEmpty=!(S.xp>0)&&!Object.keys(S.hist||{}).some(function(k){var h=S.hist[k];return h&&h.d&&h.d.length});
+        // 진행도(경험치)가 더 많은 쪽을 믿는다. 같으면 앱을 열기 전 마지막 저장 시각으로 비교 (열자마자 저장되는 시각은 쓰지 않음)
+        var rx=rem&&+rem.xp||0,lx=+S.xp||0,takeRem=!!(rem&&rem.routines)&&((locEmpty&&rx>0)||rx>lx||(rx===lx&&(+rem.updated||0)>BOOTUP));
+        if(takeRem){bakLocal('server');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();if(S.setDone){document.getElementById('setF').hidden=true;showAtt()}}
+        REMOTE_OK=true;scheduleSync()},function(){setTimeout(startVillageRetry,15000)});
       var timer=setTimeout(function(){if(vState==='loading'){vState='slow';renderVillage()}},10000);
       DB.collection('cheers').onSnapshot(function(snap){cheerDocs=snap.docs.map(function(d){var o=d.data()||{};return{id:d.id,name:typeof o.name==='string'?o.name:'',list:o.list}});notifyCheers();if(vState==='on')renderVillage()},function(){});
       DB.collection('village').onSnapshot(function(snap){
@@ -5004,6 +5011,7 @@ document.getElementById('scene').addEventListener('click',function(e){if(trans)r
   if(place==='out'&&x>=mailX(S.home)-2&&x<=mailX(S.home)+11&&y>=60&&y<=80){openMail();return}
   if(place==='out'){if(x<=6+HOMES[clampI(S.home,HOMES)].w+2&&y>=10){goPlace('in');return}if(x>=118&&S.plant>0){gGroup='plant';go('shop');render();return}}});
 drawMap(document.getElementById('flame').getContext('2d'),FLAME,{a:'#d9482b',b:'#ff8a3a',c:'#ffd84a'},0,0);
+(function(){try{if(!/KAKAOTALK/i.test(navigator.userAgent))return;var b=document.createElement('div');b.className='kkbar';b.setAttribute('role','note');b.innerHTML='<span>카카오톡 안에서는 기록이 따로 저장돼요. 평소 쓰던 앱이나 브라우저로 열어 주세요.</span><button type="button">바깥에서 열기</button>';b.querySelector('button').addEventListener('click',function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0])});document.body.insertBefore(b,document.body.firstChild);document.body.classList.add('kk')}catch(e){}})();
 load();if(TRIAL)document.getElementById('trialB').hidden=false;awayBack();render();checkWork();updateDoor();renderVillage();startVillage();route();if(!S.setDone)openSet(true);else showAtt();
 setInterval(updateWorkClock,1000);
 document.addEventListener('visibilitychange',function(){if(!S)return;if(document.visibilityState!=='visible'){if(workState()==='working'&&!S.work.awayAt){S.work.awayAt=Date.now();save()}return}awayBack();if(S.work)updateWorkClock();if(!checkWork()&&workState()==='working'&&!WL)requestWake();if(rollover()){save();render();showAtt()}});
