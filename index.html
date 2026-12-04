@@ -410,8 +410,9 @@ h3.sub{margin:0 0 8px;font-size:12px;color:var(--mute);font-weight:400}
 .job:focus-within{outline:2px solid var(--ink);outline-offset:1px}
 .note2{color:var(--mute);margin:12px 0 0}
 .lovepv{display:flex;justify-content:center;padding:14px 0;background:var(--panel-lo);margin-bottom:12px}
-#lvPrev{width:60px;height:auto}
-#lvCouple{width:132px;height:auto}
+#lvPrev{width:100%;height:auto}
+.lovepv.lovesc{display:block;padding:0;background:none;margin:3px 0 17px;box-shadow:-3px 0 0 0 var(--edge),3px 0 0 0 var(--edge),0 -3px 0 0 var(--edge),0 3px 0 0 var(--edge)}
+.lovepv.lovesc canvas{width:100%;height:auto;image-rendering:pixelated;display:block}
 .perks{margin:8px 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .perks li{padding-left:16px;text-indent:-16px}
 .perks li::before{content:"♥  ";color:var(--rose)}
@@ -445,6 +446,18 @@ h3.sub.sp{margin-top:18px}
 .dayinfo .memo{display:block;color:var(--ink);margin-top:4px}
 .modal{position:fixed;inset:0;z-index:30;background:rgba(10,10,28,.72);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .mbox{width:100%;max-width:400px;padding:20px 18px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.pcbuy{max-width:340px}
+.pcbcmp{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 0;background:var(--edge);box-shadow:inset 0 0 0 2px var(--panel-hi)}
+.pcbcmp figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pcbcmp canvas{width:80px;height:112px;image-rendering:pixelated}
+.pcbcmp figcaption{font-size:12px;color:var(--mute)}
+.pcbcmp .nw figcaption{color:var(--gold);font-weight:700}
+.pcbcmp figure:not(.nw) canvas{opacity:.55}
+.pcbar{font-size:22px;color:var(--gold)}
+.pcbprice{margin:0;text-align:center;font-size:14px;line-height:1.5}
+.pcbprice b{color:var(--gold)}.pcbprice .lack{color:var(--rose)}
+.pcbacts{display:flex;gap:8px;justify-content:center}
+.pcbacts .btn{min-width:104px}
 .mbox h2{margin:0;font-size:20px;color:var(--gold)}
 .evpill{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 12px;padding:10px 12px;font:inherit;font-size:14px;text-align:left;cursor:pointer;color:#1e1b2e;background:var(--gold);border:0;box-shadow:0 0 0 3px var(--edge),inset 0 -3px 0 #c8962a}.evpill[hidden]{display:none}.evpill b{flex:none;font-size:12px;padding:2px 6px;background:#1e1b2e;color:var(--gold)}.evpill span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.evpill em{flex:none;font-style:normal;font-size:12px;opacity:.7}
 .day.ev::after{content:"★";position:absolute;right:3px;top:2px;font-size:9px;line-height:1;color:#ff6a8a}.day.fut.ev{opacity:.75}.day.fut{cursor:pointer}
@@ -548,6 +561,15 @@ h3.sub.sp{margin-top:18px}
 .lst{flex:none;min-width:64px;text-align:center;font-size:12px;white-space:nowrap}.lst.now{color:var(--leaf);font-weight:700}.lst.had{color:var(--mute)}.lst.far{color:var(--gold);display:flex;flex-direction:column;line-height:1.3}.lst.far small{color:var(--mute);font-size:11px}
 .btn.pb{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;line-height:1.15}.btn.pb small{font-size:11px;font-weight:400;white-space:nowrap}
 .pcust{margin-top:14px;padding-top:12px;border-top:2px dashed var(--panel-lo)}
+.crconf .btn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:2px 0}
+.crconf .btn b{font-size:16px}.crconf .btn small{font-size:12px;font-weight:400;opacity:.85}
+.crconf .need{font-size:12px;line-height:1.5;margin-top:8px}
+#crStage,#lvTierTxt{margin:8px 0 16px;font-size:12px;line-height:1.5}
+#crGiveup{display:block;margin:4px auto 0}
+.lvfoot{text-align:center;margin-top:8px;padding-top:10px;border-top:2px dashed var(--panel-lo)}
+.pcust .hpick{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pcust .hpick span{font-size:11px;min-height:2.4em;display:flex;align-items:center;justify-content:center;word-break:keep-all;padding:0 2px}
+.pcust .hpick button.lk span{white-space:nowrap}
 .pcust h3.sub{margin:10px 0 6px}
 .hpick button.lk{opacity:.55}
 .hpick button.lk span{color:var(--gold)}
@@ -1044,7 +1066,7 @@ body.gated{overflow:hidden}
       <button class="btn" type="button" id="lvSetBtn">캐릭터 설정 열기</button>
     </div>
     <div id="loveNo" hidden>
-      <div class="lovepv"><canvas id="lvPrev" width="20" height="28"></canvas></div>
+      <div class="lovepv lovesc"><canvas id="lvPrev" width="120" height="60"></canvas></div>
       <div id="crStart">
         <p class="vnote" id="lvIntro"></p>
         <p class="need crgone" id="crGone" hidden></p>
@@ -1066,19 +1088,20 @@ body.gated{overflow:hidden}
       <ul class="perks" id="lvPerks"></ul>
     </div>
     <div id="loveYes" hidden>
-      <div class="lovepv"><canvas id="lvCouple" width="44" height="34"></canvas></div>
+      <div class="lovepv lovesc"><canvas id="lvCouple" width="120" height="60"></canvas></div>
       <div class="speech" id="lvLine"></div>
       <div class="lovebar"><span>애정도</span><div class="xp"><i id="lvBar"></i></div><b id="lvVal"></b></div>
       <p class="perk" id="lvTierTxt"></p>
       <div class="pcust" id="pCust">
-        <h3 class="sub">연인 꾸미기 · 연인에게 따로 사 줘요</h3>
+        <h3 class="sub">연인 꾸미기 · 연인에게 선물하세요!</h3>
         <div class="dchips" id="pchips" role="tablist" aria-label="연인 꾸미기 종류"><button type="button" role="tab" data-k="o" aria-selected="true">옷</button><button type="button" role="tab" data-k="t" aria-selected="false">모자</button><button type="button" role="tab" data-k="h" aria-selected="false">머리</button></div>
         <div class="hpick pgrp" data-k="o" id="pcOut"></div>
         <div class="hpick pgrp" data-k="t" id="pcHat" hidden></div>
         <div class="hpick pgrp" data-k="h" id="pcHair" hidden></div>
       </div>
+      <h3 class="sub sp">연인 효과</h3>
       <ul class="perks" id="lvPerks2"></ul>
-      <div class="foot"><button class="btn ghost" id="breakBtn" type="button">헤어지기</button></div>
+      <div class="lvfoot"><button class="skip" id="breakBtn" type="button">헤어지기</button></div>
     </div>
   </div>
  </section>
@@ -1089,6 +1112,14 @@ body.gated{overflow:hidden}
     <div class="vhead"><h2 id="mailT">📮 우편함</h2><p id="mailSub">업적 보상 · 일정 알림 · 최근 7일 동안 받은 편지예요</p></div>
     <div class="mlist" id="mailList"></div>
     <button class="btn ghost vexit" type="button" id="mailClose">나가기</button>
+  </div>
+</div>
+<div class="modal" id="pcBuyM" hidden>
+  <div class="frame mbox pcbuy" role="dialog" aria-modal="true" aria-labelledby="pcbT">
+    <div class="vhead"><h2 id="pcbT"></h2><p id="pcbD"></p></div>
+    <div class="pcbcmp" id="pcbCmp"><figure><canvas id="pcbA" width="20" height="28"></canvas><figcaption>지금</figcaption></figure><span class="pcbar" aria-hidden="true">›</span><figure class="nw"><canvas id="pcbB" width="20" height="28"></canvas><figcaption>선물 후</figcaption></figure></div>
+    <p class="pcbprice" id="pcbP"></p>
+    <div class="pcbacts"><button class="btn ghost" type="button" id="pcbNo">취소</button><button class="btn" type="button" id="pcbYes">선물하기</button></div>
   </div>
 </div>
 <div class="modal" id="spvM" hidden>
@@ -1668,7 +1699,7 @@ function crDateChance(){var a=S.crush.aff|0;return Math.min(90,25+Math.round(a/3
 function crAct(k){var c=crS(),A=c.acts;if(A[k])return;var nm=c.name;
   if(k==='hi'){A.hi=1;crAdd(3,nm+': “'+pickL()+'”')}
   else if(k==='gift'){var g=giftCost();if(S.gold<g)return;S.gold-=g;A.gift=1;crAdd(5,nm+'에게 작은 선물을 줬어요. 호감 +5')}
-  else if(k==='date'){if((c.aff|0)<20)return;A.date=1;if(Math.random()*100<crDateChance()){crAdd(8,nm+josa(nm,'와','과').slice(nm.length)+' 즐거운 데이트! 호감 +8');hapAdd(2)}else{crAdd(1,nm+': “미안, 오늘은 일이 있어서… 다음에 꼭 보자!” 호감 +1')}}
+  else if(k==='meet'){if((c.aff|0)<20)return;if(Math.random()*100<crDateChance()){A.meet=1;crAdd(8,nm+josa(nm,'와','과').slice(nm.length)+' 즐거운 데이트! 호감 +8');hapAdd(2);banner('데이트 성공!',josa(nm,'와','과')+' 즐거운 시간을 보냈어요 · 호감 +8')}else{A.meet=2;crAdd(1,nm+': “미안, 오늘은 일이 있어서… 다음에 꼭 보자!” 호감 +1');toast('이번엔 거절당했어요 · 호감 +1 · 내일 다시 신청할 수 있어요')}}
   else if(k==='sur'){if(S.dia<2)return;S.dia-=2;A.sur=1;crAdd(10,'깜짝 이벤트 대성공! '+nm+'의 얼굴이 빨개졌어요. 호감 +10')}
   save();render()}
 function pickL(){var c=S.crush,arr=CR_LINES[crStage(c.aff|0)];return arr[(new Date().getDate()+(c.name.length))%arr.length]}
@@ -1682,9 +1713,9 @@ function renderCrush(){var st=document.getElementById('crStart'),on=document.get
   document.getElementById('crLine').textContent=crMsg||(c.name+': “'+pickL()+'”');document.getElementById('crBar').style.width=a+'%';document.getElementById('crVal').textContent=a;
   document.getElementById('crStage').textContent=CR_STAGE[si][1]+' · '+CR_STAGE[si][2];
   var box=document.getElementById('crActs');box.innerHTML='';var g=giftCost();
-  [['hi','안부 인사','무료','호감 +3',''],['gift','작은 선물',g+'G','호감 +5',S.gold<g?'골드가 모자라요':''],['date','데이트 신청','성공 확률 '+crDateChance()+'%','성공하면 호감 +8',a<20?'호감 20부터':''],['sur','깜짝 이벤트','다이아 2','호감 +10',S.dia<2?'다이아가 모자라요':'']].forEach(function(x){var b=document.createElement('button');b.type='button';var did=!!A[x[0]];b.disabled=did||!!x[4];if(did)b.className='did';
-    var bb=document.createElement('b');bb.textContent=x[1];b.appendChild(bb);var s1=document.createElement('span');s1.textContent=x[2];b.appendChild(s1);var em=document.createElement('em');em.textContent=did?'오늘 했어요 ✓':(x[4]||x[3]);b.appendChild(em);b.addEventListener('click',function(){crAct(x[0])});box.appendChild(b)});
-  var cb=document.getElementById('crConf'),cn=document.getElementById('crNote');cb.disabled=a<80||!!A.conf;cb.textContent=a>=80?'고백하기 · 성공 확률 '+crChance()+'%':'고백하기 · 호감 80부터';var lf=2-(c.fails|0);cb.textContent+=' · 남은 기회 '+lf+'번';
+  [['hi','안부 인사','무료','호감 +3',''],['gift','작은 선물',g+'G','호감 +5',S.gold<g?'골드가 모자라요':''],['meet','데이트 신청','성공 확률 '+crDateChance()+'%','성공하면 호감 +8',a<20?'호감 20부터':''],['sur','깜짝 이벤트','다이아 2','호감 +10',S.dia<2?'다이아가 모자라요':'']].forEach(function(x){var b=document.createElement('button');b.type='button';var did=!!A[x[0]];b.disabled=did||!!x[4];if(did)b.className='did';
+    var bb=document.createElement('b');bb.textContent=x[1];b.appendChild(bb);var s1=document.createElement('span');s1.textContent=x[2];b.appendChild(s1);var em=document.createElement('em');em.textContent=did?(x[0]==='meet'?(A.meet===1?'데이트 성공 ✓':'오늘은 거절 · 내일 다시'):'오늘 했어요 ✓'):(x[4]||x[3]);b.appendChild(em);b.addEventListener('click',function(){var nm=c.name;if(x[0]==='gift')askCost(nm+'에게 작은 선물을 줄까요?','호감이 5 올라요 · 하루 한 번',g,false,false,'선물하기',function(){crAct('gift')});else if(x[0]==='sur')askCost(nm+'에게 깜짝 이벤트를 할까요?','호감이 10 올라요 · 하루 한 번',2,true,false,'이벤트 하기',function(){crAct('sur')});else crAct(x[0])});box.appendChild(b)});
+  var cb=document.getElementById('crConf'),cn=document.getElementById('crNote');cb.disabled=a<80||!!A.conf;var lf=2-(c.fails|0);cb.innerHTML='';var cbt=document.createElement('b');cbt.textContent='고백하기';var cbs=document.createElement('small');cbs.textContent=(a>=80?'성공 확률 '+crChance()+'%':'호감 80부터')+' · 남은 기회 '+lf+'번';cb.appendChild(cbt);cb.appendChild(cbs);
   cn.textContent=A.conf?'오늘은 마음을 전했어요. 내일 다시 해 봐요.':a<80?'매일 구애하면 호감이 쌓여요. 하루를 건너뛰면 호감이 6씩 줄어요.':'행복도가 높을수록 고백 성공 확률이 올라가요. 고백 기회는 2번뿐이에요. 두 번 거절당하면 친구로 남고 처음부터 다시 시작해요.'}
 var PARTNER_PAL={f:{c:'#f2a0b0',d:'#c8607a',p:'#3a4a6b',b:'#f0f0f4',x:'#f2a0b0'},m:{c:'#7aa8e0',d:'#3a5f9a',p:'#3a3a5a',b:'#3b2a20',x:'#2c3a8c'}};
 var LOVE_LINES=['오늘도 너무 무리하지 마','네가 꾸준한 게 제일 멋져','오늘 하루도 고생 많았어','작은 것부터 하나씩 해보자','네 덕분에 나도 힘이 나','물 마시는 거 잊지 마','이번 주도 같이 힘내자','오늘은 일찍 자자, 내일도 있으니까'],SAD_LINES=['요즘 좀 바빠 보여서 서운해','내일은 같이 해볼까?','기다리고 있을게'];
@@ -4745,7 +4776,7 @@ function renderPCust(){if(!S.partner)return;var p=S.partner,cur=partnerLook(),pg
   var hb=document.getElementById('pcHair');hb.innerHTML='';
   HAIRS.filter(function(h){return h.g===pg}).sort(function(a,b){return(!!a.p-!!b.p)||((a.lv||0)-(b.lv||0))}).forEach(function(h){var own=!h.p||p.ownH[h.id],lk=h.lv&&info(S.xp).lv<h.lv;
     hb.appendChild(pcBtn({g:pg,hair:h.id,outfit:cur.outfit,hat:''},own?h.n:(lk?'Lv.'+h.lv:(h.cur==='d'?h.p+' 다이아':fmtS(h.p)+'G')),cur.hair===h.id,function(){if(own){setP('hair',h.id);return}if(lk){toast('Lv.'+h.lv+'에 열려요');return}
-      var bal=h.cur==='d'?S.dia:S.gold;if(bal<h.p){toast((h.cur==='d'?'다이아':'골드')+'가 모자라요');return}if(h.cur==='d')S.dia-=h.p;else S.gold-=h.p;p.ownH[h.id]=1;p.hair=h.id;toast(p.name+'에게 '+josa(h.n,'를','을')+' 해 줬어요');save();render()},!own))});
+      pcAsk('hair',h.id,h.n,h,function(){var bal=h.cur==='d'?S.dia:S.gold;if(bal<h.p)return;if(h.cur==='d')S.dia-=h.p;else S.gold-=h.p;p.ownH[h.id]=1;p.hair=h.id;toast(p.name+'에게 '+josa(h.n,'를','을')+' 해 줬어요');save();render()})},!own))});
   var ob=document.getElementById('pcOut');ob.innerHTML='';
   OUTFITS.forEach(function(o){var own=!o.p||!!p.ownO[o.id],lk=o.lv&&info(S.xp).lv<o.lv;ob.appendChild(pcBtn({g:pg,hair:cur.hair,outfit:o.id,hat:cur.hat},own?oName(o,pg):pcPrice(o,lk),cur.outfit===o.id,function(){if(own)setP('outfit',o.id);else pcBuy(o,p.ownO,'outfit',oName(o,pg),lk)},!own))});
   var tb=document.getElementById('pcHat');tb.innerHTML='';
@@ -4753,13 +4784,81 @@ function renderPCust(){if(!S.partner)return;var p=S.partner,cur=partnerLook(),pg
   HATS.forEach(function(h){var own=!!p.ownT[h.id],lk=h.lv&&info(S.xp).lv<h.lv;tb.appendChild(pcBtn({g:pg,hair:cur.hair,outfit:cur.outfit,hat:h.id},own?tName(h,pg):pcPrice(h,lk),cur.hat===h.id,function(){if(own)setP('hat',h.id);else pcBuy(h,p.ownT,'hat',tName(h,pg),lk)},!own))})}
 function fmtS(n){return n>=10000?(Math.round(n/1000)/10)+'만':fmtN(n)}
 function pcPrice(it,lk){return lk?'Lv.'+it.lv:(it.cur==='d'?it.p+' 다이아':fmtS(it.p)+'G')}
-function pcBuy(it,bag,key,nm,lk){var p=S.partner;if(lk){toast('Lv.'+it.lv+'에 열려요');return}var bal=it.cur==='d'?S.dia:S.gold;if(bal<it.p){toast((it.cur==='d'?'다이아':'골드')+'가 모자라요');return}if(it.cur==='d')S.dia-=it.p;else S.gold-=it.p;bag[it.id]=1;S.cnt.gift=(S.cnt.gift|0)+1;p[key]=it.id;toast(p.name+'에게 '+josa(nm,'를','을')+' 선물했어요');save();render()}
+/* 연인 꾸미기: 누르면 바로 사지 않고, 입은 모습과 가격을 보여 주고 한 번 더 물어봐요 */
+var PCB=null;
+function pcAsk(key,id,nm,it,onYes){var p=S.partner,cur=partnerLook(),after={g:cur.g,hair:cur.hair,outfit:cur.outfit,hat:cur.hat};after[key]=id;if(key==='hair')after.hat='';
+  [['pcbA',cur],['pcbB',after]].forEach(function(q){var cv=document.getElementById(q[0]),g=cv.getContext('2d');g.clearRect(0,0,20,28);drawPerson(g,q[1],0,0,{pal:pPal(q[1])})});
+  askCost(p.name+'에게 선물할까요?',nm,it.p,it.cur==='d',true,'선물하기',onYes)}
+/* 골드·다이아가 드는 행동은 한 번 더 물어봐요 */
+function askCost(title,desc,cost,dia,cmp,yesLabel,onYes){var d=dia,it={p:cost},bal=d?S.dia:S.gold,lack=it.p-bal;document.getElementById('pcbCmp').hidden=!cmp;document.getElementById('pcbYes').textContent=yesLabel;
+  document.getElementById('pcbT').textContent=title;
+  document.getElementById('pcbD').textContent=desc;
+  var pr=document.getElementById('pcbP');pr.innerHTML='';var b=document.createElement('b');b.textContent=(d?it.p+' 다이아':fmtN(it.p)+' 골드');pr.appendChild(b);pr.appendChild(document.createTextNode('를 써요'));pr.appendChild(document.createElement('br'));
+  var sm=document.createElement('span');if(lack>0){sm.className='lack';sm.textContent=(d?'다이아':'골드')+'가 '+(d?lack+'개':fmtN(lack)+' G')+' 모자라요'}else{sm.textContent='남는 '+(d?'다이아':'골드')+': '+(d?(bal-it.p)+'개':fmtN(bal-it.p)+' G')}pr.appendChild(sm);
+  var yes=document.getElementById('pcbYes');yes.disabled=lack>0;PCB=onYes;document.getElementById('pcBuyM').hidden=false;setTimeout(function(){(lack>0?document.getElementById('pcbNo'):yes).focus()},0)}
+function pcClose(){document.getElementById('pcBuyM').hidden=true;PCB=null}
+document.getElementById('pcbNo').addEventListener('click',pcClose);
+document.getElementById('pcbYes').addEventListener('click',function(){var f=PCB;pcClose();if(f)f()});
+document.getElementById('pcBuyM').addEventListener('click',function(e){if(e.target===this)pcClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('pcBuyM').hidden)pcClose()});
+function pcBuy(it,bag,key,nm,lk){var p=S.partner;if(lk){toast('Lv.'+it.lv+'에 열려요');return}pcAsk(key,it.id,nm,it,function(){var bal=it.cur==='d'?S.dia:S.gold;if(bal<it.p)return;if(it.cur==='d')S.dia-=it.p;else S.gold-=it.p;bag[it.id]=1;S.cnt.gift=(S.cnt.gift|0)+1;p[key]=it.id;toast(p.name+'에게 '+josa(nm,'를','을')+' 선물했어요');save();render()})}
+/* 연인 그림 배경: 강가 공원 산책길 (낮·노을·밤에 따라 바뀌어요) */
+/* 썸 단계 전용 배경: 골목길 작은 카페 앞 (낮·노을·밤에 따라 바뀌어요) */
+function drawCrushBg(c,t){var n=t==='night',d=t==='dusk',lit=n||d;
+  // 왼쪽 벽돌 건물
+  var BR=n?'#5a3a40':d?'#9a5a4a':'#b8664c',BJ=n?'#4a2e34':d?'#83483c':'#9a5240';px(c,0,0,30,48,BR);for(var y=2,i=0;y<46;y+=3,i++){px(c,0,y,30,1,BJ);for(var x=(i%2?2:5);x<30;x+=6)px(c,x,y-2,1,2,BJ)}px(c,30,0,1,48,OUT);
+  px(c,6,16,14,12,OUT);px(c,7,17,12,10,n?(lit?'#ffd96a':'#2a2d55'):'#9fd3ef');px(c,12,17,1,10,OUT);px(c,7,22,12,1,OUT);px(c,5,28,16,2,'#e8dcc4');[[7,'#ff8aa8'],[11,'#ffd84a'],[15,'#ff8aa8']].forEach(function(q){px(c,q[0],26,2,2,q[1]);px(c,q[0],27,1,1,'#3e8a4c')});
+  // 카페 벽
+  var CW=n?'#8a8272':d?'#e0c8a8':'#f4ead6';px(c,31,0,89,48,CW);px(c,31,3,89,2,n?'#6a6258':'#d8c8a8');px(c,31,5,89,1,n?'#5a5248':'#c8b890');
+  // 줄무늬 차양
+  for(var x=33;x<104;x+=4){px(c,x,16,2,6,'#e86a7a');px(c,x+2,16,2,6,'#ffffff')}px(c,32,15,73,1,OUT);for(var x=33;x<104;x+=4)px(c,x,22,4,1,OUT),px(c,x+1,22,2,1,x%8===1?'#e86a7a':'#ffffff');
+  // 간판 (CAFE 점 글자)
+  px(c,53,7,22,8,OUT);px(c,54,8,20,6,n?'#3a2a20':'#5a3a2a');['111100100100111','010101111101101','111100110100100','111100110100111'].forEach(function(g,i){for(var r=0;r<5;r++)for(var q=0;q<3;q++)if(g[r*3+q]==='1')px(c,56+i*4+q,9+r,1,1,lit?'#ffe8a0':'#f2d27a')});if(lit){c.fillStyle='rgba(255,226,150,.12)';c.fillRect(51,5,26,12)}
+  // 큰 창 (안쪽 조명)
+  var WI=lit?'#ffd88a':'#cfe6f2',WD=lit?'#e8b060':'#a8cce4';px(c,34,24,44,22,OUT);px(c,35,25,42,20,WI);px(c,56,25,1,20,OUT);px(c,35,34,42,1,dk(WI,.92));
+  // 창 안 풍경: 펜던트, 테이블, 커피잔
+  [44,68].forEach(function(x){px(c,x,25,1,4,OUT);px(c,x-2,29,5,2,'#3a3a40');px(c,x-1,31,3,1,lit?'#fff4c8':'#e8e8e0')});px(c,38,40,14,2,'#8a5a32');px(c,44,42,2,3,'#6b4226');px(c,40,38,3,2,'#ffffff');px(c,60,40,14,2,'#8a5a32');px(c,66,42,2,3,'#6b4226');px(c,69,38,3,2,'#ffffff');px(c,62,37,2,3,'#5fb86a');
+  if(!lit){line(c,37,27,41,25,'#ffffff');line(c,59,27,62,25,'#ffffff')}
+  if(lit){c.fillStyle='rgba(255,210,120,.16)';c.fillRect(30,46,52,8)}
+  // 문
+  px(c,82,26,14,22,OUT);px(c,83,27,12,21,n?'#4a3424':'#7a4e30');px(c,85,29,8,9,WI);px(c,92,38,1,2,'#e0a84a');px(c,84,25,10,1,OUT);
+  // 화분 + 메뉴 보드
+  [[79,'#5a8a6a'],[98,'#4e9a4a']].forEach(function(q){px(c,q[0]-1,42,6,6,OUT);px(c,q[0],43,4,5,'#c8764e');disc(c,q[0]+2,39,3,q[1]);px(c,q[0]+1,37,1,1,'#ff8aa8')});
+  px(c,104,36,12,12,OUT);px(c,105,37,10,9,'#2a2a30');px(c,106,39,6,1,'#f4ecd8');px(c,106,41,8,1,'#f4ecd8');px(c,106,43,5,1,'#ffd84a');line(c,105,46,103,50,OUT);line(c,114,46,116,50,OUT);
+  // 전구 줄 (노을·밤)
+  for(var x=32,i=0;x<105;x++,i++){var yy=23+Math.round(Math.sin((x-32)/73*Math.PI*3)*1+1);if(i%6===3)px(c,x,yy+1,1,1,lit?['#ffd96a','#ff9a7a','#fff2c8'][(i/6|0)%3]:'#c8c0b0')}
+  // 보도
+  px(c,0,48,120,12,n?'#4a4652':d?'#a8948a':'#cfc4b4');px(c,0,48,120,1,n?'#5a5662':'#e0d6c8');for(var x=0;x<120;x+=12)px(c,x,48,1,12,n?'#3e3a46':'#b8ac9c');px(c,0,54,120,1,n?'#3e3a46':'#b8ac9c');
+  // 흩날리는 꽃잎
+  if(!n)[[20,34],[42,8],[88,10],[108,30],[64,48]].forEach(function(q){px(c,q[0],q[1],2,1,'#ffb8cc')});
+  c.fillStyle='rgba(15,16,38,.3)';c.fillRect(52,51,16,2)}
+function drawLoveBg(c,t,sh){var W=120,H=60,P=SKY[t],n=t==='night',d=t==='dusk';
+  for(var y=0;y<40;y++)px(c,0,y,W,1,P[Math.min(3,y/10|0)]);
+  if(n){[[8,5],[22,12],[35,4],[52,9],[70,3],[86,11],[101,6],[113,14],[44,16],[93,2]].forEach(function(s,i){px(c,s[0],s[1],1,1,i%3?'#f4ecd8':'#ffffff')});disc(c,100,9,4,'#f4ecd8');disc(c,102,8,3,P[0])}
+  else if(d){disc(c,96,30,6,'#ff9a4a');disc(c,96,30,4,'#ffc46a');px(c,6,10,16,2,'#f2b2a0');px(c,10,8,9,2,'#f2b2a0');px(c,64,6,20,2,'#e8a0a8')}
+  else{disc(c,100,8,4,'#ffe06a');[[8,9,16],[60,5,20],[30,15,12]].forEach(function(q){px(c,q[0]+3,q[1]-2,q[2]-6,2,'#ffffff');px(c,q[0],q[1],q[2],3,'#ffffff')})}
+  // 먼 도시 실루엣
+  var bc=n?'#262a5a':d?'#6a5a8a':'#a8b4cc';for(var i=0,x=0;x<W;i++){var bw=4+(i*5)%5,bh=5+(i*7)%9;px(c,x,36-bh,bw,bh,bc);if(n)for(var yy=36-bh+2;yy<35;yy+=3)if((x*3+yy)%4<2)px(c,x+1,yy,1,1,'#ffd96a');x+=bw+1}
+  // 강
+  px(c,0,36,W,5,n?'#1e2a5a':d?'#8a6a9a':'#5a9ad8');for(var x=3;x<W;x+=11)px(c,x,38,5,1,n?'#ffd96a':d?'#f2b26a':'#bfe6f5');
+  // 잔디와 산책로
+  px(c,0,41,W,19,n?'#24463a':d?'#4a7a52':'#5ab848');for(var x=2;x<W;x+=5)px(c,x,41+(x%3),1,1,n?'#2e5a46':'#7ad060');
+  px(c,0,50,W,10,n?'#5a5462':d?'#b89a8a':'#d8c4a0');px(c,0,50,W,1,n?'#6a6472':'#e8d8b8');for(var x=6;x<W;x+=14)px(c,x,55,7,1,n?'#4a4452':'#c4ae88');
+  // 나무 두 그루
+  [[10,6],[110,5]].forEach(function(q){px(c,q[0],30,2,12,'#6b4226');disc(c,q[0]+1,26,q[1]+1,OUT);disc(c,q[0]+1,26,q[1],n?'#1e4a2e':'#3e8a4c');disc(c,q[0]-1,24,2,n?'#2e5a3a':'#5aa85a')});
+  // 가로등 (노을·밤에 켜져요)
+  var lx=26;px(c,lx,24,1,26,'#3a3a4a');px(c,lx-2,22,5,3,OUT);px(c,lx-1,23,3,1,(n||d)?'#ffe8a0':'#d8d8d0');if(n||d){c.fillStyle='rgba(255,226,150,'+(n?.07:.05)+')';for(var i=0;i<7;i++){var hw=2+i*2;c.fillRect(lx-hw,25+i*4,hw*2+1,4)}c.fillStyle='rgba(255,226,150,'+(n?.16:.1)+')';c.fillRect(lx-12,51,25,2);c.fillRect(lx-2,21,5,5)}
+  // 벤치와 꽃
+  var bx=86;px(c,bx,42,22,2,OUT);px(c,bx+1,42,20,1,'#c8925a');px(c,bx,46,22,2,OUT);px(c,bx+1,46,20,1,'#a8723e');px(c,bx+2,48,2,4,OUT);px(c,bx+18,48,2,4,OUT);
+  [[4,46,'#ff8aa8'],[16,47,'#ffd84a'],[100,47,'#ff8aa8'],[114,46,'#ffffff'],[78,47,'#ffd84a']].forEach(function(q){px(c,q[0],q[1],1,2,'#3e8a4c');px(c,q[0]-1,q[1]-1,3,1,q[2]);px(c,q[0],q[1]-2,1,1,q[2])});
+  // 발밑 그림자
+  c.fillStyle='rgba(15,16,38,.3)';(sh||[40,62]).forEach(function(x){c.fillRect(x,51,16,2)})}
 function renderLove(){var no=document.getElementById('loveNo'),yes=document.getElementById('loveYes'),ng=document.getElementById('loveNoGender');no.hidden=yes.hidden=ng.hidden=true;
   if(!S.gender){ng.hidden=false;document.getElementById('lvSince').textContent='';return}
   var pg=partnerG(),si=stageIdx(info(S.xp).lv);
-  if(!S.partner){no.hidden=false;var c=document.getElementById('lvPrev').getContext('2d');c.clearRect(0,0,20,28);drawPerson(c,partnerLookG(pg),0,0,{pal:PARTNER_PAL[pg]});
+  if(!S.partner){no.hidden=false;var c=document.getElementById('lvPrev').getContext('2d');c.clearRect(0,0,120,60);drawCrushBg(c,sky());drawPerson(c,partnerLookG(pg),50,24,{pal:PARTNER_PAL[pg]});
     document.getElementById('lvIntro').textContent='마음에 드는 '+(pg==='f'?'여자':'남자')+'가 생겼어요! 이름을 지어 주고 매일 조금씩 다가가 보세요. 호감이 80을 넘으면 고백할 수 있어요. 단, 고백 기회는 2번뿐이에요.';fillPerks('lvPerks');document.getElementById('lvSince').textContent='';renderCrush();return}
-  yes.hidden=false;var p=S.partner,c2=document.getElementById('lvCouple').getContext('2d');c2.clearRect(0,0,44,34);drawCharAcc(c2,si,0,5,{g:S.gender,acc:myAcc()});var pl2=partnerLook();drawPerson(c2,pl2,22,5,{pal:pPal(pl2)});drawMap(c2,HEART,{a:'#ff7a8a',b:'#ffc4d0'},19,4);
+  yes.hidden=false;var p=S.partner,c2=document.getElementById('lvCouple').getContext('2d');c2.clearRect(0,0,120,60);drawLoveBg(c2,sky());drawCharAcc(c2,si,38,24,{g:S.gender,acc:myAcc()});var pl2=partnerLook();drawPerson(c2,pl2,60,24,{pal:pPal(pl2)});drawMap(c2,HEART,{a:'#ff7a8a',b:'#ffc4d0'},57,22);
   var days=Math.round((parseKey(today())-parseKey(p.since))/864e5)+1;document.getElementById('lvSince').textContent=p.name+' · 사귄 지 '+days+'일';
   document.getElementById('lvLine').textContent='“'+loveLine()+'”';document.getElementById('lvBar').style.width=(p.love|0)+'%';document.getElementById('lvVal').textContent=(p.love|0);
   renderPCust();
