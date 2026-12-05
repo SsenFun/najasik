@@ -881,6 +881,11 @@ button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .jbmeta div{background:var(--edge);padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;box-shadow:inset 3px 0 0 var(--bc,#5aa0e8)}
 .jbmeta .wide{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px}
 .jbmeta span{font-size:11px;color:var(--mute)}.jbmeta b{font-weight:400;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.modal>.mbox{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+.mbox.daym{overflow:hidden}
+.daym .dmhead,.daym #dayClose{flex:none}
+.daym #dayBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .jnview{background:var(--edge);padding:16px 16px 18px;box-shadow:inset 3px 0 0 #ff6b5a}
 .jvk{display:flex;align-items:baseline;gap:8px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #34345e}
 .jvk b{font-size:20px;font-weight:400;color:#ffc8bf}.jvk small{font-size:13px;color:var(--mute)}
@@ -905,6 +910,38 @@ button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .jnlog li b{font-weight:400;font-size:13px;color:#fff}
 .jnlog li p{margin:4px 0 0;font-size:12px;line-height:1.55;color:#c8c4e0;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .jnbars em{width:auto}
+
+/* ===== 새 퀘스트 추가 ===== */
+#addf{gap:18px;margin-top:8px;padding:16px 14px 14px;background:var(--panel-lo);box-shadow:inset 0 0 0 2px var(--panel-hi)}
+#addf .af{display:flex;flex-direction:column;gap:8px;min-width:0}
+#addf .aflab,#addf .replab{font-size:12px;color:var(--mute)}
+#addf .aflab small{margin-left:6px;font-size:11px;color:#6a6e98}
+#addf .afname{position:relative}
+#addf .afname input{display:block;width:100%;box-sizing:border-box;padding:11px 54px 11px 12px}
+#addf .afname input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gold)}
+#addf .afname .cnt{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#6a6e98;pointer-events:none}
+#addf .afcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#addf .afcats button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px 8px;font:inherit;font-size:12px;color:var(--mute);background:var(--edge);border:0;box-shadow:inset 0 0 0 2px var(--panel-hi);cursor:pointer;min-width:0}
+#addf .afcats canvas{width:18px;height:18px;image-rendering:pixelated}
+#addf .afcats button[aria-checked=true]{color:#fff;background:#2c2c56;box-shadow:inset 0 0 0 2px var(--gold)}
+#addf .afcats button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+#addf .afdiff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#addf .afdiff label{min-width:0}
+#addf .afdiff span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;font-size:13px;height:100%;box-sizing:border-box}
+#addf .afdiff i{font-style:normal;font-size:11px;letter-spacing:1px;color:var(--gold)}
+#addf .afdiff b{font-weight:400}
+#addf .afdiff em{font-size:11px;opacity:.8}
+#addf .afdiff input:checked+span{background:#2c2c56;color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+#addf .afdiff input:checked+span i{color:var(--gold)}
+#addf .repseg button[aria-pressed=true],#addf .repdays button[aria-pressed=true]{background:#2c2c56;color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+#addf .rep{margin:0;gap:8px}
+#addf .repseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#addf .repseg button{padding:9px 4px;font-size:13px;min-width:0}
+#addf .repdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#addf .repdays button{min-width:0;padding:8px 0}
+#addf .rephint{line-height:1.5}
+#addf .addgo{margin-top:2px}
+#addf .slotnote{margin:-8px 0 0;font-size:11px;text-align:center;line-height:1.5}
 #loginGate{position:fixed;inset:0;z-index:200;background:var(--night);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
 #loginGate[hidden]{display:none}
 .lgin{max-width:360px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center}
@@ -981,20 +1018,26 @@ body.gated{overflow:hidden}
     <div class="offq" id="offList" hidden></div>
     <button type="button" class="addtog" id="addTog" aria-expanded="false">+ 새 퀘스트 추가</button>
     <form id="addf" hidden>
-      <div class="row">
-        <input id="nn" placeholder="새 퀘스트 이름 (예: 스트레칭 10분)" aria-label="퀘스트 이름" maxlength="30">
+      <div class="af">
+        <label class="aflab" for="nn">퀘스트 이름</label>
+        <div class="afname"><input id="nn" placeholder="예: 스트레칭 10분" aria-label="퀘스트 이름" maxlength="30" autocomplete="off"><span class="cnt" id="nnCnt" aria-hidden="true">0/30</span></div>
       </div>
-      <div class="row addmeta">
-        <select id="nc" aria-label="종류">
-          <option value="fit">운동</option><option value="book">독서</option><option value="pen">글쓰기</option><option value="life" selected>생활</option><option value="mind">마음</option><option value="study">공부</option><option value="hobby">취미</option>
+      <div class="af">
+        <span class="aflab" id="ncLab">종류<small>이름을 쓰면 알아서 골라져요</small></span>
+        <select id="nc" aria-label="종류" hidden>
+          <option value="fit">운동</option><option value="book">독서</option><option value="pen">글쓰기</option><option value="life" selected>생활</option><option value="mind">마음</option><option value="study">공부</option><option value="hobby">취미</option><option value="etc">기타</option>
         </select>
-        <div class="seg" role="radiogroup" aria-label="난이도">
-          <label><input type="radio" name="nd" value="1" checked><span>★ 쉬움 <em id="slot1"></em></span></label>
-          <label><input type="radio" name="nd" value="2"><span>★★ 보통 <em id="slot2"></em></span></label>
-          <label><input type="radio" name="nd" value="3"><span>★★★ 어려움 <em id="slot3"></em></span></label>
+        <div class="afcats" id="ncChips" role="radiogroup" aria-labelledby="ncLab"></div>
+      </div>
+      <div class="af">
+        <span class="aflab" id="ndLab">난이도</span>
+        <div class="seg afdiff" role="radiogroup" aria-labelledby="ndLab">
+          <label><input type="radio" name="nd" value="1" checked><span><i>★</i><b>쉬움</b><em id="slot1"></em></span></label>
+          <label><input type="radio" name="nd" value="2"><span><i>★★</i><b>보통</b><em id="slot2"></em></span></label>
+          <label><input type="radio" name="nd" value="3"><span><i>★★★</i><b>어려움</b><em id="slot3"></em></span></label>
         </div>
       </div>
-      <div id="addRep"></div>
+      <div id="addRep" class="af"></div>
       <button class="btn addgo" type="submit" id="addBtn">퀘스트 추가</button>
       <p class="slotnote" id="slotNote"></p>
     </form>
@@ -1858,8 +1901,9 @@ var ICONS={
  life:['....a....','.a..a..a.','..aaaaa..','..abbba..','aaabbbaaa','..abbba..','..aaaaa..','.a..a..a.','....a....'],
  mind:['.........','.aaa.aaa.','abbbabbba','abbbbbbba','.abbbbba.','..abbba..','...aba...','....a....','.........'],
  study:['.........','.........','...aaa...','aaaaaaaaa','.aaaaaaa.','..bbbbba.','..bbbbba.','.......a.','.........'],
- hobby:['.....aaaa','...aaaa.a','...a....a','...a....a','...a..aaa','.aaa.abba','abba.aaaa','aaaa.....','.........']};
-var CATS={fit:{n:'운동',a:'#ff6b5a',b:'#ffb0a3'},book:{n:'독서',a:'#5aa0e8',b:'#bfe0ff'},pen:{n:'글쓰기',a:'#ffc94a',b:'#fff0b0'},life:{n:'생활',a:'#ff9a3a',b:'#ffe0a0'},mind:{n:'마음',a:'#ff7ab8',b:'#ffc4e0'},study:{n:'공부',a:'#3ec8b0',b:'#b8f5ea'},hobby:{n:'취미',a:'#a07aff',b:'#d8c8ff'}};
+ hobby:['.....aaaa','...aaaa.a','...a....a','...a....a','...a..aaa','.aaa.abba','abba.aaaa','aaaa.....','.........'],
+ etc:['.........','.........','.........','.ab.ab.ab','.aa.aa.aa','.........','.........','.........','.........']};
+var CATS={fit:{n:'운동',a:'#ff6b5a',b:'#ffb0a3'},book:{n:'독서',a:'#5aa0e8',b:'#bfe0ff'},pen:{n:'글쓰기',a:'#ffc94a',b:'#fff0b0'},life:{n:'생활',a:'#ff9a3a',b:'#ffe0a0'},mind:{n:'마음',a:'#ff7ab8',b:'#ffc4e0'},study:{n:'공부',a:'#3ec8b0',b:'#b8f5ea'},hobby:{n:'취미',a:'#a07aff',b:'#d8c8ff'},etc:{n:'기타',a:'#9aa0c8',b:'#e4e6f6'}};
 var DIA=['.aaaaa.','abbcbba','aaaaaaa','.abbba.','..aba..','...a...'];
 var DIA_P={a:'#2f8fd0',b:'#8fe3ff',c:'#ffffff'};
 var COIN=['..aaa..','.abbba.','abbcbba','abbcbba','abbcbba','.abbba.','..aaa..'];
@@ -4803,9 +4847,9 @@ document.getElementById('attM').addEventListener('keydown',function(e){if(e.key=
 document.getElementById('noteF').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('noteIn').value.trim().slice(0,60),tk=today(),had=!!S.notes[tk];
   if(!v){if(had){delete S.notes[tk];save();render();toast('오늘 한 줄을 지웠어요')}return}
   S.notes[tk]=v;if(!hapG().note){hapG().note=1;hapAdd(3)}if(!had&&!S.noteGold[tk]){S.noteGold[tk]=1;var ng=10+5*(S.books|0);S.gold+=ng;toast('오늘 한 줄을 남겼어요 +'+ng+' G · 행복 +3')}else toast('오늘 한 줄을 고쳤어요');document.getElementById('noteIn').blur();save();render()});
-function renderSlots(){var lv=info(S.xp).lv,free=[];[1,2,3].forEach(function(d){var u=used(d),cap=slots(d,lv),rb=document.querySelector('input[name="nd"][value="'+d+'"]');document.getElementById('slot'+d).textContent=u+'/'+cap;rb.disabled=u>=cap;if(u<cap)free.push(d)});
+function renderSlots(){var lv=info(S.xp).lv,free=[];[1,2,3].forEach(function(d){var u=used(d),cap=slots(d,lv),rb=document.querySelector('input[name="nd"][value="'+d+'"]');document.getElementById('slot'+d).textContent=u>=cap?'칸 가득':(cap-u)+'칸 남음';rb.disabled=u>=cap;if(u<cap)free.push(d)});
   var ck=document.querySelector('input[name="nd"]:checked');if((!ck||ck.disabled)&&free.length)document.querySelector('input[name="nd"][value="'+free[0]+'"]').checked=true;
-  document.getElementById('addBtn').disabled=!free.length;document.getElementById('nn').disabled=!free.length;document.getElementById('nn').placeholder=free.length?'새 퀘스트 이름 (예: 스트레칭 10분)':'모든 퀘스트 칸이 찼어요';
+  document.getElementById('addBtn').disabled=!free.length;document.getElementById('nn').disabled=!free.length;document.getElementById('nn').placeholder=free.length?'예: 스트레칭 10분':'모든 퀘스트 칸이 찼어요';
   var lock=[1,2,3].filter(function(d){return slots(d,lv)<2}).sort(function(a,b){return SLOT_UNLOCK[a]-SLOT_UNLOCK[b]})[0];
   document.getElementById('slotNote').textContent='난이도마다 퀘스트 칸이 정해져 있어요.'+(lock?' Lv.'+SLOT_UNLOCK[lock]+'에 '+DNAME[lock]+' 칸이 하나 늘어요.':' 모든 칸이 열렸어요.')}
 var FOLD={};function foldOpen(k){return FOLD[k]!==undefined?FOLD[k]:obDay()<=3}
@@ -5561,6 +5605,10 @@ function repPicker(r){var st={m:r&&r.wk?'k':r&&r.days&&r.days.length?'w':'d',day
     if(st.m==='k'){var k=document.createElement('div');k.className='repdays';[1,2,3,4,5,6].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n+'번';b.setAttribute('aria-pressed',st.wk===n);b.addEventListener('click',function(){st.wk=n;draw()});k.appendChild(b)});el.appendChild(k);var h2=document.createElement('small');h2.className='rephint';h2.textContent='일주일에 '+st.wk+'번, 아무 날에나 해요. 안 한 날도 전부 완료와 연속 기록에 영향이 없어요.';el.appendChild(h2)}}
   draw();return{el:el,get:function(){if(st.m==='w'){if(!st.days.length){toast('반복할 요일을 하루 이상 골라 주세요');return false}if(st.days.length>=7)return{};return{days:st.days.slice()}}if(st.m==='k')return{wk:st.wk};return{}},reset:function(){st.m='d';draw()}}}
 var ADDRP=repPicker(null),ncMan=false;document.getElementById('nc').addEventListener('change',function(){ncMan=true});document.getElementById('nn').addEventListener('input',function(){if(ncMan)return;var g=guess({n:this.value});document.getElementById('nc').value=g});document.getElementById('addRep').appendChild(ADDRP.el);
+(function(){var nc=document.getElementById('nc'),box=document.getElementById('ncChips'),nn=document.getElementById('nn'),cnt=document.getElementById('nnCnt');
+  Array.prototype.forEach.call(nc.options,function(o){var c=o.value,b=document.createElement('button');b.type='button';b.dataset.c=c;b.setAttribute('role','radio');b.appendChild(mapCanvas(ICONS[c],{a:CATS[c].a,b:CATS[c].b}));var t=document.createElement('span');t.textContent=CATS[c].n;b.appendChild(t);b.addEventListener('click',function(){nc.value=c;nc.dispatchEvent(new Event('change'));sync()});box.appendChild(b)});
+  function sync(){box.querySelectorAll('button').forEach(function(b){var on=b.dataset.c===nc.value;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});cnt.textContent=nn.value.length+'/30'}
+  nn.addEventListener('input',sync);nc.addEventListener('change',sync);document.getElementById('addTog').addEventListener('click',function(){setTimeout(sync,0)});document.getElementById('addf').addEventListener('submit',function(){setTimeout(sync,0)});sync()})();
 document.getElementById('addf').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('nn').value.trim();if(!n){toast('퀘스트 이름을 입력해 주세요');return}
   var dv=document.querySelector('input[name="nd"]:checked'),dd=dv?+dv.value:1;if(used(dd)>=slots(dd)){toast(DNAME[dd]+' 칸이 다 찼어요');return}S.cnt.made=(S.cnt.made|0)+1;var ast=ADDRP.get();if(ast===false)return;var nr={id:++S.seq,n:n,c:document.getElementById('nc').value,d:dd};if(ast.days)nr.days=ast.days;if(ast.wk)nr.wk=ast.wk;S.routines.push(nr);
   document.getElementById('nn').value='';ADDRP.reset();ncMan=false;document.getElementById('nc').value='life';if(isReq(nr))unAll();save();render();toast('퀘스트를 추가했어요 · '+schedLab(nr))});
