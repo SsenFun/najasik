@@ -4421,7 +4421,7 @@ function dAlbum(ds,g){var L=DSHOP.filter(function(x){return x.g===g&&(!x.prize||
   var gr=document.createElement('div');gr.className='albgrid'+(g==='out'?' wide':'');
   L.slice().sort(function(a,b){return(isOwn(b)-isOwn(a))||((a.prize?1:0)-(b.prize?1:0))||(a.p-b.p)}).forEach(function(it){var own=isOwn(it),on=g==='title'?myStyle()===it.k:!!S.wear[it.k],lack=it.p-S.dia;
     var onBuy=function(){if(g==='title')askCost('칭호 문양을 살까요?',it.n+' · '+(it.desc||''),it.p,true,false,'구매',function(){dbuy(it.k)});else dbuy(it.k)};
-    gr.appendChild(albCard({prev:dPreview(it.k),name:it.n,desc:it.desc,own:own,on:on,onLabel:g==='title'?'쓰는 중':'켜짐',prize:it.prize,isNew:it.nw,
+    gr.appendChild(albCard({prev:dPreview(it.k),name:it.n,desc:it.desc,own:own,on:on,onLabel:g==='title'?'쓰는 중':'켜짐',prize:it.prize,isNew:it.nw,nk:'d:'+it.k,
       priceTxt:it.p+' 다이아',balTxt:own||it.prize?'':(lack>0?'다이아가 '+lack+'개 모자라요':'남는 다이아 '+(-lack)+'개'),
       btnLabel:own?(g==='title'?(on?'쓰는 중':'쓰기'):(on?'끄기':'켜기')):it.prize?'한정':'구매',btnDisabled:own?(g==='title'&&on):(!!it.prize||lack>0),
       onBtn:own?function(){dwear(it.k)}:onBuy,spec:g==='title'?null:{t:'d',k:it.k,it:it,charZ:g==='char'}}))});
@@ -4573,12 +4573,12 @@ function albCard(o){var d=document.createElement('div');d.className='alb'+(o.on?
   var pv=document.createElement('span');pv.className='ap';pv.appendChild(o.prev);d.appendChild(pv);
   var nm=document.createElement('span');nm.className='an';nm.textContent=o.name;d.appendChild(nm);
   var bd=document.createElement('span');bd.className='ab'+(o.on?' on':o.own?' own':o.prize?' pz':' pr');bd.textContent=o.on?o.onLabel:o.own?'보유':o.prize?'한정':o.priceTxt;d.appendChild(bd);
-  if(o.isNew&&!o.own){var nw=document.createElement('i');nw.className='anew';nw.textContent='NEW';d.appendChild(nw)}
+  var nwEl=null;if(o.isNew&&!o.own&&!(o.nk&&S.seenNew&&S.seenNew[o.nk])){nwEl=document.createElement('i');nwEl.className='anew';nwEl.textContent='NEW';d.appendChild(nwEl)}
   d.setAttribute('aria-label',o.name+' · '+bd.textContent);
   /* 미리보기 창이 읽는 숨은 정보 */
   var tx=document.createElement('div');tx.className='t';tx.hidden=true;var tb=document.createElement('b');tb.textContent=o.name;tx.appendChild(tb);if(o.desc){var ds=document.createElement('span');ds.textContent=o.desc;tx.appendChild(ds)}var pr=document.createElement('span');pr.className=o.own||o.prize?'own':'price d';pr.textContent=o.own?(o.on?o.onLabel:'보유 중'):o.prize?'아직 못 받았어요':o.priceTxt+(o.balTxt?' · '+o.balTxt:'');tx.appendChild(pr);d.appendChild(tx);
   var bt=document.createElement('button');bt.type='button';bt.className=o.own?'btn ghost':'btn';bt.textContent=o.btnLabel;bt.disabled=!!o.btnDisabled;bt.hidden=true;bt.addEventListener('click',o.onBtn);d.appendChild(bt);
-  function go(){if(o.spec)openSpv(o.spec,d);else if(!o.btnDisabled)o.onBtn()}
+  function go(){if(nwEl){if(!S.seenNew)S.seenNew={};S.seenNew[o.nk]=1;nwEl.remove();nwEl=null;save()}if(o.spec)openSpv(o.spec,d);else if(!o.btnDisabled)o.onBtn()}
   d.addEventListener('click',go);d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});return d}
 function albLookCv(lk){var cv=document.createElement('canvas');cv.width=22;cv.height=30;cv.className='apc';drawPerson(cv.getContext('2d'),lk,1,2);luxSpark(cv.getContext('2d'),lk,1,2);return cv}
 function wardrobe(box,kind,list,label,total){var g=myG(),lv=info(S.xp).lv;
@@ -4589,7 +4589,7 @@ function wardrobe(box,kind,list,label,total){var g=myG(),lv=info(S.xp).lv;
     var own=ownedLook(kind,it),on=kind==='o'?S.outfit===it.id:kind==='t'?S.hat===it.id:hairOf(S.hair,g).id===it.id,lock=!own&&it.lv&&lv<it.lv,pp=lookP(kind,it),dia=it.cur==='d',bal=dia?S.dia:S.gold;
     var lk={g:g,hair:kind==='h'?it.id:S.hair,outfit:kind==='o'?it.id:S.outfit,hat:kind==='t'?it.id:kind==='h'?'':S.hat};
     var nm=kind==='o'?oName(it):kind==='t'?tName(it,g):it.n,ds=kind==='o'?oDesc(it):kind==='t'?tDesc(it,g):it.d;
-    gr.appendChild(albCard({prev:albLookCv(lk),name:nm,desc:ds,own:own,on:on,onLabel:kind==='o'?'입는 중':kind==='t'?'쓰는 중':'하는 중',isNew:it.nw,
+    gr.appendChild(albCard({prev:albLookCv(lk),name:nm,desc:ds,own:own,on:on,onLabel:kind==='o'?'입는 중':kind==='t'?'쓰는 중':'하는 중',isNew:it.nw,nk:kind+':'+it.id,
       priceTxt:lock?'Lv.'+it.lv:(dia?pp+' 다이아':fmtBig(pp)+' G'),balTxt:own||lock?'':(bal<pp?(dia?'다이아':'골드')+'가 '+(pp-bal)+(dia?'개':' G')+' 모자라요':'남는 '+(dia?'다이아 '+(bal-pp)+'개':'골드 '+fmtBig(bal-pp)+' G')),
       btnLabel:own?(kind==='t'?(on?'벗기':'쓰기'):on?(kind==='o'?'입는 중':'하는 중'):(kind==='o'?'입기':'바꾸기')):(lock?'잠김':'구매'),btnDisabled:own?(on&&kind!=='t'):(!!lock||bal<pp),
       onBtn:function(){if(own)wearLook(kind,it.id);else buyLook(kind,it.id)},spec:{t:'look',kind:kind,k:it.id,charZ:1}}))});
