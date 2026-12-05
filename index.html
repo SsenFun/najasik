@@ -767,6 +767,143 @@ button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:420px){.hud{grid-template-columns:1fr 1fr;row-gap:10px}.hud > div:first-child{grid-column:1/-1}.hud > div:nth-child(2){border-left:0;margin-left:0;padding-left:0}.dex span{font-size:10px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 운동·독서 일지 ===== */
+.q .t .jlg{display:block;width:fit-content;max-width:100%;text-align:left;margin-top:5px;padding:3px 8px;font:inherit;font-size:12px;line-height:1.4;color:var(--gold);background:var(--edge);border:0;box-shadow:inset 0 0 0 1px #4a4a7a;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q .t .jlg:hover,.q .t .jlg:focus-visible{box-shadow:inset 0 0 0 1px var(--gold);outline:none}
+.q .t .jlg.ok{color:#cfe9ff;box-shadow:inset 0 0 0 1px #3a5a8a}
+.q .t .jlg.ok.fit{color:#ffc8bf;box-shadow:inset 0 0 0 1px #7a3a40}
+.jnbox{gap:14px}
+.jnbox .vhead{display:flex;align-items:center;gap:10px}.jnbox .vhead canvas{flex:none;width:28px;height:28px}
+.jnbox .vhead h2{font-size:17px}
+.jnf{display:flex;flex-direction:column;gap:14px}
+.jnf label,.jnf .lab{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.jnf .lab small{color:#6a6e98;margin-left:4px}
+.jnchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.jnchips.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jnchips button{font:inherit;font-size:13px;padding:8px 2px;color:#9a9ec8;background:#12112a;border:2px solid #3a3a6a;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jnchips button[aria-pressed=true]{color:#fff;border-color:var(--jc,#ff6b5a);background:#2a2240}
+.jnbooks{display:flex;flex-direction:column;gap:6px}
+.jnbooks button{display:flex;align-items:center;gap:8px;text-align:left;font:inherit;font-size:14px;padding:9px 10px;color:#c8c8e8;background:#12112a;border:2px solid #3a3a6a;cursor:pointer;min-width:0}
+.jnbooks button span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jnbooks button small{flex:none;font-size:11px;color:#7a7ea8}
+.jnbooks button[aria-pressed=true]{color:#fff;border-color:#5aa0e8;background:#1c2a48}
+.jnbooks button.add{justify-content:center;color:var(--gold);border-style:dashed}
+.jnin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;background:#12112a;color:#fff;border:2px solid #3a3a6a;border-radius:0}
+.jnin:focus{outline:none;border-color:var(--gold)}
+.jnin::placeholder{font-size:13px;color:#6a6e98}
+.jnrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.jnnum{display:flex;align-items:center;gap:6px}.jnnum .jnin{text-align:center;font-size:18px}.jnnum em{flex:none;font-style:normal;font-size:13px;color:var(--mute)}
+.jnstep{flex:none;width:40px;height:44px;font:inherit;font-size:18px;color:#c8c8e8;background:#12112a;border:2px solid #3a3a6a;cursor:pointer}
+.jnstep:active{background:#2a2a52}
+.jnhint{margin:6px 0 0;font-size:12px;color:#7a7ea8;line-height:1.45}
+.jnhint b{color:#cfe9ff;font-weight:400}
+.jnprog{height:6px;margin-top:8px;background:#12112a}.jnprog i{display:block;height:100%;background:#5aa0e8}
+.jnfin{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;padding:9px 10px;color:#9a9ec8;background:#12112a;border:2px solid #3a3a6a;cursor:pointer;width:100%}
+.jnfin[aria-pressed=true]{color:#fff;border-color:var(--gold);background:#3a3218}
+.jnfin i{width:16px;height:16px;display:grid;place-items:center;font-style:normal;font-size:11px;background:#2a2a52}
+.jnfin[aria-pressed=true] i{background:var(--gold);color:var(--edge)}
+.jnacts{display:flex;gap:8px;justify-content:center}.jnacts .btn{min-width:96px}
+.jndel{align-self:center;font:inherit;font-size:12px;color:#7a7ea8;background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:4px}
+.jnsec{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.jnsec>h3{margin:0;font-size:12px;color:var(--mute);font-weight:400}
+.jncard{background:var(--panel-lo);padding:12px}
+.jncard>header{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.jncard>header b{font-size:14px;font-weight:400;color:#fff}
+.jncard>header small{margin-left:auto;font-size:12px;color:var(--mute)}
+.jncard.fit>header b{color:#ffb0a3}.jncard.book>header b{color:#bfe0ff}
+.jnbig{display:flex;gap:6px;margin-bottom:10px}
+.jnbig div{flex:1;background:var(--edge);padding:8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.jnbig span{font-size:11px;color:var(--mute)}.jnbig b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.jnbig div:first-child{flex:1.5}
+.jnbars{display:flex;flex-direction:column;gap:6px}
+.jnbars div{display:grid;grid-template-columns:64px 1fr 40px;align-items:center;gap:8px;font-size:12px}
+.jnbars span{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jnbars em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.jnbars i{height:8px;background:var(--edge);display:block}.jnbars i u{display:block;height:100%;background:#ff6b5a}
+.jnlist{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid #34345e;display:flex;flex-direction:column;gap:6px}
+.jnlist li{display:flex;gap:8px;font-size:12px;align-items:baseline;min-width:0}
+.jnlist li time{flex:none;width:38px;color:var(--mute)}
+.jnlist li b{font-weight:400;color:#fff;flex:none}
+.jnlist li span{min-width:0;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jnempty{margin:0;font-size:12px;color:#7a7ea8;line-height:1.5}
+.shelf{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:2px;padding:0 10px;background:repeating-linear-gradient(to bottom,#2a1e18 0 90px,#6a4428 90px 92px,#5a3a24 92px 96px);box-shadow:inset 0 0 0 2px #3a2a1e}
+.shelf .bk{flex:none;height:96px;padding-bottom:6px;display:flex;align-items:flex-end}
+.shelf .sp{flex:none;width:22px;margin-bottom:0!important;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:10px;line-height:1;color:rgba(255,255,255,.92);padding:6px 0;text-overflow:ellipsis;margin-bottom:6px;overflow:hidden;white-space:nowrap;box-shadow:inset -2px 0 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.15);cursor:pointer}
+.shelf .sp:focus-visible{outline:2px solid var(--gold)}
+.shelf .nob{flex:1;height:96px;padding-bottom:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#a08a74}
+.jnreading{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.jnreading div{min-width:0}.jnreading p{margin:0;display:flex;gap:8px;font-size:13px;align-items:baseline}
+.jnreading p span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.jnreading p small{flex:none;font-size:11px;color:var(--mute)}
+.jnq{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #34345e}
+.jnq blockquote{margin:0;padding-left:10px;border-left:3px solid #5aa0e8;font-size:13px;line-height:1.6;color:#fff}
+.jnq cite{display:block;margin-top:4px;padding-left:13px;font-style:normal;font-size:11px;color:var(--mute)}
+.jnq button{margin-top:8px;font:inherit;font-size:12px;color:var(--gold);background:transparent;border:0;padding:0;cursor:pointer}
+.jnq .more{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+
+
+
+#v-record .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px;margin-top:14px}
+#v-record .stats div{padding:8px 8px 7px;gap:3px}
+#v-record .stats span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-record .stats b{font-size:15px;line-height:1.2}
+#v-record .legend{font-size:11px}
+#v-record .ago{margin-top:10px}
+.rtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-bottom:2px solid #34345e}
+.rtabs button{font:inherit;font-size:13px;padding:10px 0 9px;color:var(--mute);background:transparent;border:0;margin-bottom:-2px;border-bottom:2px solid transparent;cursor:pointer}
+.rtabs button[aria-selected=true]{color:var(--gold);border-bottom-color:var(--gold)}
+.rtabs button:focus-visible{outline:none;background:#20234a}
+.rpanel{padding-top:14px}
+.rpanel .rates,.rpanel .moodst{margin-top:0}
+#v-record .rate{grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) 40px}
+.rpanel.jnsec{margin-top:0}
+.rpanel .moodst h3+.hnote:last-child{margin:0;text-align:center;padding:22px 8px;background:var(--panel-lo);color:var(--mute);font-size:12px}
+.rpanel .hnote.rempty{margin:4px 0 0;text-align:center;padding:22px 8px;background:var(--panel-lo);color:var(--mute);font-size:12px}
+
+.jnbox{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+.jnbox #jnBody{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+.jqh{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}.jqh span{font-size:12px;color:#bfe0ff}.jqh small{font-size:11px;color:var(--mute)}
+.jnq .jqall{display:block;width:100%;margin-top:10px;padding:9px 0;text-align:center;font:inherit;font-size:12px;color:var(--gold);background:var(--edge);border:0;cursor:pointer}
+.jnq .jqall:hover,.jnq .jqall:focus-visible{background:#151632;outline:none}
+.jnreading .rbk{cursor:pointer;padding:6px 8px;margin:0 -8px}.jnreading .rbk:hover,.jnreading .rbk:focus-visible{background:var(--edge);outline:none}
+.jqchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;flex:none}.jqchips::-webkit-scrollbar{display:none}
+.jqchips button{flex:none;font:inherit;font-size:12px;padding:6px 10px;color:#9a9ec8;background:#12112a;border:2px solid #3a3a6a;cursor:pointer;white-space:nowrap;max-width:60vw;overflow:hidden;text-overflow:ellipsis}
+.jqchips button[aria-selected=true]{color:#fff;border-color:#5aa0e8;background:#1c2a48}
+.jqlist{display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0;max-height:52vh;padding-right:2px}
+.jqc{margin:0;padding:12px 12px 10px;background:var(--edge);box-shadow:inset 3px 0 0 #5aa0e8}
+.jqc blockquote{margin:0;font-size:14px;line-height:1.7;color:#fff}
+.jqc figcaption{margin-top:6px;font-size:11px;color:var(--mute)}
+.jqempty{margin:0;padding:22px 10px;text-align:center;white-space:pre-line;font-size:12px;line-height:1.6;color:var(--mute);background:var(--edge)}
+.jqbook{flex:none;text-align:left;font:inherit;font-size:12px;padding:8px 10px;color:#bfe0ff;background:transparent;border:1px dashed #3a5a8a;cursor:pointer}
+.jbhero{display:flex;gap:14px;align-items:stretch}
+.jbcover{flex:none;width:72px;min-height:100px;display:flex;align-items:flex-end;padding:8px 6px;box-shadow:inset -4px 0 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.15),3px 3px 0 var(--edge)}
+.jbcover b{font-weight:400;font-size:11px;line-height:1.35;color:#fff;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.jbmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex:none}
+.jbmeta div{background:var(--edge);padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;box-shadow:inset 3px 0 0 var(--bc,#5aa0e8)}
+.jbmeta .wide{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px}
+.jbmeta span{font-size:11px;color:var(--mute)}.jbmeta b{font-weight:400;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jnview{background:var(--edge);padding:16px 16px 18px;box-shadow:inset 3px 0 0 #ff6b5a}
+.jvk{display:flex;align-items:baseline;gap:8px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #34345e}
+.jvk b{font-size:20px;font-weight:400;color:#ffc8bf}.jvk small{font-size:13px;color:var(--mute)}
+.jvm{margin:0;min-height:120px;max-height:46vh;overflow-y:auto;font-size:15px;line-height:1.75;color:#fff;white-space:pre-line}
+.jvm.none{color:#6a6e98;font-size:13px;min-height:0}
+.jvnav{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0}
+.jvnav span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:48px;text-align:center}
+.jnchips button.cust{color:var(--gold);border-style:dashed}
+.jnchips button.cust[aria-pressed=true]{color:#fff;border-style:solid}
+.jncust,.jnmemo{position:relative;margin-top:8px}.jnmemo{margin-top:0}
+.jncust .jnin{padding-right:48px}
+.jncust .cnt,.jnmemo .cnt{position:absolute;right:10px;bottom:10px;font-size:11px;color:#6a6e98;pointer-events:none}
+.jncust .cnt{bottom:auto;top:50%;transform:translateY(-50%)}
+.jnmemo textarea{display:block;resize:none;min-height:148px;line-height:1.6;padding:10px 10px 26px;font-size:16px}
+.jnmemo textarea::placeholder{line-height:1.6}
+.jnlog{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.jnlog li{background:var(--edge);padding:9px 10px;cursor:pointer;box-shadow:inset 3px 0 0 #ff6b5a}
+.jnlog li:hover{background:#151632}
+.jnlog li div{display:flex;gap:8px;align-items:baseline}
+.jnlog li time{flex:none;font-size:11px;color:var(--mute)}
+.jnlog li b{font-weight:400;font-size:13px;color:#fff}
+.jnlog li p{margin:4px 0 0;font-size:12px;line-height:1.55;color:#c8c4e0;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jnbars em{width:auto}
 #loginGate{position:fixed;inset:0;z-index:200;background:var(--night);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
 #loginGate[hidden]{display:none}
 .lgin{max-width:360px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center}
@@ -940,13 +1077,16 @@ body.gated{overflow:hidden}
       <div><span>전부 완료한 날</span><b id="stPerfect"></b></div>
       <div><span>최장 연속</span><b id="stBest"></b></div>
       <div><span>누적 완료</span><b id="stTotal"></b></div>
-      <div><span>이번 달 집중</span><b id="stWork"></b></div>
-      <div><span>이번 달 주간 퀘스트</span><b id="stWeek"></b></div>
+      <div><span>집중 시간</span><b id="stWork"></b></div>
+      <div><span>주간 퀘스트</span><b id="stWeek"></b></div>
     </div>
-    <div class="moodst" id="moodSt"></div>
-    <div class="dayinfo" id="dayinfo" hidden></div>
     <div class="ago" id="agoBox2" hidden></div>
-    <div class="rates" id="rates"></div>
+    <div class="dayinfo" id="dayinfo" hidden></div>
+    <div class="rtabs" id="recTabs" role="tablist" aria-label="기록 보기"><button type="button" role="tab" data-rt="q">퀘스트</button><button type="button" role="tab" data-rt="mood">기분</button><button type="button" role="tab" data-rt="fit">운동</button><button type="button" role="tab" data-rt="book">독서</button></div>
+    <div class="rpanel" data-rp="q" role="tabpanel"><div class="rates" id="rates"></div></div>
+    <div class="rpanel" data-rp="mood" role="tabpanel"><div class="moodst" id="moodSt"></div></div>
+    <div class="rpanel jnsec" data-rp="fit" role="tabpanel" id="jnFit"></div>
+    <div class="rpanel jnsec" data-rp="book" role="tabpanel" id="jnBook"></div>
   </div>
  </section>
 
@@ -1172,6 +1312,12 @@ body.gated{overflow:hidden}
     <div class="visitsc"><canvas id="visitC" width="160" height="96" aria-label="주민의 집"></canvas></div>
     <div class="vcheer" id="visitCheer"></div>
     <button class="btn ghost vexit" type="button" id="visitClose">나가기</button>
+  </div>
+</div>
+<div class="modal" id="jnM" hidden>
+  <div class="frame mbox jnbox" role="dialog" aria-modal="true" aria-labelledby="jnT">
+    <div class="vhead"><span id="jnIc"></span><div><h2 id="jnT"></h2><p id="jnD"></p></div></div>
+    <div id="jnBody"></div>
   </div>
 </div>
 <div class="modal" id="dayM" hidden>
@@ -3734,7 +3880,7 @@ function levelCheck(before){
 }
 function toggle(id){
   var r=S.routines.filter(function(x){return x.id===id})[0];if(!r)return;var before=info(S.xp).lv;
-  if(S.done[id]){var w=typeof S.done[id]==='object'?S.done[id]:reward(r);delete S.done[id];S.xp=Math.max(0,S.xp-w.xp);S.gold=Math.max(0,S.gold-w.gold)}
+  if(S.done[id]){var w=typeof S.done[id]==='object'?S.done[id]:reward(r);delete S.done[id];jnDrop(id);S.xp=Math.max(0,S.xp-w.xp);S.gold=Math.max(0,S.gold-w.gold)}
   else{var w=reward(r);S.done[id]={xp:w.xp,gold:w.gold};S.xp+=w.xp;S.gold+=w.gold;var HG=hapG(),hq=!HG.q[id];if(hq){HG.q[id]=1;hapAdd(2)}var BK=backOn();if(BK&&!BK.got.a){BK.got.a=1;var bg=backGold();S.gold+=bg;hapAdd(5);setTimeout(function(){banner('돌아온 걸 환영해요!','복귀 보너스 +'+bg+' G · 행복도 +5')},400)}if(new Date().getHours()<7&&S.cnt.earlyD!==today()){S.cnt.earlyD=today();S.cnt.early=(S.cnt.early|0)+1}toast('+'+w.xp+' 경험치  +'+w.gold+' 골드'+(hq?'  행복 +2':''));var jw=w}
   var A=req(),all=A.length>0&&A.every(function(x){return S.done[x.id]});if(jw)juice(jw.xp,jw.gold,all&&!S.allDone);
   if(all&&!S.allDone){S.allDone=true;S.doneAt=Date.now();S.streak++;var BK2=backOn();if(BK2&&!BK2.got.r){BK2.got.r=1;S.cnt.back=(S.cnt.back|0)+1;if(BK2.can){S.streak=BK2.prev+1;S.dsc=BK2.prevDsc;setTimeout(function(){banner('연속 기록 되살리기!',S.streak+'일 연속 · 두 번 연속으로 빠지지 않았어요')},900)}else{hapAdd(3);setTimeout(function(){banner('다시 시작 1일째','오늘을 끝까지 해냈어요 · 행복도 +3')},900)}}S.gold+=30;loveAdd(5);if(S.crush&&!crS().acts.q){crS().acts.q=1;crAdd(2)}if(!hapG().all){hapG().all=1;hapAdd(5)}var sd=S.streak>S.dsc?streakDia(S.streak):0;if(S.streak>S.dsc)S.dsc=S.streak;if(sd){S.dia+=sd;toast('연속 '+S.streak+'일 달성! 다이아 +'+sd)}else toast('오늘 퀘스트 전부 완료! 보너스 +30 골드')}
@@ -4501,7 +4647,7 @@ function render(){try{bgmUpdate()}catch(e){}try{renderMailPop()}catch(e){}try{re
     if(opt&&!QOPT)return;
     var wn=r.wk?wkCnt(r):0,tag=r.wk?(wn>=r.wk?'주 '+r.wk+'회 ✓':'주 '+wn+'/'+r.wk):schedLab(r);
     var li=document.createElement('li');li.className='q'+(on?' on':'')+(opt?' opt':'');
-    li.innerHTML='<button class="chk" type="button" data-t="'+r.id+'" aria-pressed="'+on+'" aria-label="'+esc(r.n)+' 완료 표시">'+CHECK+'</button><span class="ic"></span><div class="t"><b>'+esc(r.n)+'</b><span>'+(r.wk||r.days?'<em class="rp'+(r.wk&&wn>=r.wk?' ok':'')+'">'+tag+'</em> · ':'')+'<i class="st">'+'★'.repeat(r.d)+'</i> · <i class="rw">+'+w.gold+' G</i></span></div><button class="ed" type="button" data-e="'+r.id+'" aria-label="'+esc(r.n)+' 설정">⋯</button>';
+    li.innerHTML='<button class="chk" type="button" data-t="'+r.id+'" aria-pressed="'+on+'" aria-label="'+esc(r.n)+' 완료 표시">'+CHECK+'</button><span class="ic"></span><div class="t"><b>'+esc(r.n)+'</b><span>'+(r.wk||r.days?'<em class="rp'+(r.wk&&wn>=r.wk?' ok':'')+'">'+tag+'</em> · ':'')+'<i class="st">'+'★'.repeat(r.d)+'</i> · <i class="rw">+'+w.gold+' G</i></span>'+jnBtn(r,on)+'</div><button class="ed" type="button" data-e="'+r.id+'" aria-label="'+esc(r.n)+' 설정">⋯</button>';
     var ic=mapCanvas(ICONS[r.c],{a:cat.a,b:cat.b});ic.className='ic';li.replaceChild(ic,li.querySelector('span.ic'));l.appendChild(li)});
   renderSlots();renderNote();renderNudge();renderChal();renderOff();renderWeekly();renderWork();renderLove();renderHairPick();renderLookShop();
   var sh=document.getElementById('shop');sh.innerHTML='';
@@ -5172,7 +5318,7 @@ REAL_LV.forEach(function(L){document.getElementById('real'+L).addEventListener('
 var now0=new Date(),viewY=now0.getFullYear(),viewM=now0.getMonth(),sel=null;
 function ratio(h){return h&&h.t?h.d.length/h.t:0}
 function level(h){if(!h||!h.t)return-1;var r=ratio(h);return r>=1?4:r>=2/3?3:r>=1/3?2:r>0?1:0}
-function renderCal(){fillAgo(document.getElementById('agoBox2'),true);
+function renderCal(){renderJn();var AB=document.getElementById('agoBox2');fillAgo(AB,true);if(AB.classList.contains('empty'))AB.hidden=true;
   var H=S.hist||{},tk=today(),tDate=parseKey(tk);
   document.getElementById('calTitle').textContent=viewY+'년 '+(viewM+1)+'월';
   document.getElementById('nextM').disabled=(viewY*12+viewM)>=(tDate.getFullYear()*12+tDate.getMonth()+12);
@@ -5204,8 +5350,8 @@ function renderCal(){fillAgo(document.getElementById('agoBox2'),true);
   renderMoodSt(H,tDate);
   var rt=document.getElementById('rates'),cut=new Date(tDate);cut.setDate(cut.getDate()-29);
   var recent=Object.keys(H).filter(function(k){var t=parseKey(k);return t>=cut&&t<=tDate&&H[k].d});
-  if(!recent.length||!active().length){rt.innerHTML='';return}
-  rt.innerHTML='<h3>퀘스트별 기록 · 최근 30일 · 누르면 잔디 달력이 열려요</h3>';
+  if(!recent.length||!active().length){rt.innerHTML='<p class="hnote rempty">최근 30일 기록이 쌓이면 퀘스트별 달성률을 보여 드려요.</p>';return}
+  rt.innerHTML='<h3>최근 30일 달성률 · 누르면 잔디 달력이 열려요</h3>';
   active().forEach(function(r){var p,lab;if(r.wk){var wks={};recent.forEach(function(k){var w=weekKey(parseKey(k));wks[w]=(wks[w]|0)+(H[k].d.indexOf(r.n)>=0?1:0)});var wl=Object.keys(wks),ok=wl.filter(function(w){return wks[w]>=r.wk}).length;p=wl.length?Math.round(ok/wl.length*100):0;lab=ok+'/'+wl.length+'주'}else{var sch=recent.filter(function(k){return onDay(r,k)}),n=sch.filter(function(k){return H[k].d.indexOf(r.n)>=0}).length;p=sch.length?Math.round(n/sch.length*100):0;lab=p+'%'}
     var row=document.createElement('button');row.type='button';row.className='rate';row.setAttribute('aria-expanded',HM===r.id);row.innerHTML='<span>'+(HM===r.id?'▾ ':'▸ ')+esc(r.n)+'</span><div class="bar"><i style="width:'+p+'%"></i></div><em>'+lab+'</em>';row.addEventListener('click',function(){HM=HM===r.id?0:r.id;renderCal()});rt.appendChild(row);if(HM===r.id)rt.appendChild(habitMap(r,H,tDate))})}
 var HM=0;
@@ -5238,11 +5384,11 @@ function openDay(k){var M=document.getElementById('dayM'),H=S.hist||{},h=H[k],d=
   var n=h&&h.t?h.d.length:0,t=h&&h.t?h.t:0;
   document.getElementById('daySub').textContent=k===tk?'오늘':d.getFullYear()+'년';
   var bd=document.getElementById('dayBody');bd.innerHTML='';
-  var md=moodOf((S.mood||{})[k]|0),ch=S.chal[k],wl=S.workLog&&S.workLog[k],nt=S.notes[k];
+  var jl=(S.jlog||{})[k];if(jl&&!Object.keys(jl).length)jl=null;var md=moodOf((S.mood||{})[k]|0),ch=S.chal[k],wl=S.workLog&&S.workLog[k],nt=S.notes[k];
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function sec(lab,node){var r=el('div','dmsec');r.appendChild(el('span',null,lab));var v=el('div');if(typeof node==='string')v.textContent=node;else v.appendChild(node);r.appendChild(v);bd.appendChild(r)}
   var fut=d>parseKey(tk),evs=eventsOn(k);
-  if(!t&&!md&&!ch&&!wl&&!nt){if(!evs.length&&!fut)bd.appendChild(el('div','dmempty',k===tk?'아직 오늘 기록이 없어요':'이 날은 남긴 기록이 없어요'))}
+  if(!t&&!md&&!ch&&!wl&&!nt&&!jl){if(!evs.length&&!fut)bd.appendChild(el('div','dmempty',k===tk?'아직 오늘 기록이 없어요':'이 날은 남긴 기록이 없어요'))}
   else{
     if(t){var sm=el('div','dmsum'),bb=el('b',null,n);bb.appendChild(el('em',null,'/ '+t));sm.appendChild(bb);sm.appendChild(el('span','chip'+(n>=t?' ok':''),n>=t?'★ 전부 완료':(t-n)+'개 남음'));bd.appendChild(sm);
       var bar=el('div','dmbar');for(var i=0;i<t;i++)bar.appendChild(el('i',i<n?'on':null));bd.appendChild(bar);
@@ -5250,7 +5396,7 @@ function openDay(k){var M=document.getElementById('dayM'),H=S.hist||{},h=H[k],d=
       if(n<t){var li=el('li','miss');li.appendChild(el('i',null,''));li.appendChild(document.createTextNode('못 한 퀘스트 '+(t-n)+'개'));ul.appendChild(li)}sec('퀘스트',ul)}
     if(md){var f=el('span','dmmood');f.appendChild(moodFace(md));f.appendChild(document.createTextNode(md.n));sec('기분',f)}
     if(ch)sec('도전',ch);
-    if(wl)sec('집중',hm(wl));
+    if(wl)sec('집중',hm(wl));if(jl)jnDay(jl,sec,el);
     if(nt)sec('한 줄',el('p','dmnote',nt))}
   var box=el('div');if(evs.length){var ul2=el('ul','dmev');evs.forEach(function(ev){var li=el('li',ev.y?null:'once');li.appendChild(el('span',null,ev.t));li.appendChild(el('small',null,ev.y?(ev.since&&ev.since<d.getFullYear()?(d.getFullYear()-ev.since)+'주년':'매년'):'약속'));var x=el('button',null,'×');x.type='button';x.setAttribute('aria-label',ev.t+' 지우기');x.addEventListener('click',function(){delEvent(ev);openDay(k);renderCal();renderEvPill()});li.appendChild(x);ul2.appendChild(li)});box.appendChild(ul2)}
   var add=el('button','dmadd','+ 기념일·약속 추가');add.type='button';box.appendChild(add);
@@ -5263,6 +5409,130 @@ function openDay(k){var M=document.getElementById('dayM'),H=S.hist||{},h=H[k],d=
   var pv=new Date(d);pv.setDate(pv.getDate()-1);var nx=new Date(d);nx.setDate(nx.getDate()+1);
   var bp=document.getElementById('dayPrev'),bn=document.getElementById('dayNext');bp.dataset.k=keyOf(pv);bn.dataset.k=keyOf(nx);bn.disabled=nx-parseKey(tk)>366*864e5;
   M.hidden=false}
+
+/* ===== 운동·독서 일지: 체크한 퀘스트에 '기록' 버튼 ===== */
+var FITK=['걷기','러닝','헬스','홈트','요가','자전거','수영'];
+function jnOK(r){return r&&(r.c==='fit'||r.c==='book')}
+function jnGet(k,id){var L=S.jlog&&S.jlog[k];return L&&L[id]||null}
+function bookOf(id){return(S.books||[]).filter(function(b){return b.id===id})[0]||null}
+function bookPg(id,skipK){var m=0,J=S.jlog||{};for(var k in J){if(k===skipK)continue;var L=J[k];for(var r in L){var x=L[r];if(x.t==='book'&&x.b===id&&x.pg>m)m=x.pg}}return m}
+function fmtMin(m){var h=Math.floor(m/60),r=m%60;return h?(h+'시간'+(r?' '+r+'분':'')):r+'분'}
+function jnBtn(r,on){if(!on||!jnOK(r))return'';var x=jnGet(today(),r.id),tx;
+  if(!x)tx='✎ 기록 남기기';else if(x.t==='fit')tx='✎ '+x.k+(x.m?' '+fmtMin(x.m):'')+(x.memo?' · '+x.memo.split('\n')[0]:'');else{var b=bookOf(x.b);tx='✎ '+(b?b.n:'책')+' · '+x.pg+'쪽'+(x.fin?' 완독':'')}
+  return'<button class="jlg'+(x?' ok':'')+(r.c==='fit'?' fit':'')+'" type="button" data-lg="'+r.id+'">'+esc(tx)+'</button>'}
+function jnDrop(id){var k=today(),L=S.jlog&&S.jlog[k];if(!L||!L[id])return;var x=L[id];if(x.t==='book'&&x.fin){var b=bookOf(x.b);if(b&&b.end===k)delete b.end}delete L[id];if(!Object.keys(L).length)delete S.jlog[k]}
+function jnClose(){document.getElementById('jnM').hidden=true}
+function openJn(rid){var r=S.routines.filter(function(x){return x.id===rid})[0];if(!r||!jnOK(r)||!S.done[rid])return;
+  var k=today(),old=jnGet(k,rid),fit=r.c==='fit',M=document.getElementById('jnM'),bd=document.getElementById('jnBody'),cat=CATS[r.c];bd.innerHTML='';
+  var ic=document.getElementById('jnIc');ic.innerHTML='';ic.appendChild(mapCanvas(ICONS[r.c],{a:cat.a,b:cat.b}));
+  document.getElementById('jnT').textContent=fit?'오늘의 운동 기록':'오늘의 독서 기록';
+  document.getElementById('jnD').textContent=r.n;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function lab(t,sub){var l=el('span','lab',t);if(sub)l.appendChild(el('small',null,sub));return l}
+  var f=el('form','jnf');f.noValidate=true;
+  function numBox(val,unit,step,aria){var w=el('div','jnnum'),mi=el('button','jnstep','−'),inp=el('input','jnin'),pl=el('button','jnstep','+');mi.type=pl.type='button';inp.type='number';inp.inputMode='numeric';inp.min='0';inp.max='9999';inp.value=val||'';inp.setAttribute('aria-label',aria);mi.setAttribute('aria-label',step+' 줄이기');pl.setAttribute('aria-label',step+' 늘리기');
+    mi.addEventListener('click',function(){inp.value=Math.max(0,(+inp.value||0)-step);inp.dispatchEvent(new Event('input'))});pl.addEventListener('click',function(){inp.value=Math.min(9999,(+inp.value||0)+step);inp.dispatchEvent(new Event('input'))});
+    w.appendChild(mi);w.appendChild(inp);w.appendChild(el('em',null,unit));w.appendChild(pl);return{el:w,inp:inp}}
+  var acts=el('div','jnacts'),cc=el('button','btn ghost','취소'),sv=el('button','btn','저장');cc.type='button';sv.type='submit';cc.addEventListener('click',jnClose);acts.appendChild(cc);acts.appendChild(sv);
+  if(fit){var cust=false,kind=old?old.k:(S.fitLast||'걷기');if(FITK.indexOf(kind)<0){cust=true}
+    var box1=el('div');box1.appendChild(lab('어떤 운동을 했나요?'));var ch=el('div','jnchips');ch.style.setProperty('--jc','#ff6b5a');var cw=el('div','jncust'),ci=el('input','jnin'),cc2=el('span','cnt');ci.type='text';ci.maxLength=12;ci.placeholder='예: 클라이밍, 필라테스, 배드민턴';ci.setAttribute('aria-label','운동 이름 직접 입력');ci.value=cust?kind:'';cc2.textContent=ci.value.length+'/12';ci.addEventListener('input',function(){cc2.textContent=ci.value.length+'/12'});cw.appendChild(ci);cw.appendChild(cc2);
+    function selK(){ch.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.c?cust:(!cust&&x.textContent===kind))});cw.hidden=!cust}
+    FITK.forEach(function(n){var b=el('button',null,n);b.type='button';b.addEventListener('click',function(){cust=false;kind=n;selK()});ch.appendChild(b)});
+    var cb=el('button','cust','+ 직접');cb.setAttribute('aria-label','운동 이름 직접 입력');cb.type='button';cb.dataset.c=1;cb.addEventListener('click',function(){cust=true;selK();ci.focus()});ch.appendChild(cb);
+    box1.appendChild(ch);box1.appendChild(cw);f.appendChild(box1);selK();
+    var box3=el('div');box3.appendChild(lab('운동 메모','선택'));var mw=el('div','jnmemo'),memo=el('textarea','jnin'),mc=el('span','cnt');memo.maxLength=300;memo.rows=6;memo.placeholder='오늘 한 운동을 자유롭게 적어 보세요\n예) 스쿼트 15회 × 3세트, 런지 20회\n    공원 두 바퀴 걷고 스트레칭';memo.value=old&&old.memo||'';mc.textContent=memo.value.length+'/300';memo.addEventListener('input',function(){mc.textContent=memo.value.length+'/300'});mw.appendChild(memo);mw.appendChild(mc);box3.appendChild(mw);f.appendChild(box3);
+    f.addEventListener('submit',function(e){e.preventDefault();var kk=cust?ci.value.trim().slice(0,12):kind;if(!kk){ci.focus();toast('어떤 운동을 했는지 적어 주세요');return}
+      if(!S.jlog)S.jlog={};if(!S.jlog[k])S.jlog[k]={};var x={t:'fit',n:r.n,k:kk};var mm=memo.value.trim().slice(0,300);if(mm)x.memo=mm;S.jlog[k][rid]=x;S.fitLast=kk;save();jnClose();render();toast('💪 '+kk+' 기록했어요')})}
+  else{var bks=(S.books||[]).filter(function(b){return!b.end||(old&&old.b===b.id)}),bid=old?old.b:(S.curBook&&bookOf(S.curBook)&&!bookOf(S.curBook).end?S.curBook:(bks[0]?bks[0].id:0)),isNew=!bid;
+    var box1=el('div');box1.appendChild(lab('어떤 책을 읽었나요?'));var bl=el('div','jnbooks'),nf=el('div','jnrow'),tIn=el('input','jnin'),totIn=el('input','jnin');tIn.type='text';tIn.maxLength=30;tIn.placeholder='책 제목';tIn.setAttribute('aria-label','책 제목');totIn.type='number';totIn.inputMode='numeric';totIn.min='1';totIn.placeholder='전체 쪽수 (선택)';totIn.setAttribute('aria-label','전체 쪽수');nf.style.gridTemplateColumns='minmax(0,1.6fr) minmax(0,1fr)';nf.appendChild(tIn);nf.appendChild(totIn);
+    function drawBooks(){bl.innerHTML='';bks.forEach(function(b){var p=bookPg(b.id,k),btn=el('button');btn.type='button';btn.setAttribute('aria-pressed',!isNew&&b.id===bid);btn.appendChild(el('span',null,b.n));btn.appendChild(el('small',null,p?(p+(b.tot?' / '+b.tot:'')+'쪽'):'새 책'));btn.addEventListener('click',function(){bid=b.id;isNew=false;nb.inp.value=bookPg(b.id,k)||'';drawBooks();upd()});bl.appendChild(btn)});
+      var ad=el('button','add',isNew&&bks.length?'새 책 입력 중':'+ 새 책 시작하기');ad.type='button';ad.setAttribute('aria-pressed',isNew);ad.addEventListener('click',function(){isNew=true;nb.inp.value='';drawBooks();upd();tIn.focus()});if(bks.length)bl.appendChild(ad);nf.hidden=!isNew}
+    box1.appendChild(bl);box1.appendChild(nf);f.appendChild(box1);
+    var box2=el('div');box2.appendChild(lab('오늘 몇 쪽까지 읽었나요?'));var nb=numBox(old?old.pg:(bid&&!isNew?bookPg(bid,k)||'':''),'쪽',5,'오늘 읽은 마지막 쪽');box2.appendChild(nb.el);var hint=el('p','jnhint'),prog=el('div','jnprog'),pf=el('i');prog.appendChild(pf);box2.appendChild(hint);box2.appendChild(prog);f.appendChild(box2);
+    var fin=!!(old&&old.fin),fb=el('button','jnfin');fb.type='button';fb.appendChild(el('i',null,'✓'));fb.appendChild(document.createTextNode('이 책을 다 읽었어요 · 책장에 꽂기'));fb.addEventListener('click',function(){fin=!fin;fb.setAttribute('aria-pressed',fin)});fb.setAttribute('aria-pressed',fin);f.appendChild(fb);
+    var box3=el('div');box3.appendChild(lab('마음에 남은 한 문장','선택'));var q=el('input','jnin');q.type='text';q.maxLength=60;q.placeholder='오늘 읽은 부분에서 한 문장';q.value=old&&old.q||'';box3.appendChild(q);f.appendChild(box3);
+    function upd(){var b=isNew?null:bookOf(bid),prev=b?bookPg(b.id,k):0,tot=b?b.tot|0:(+totIn.value|0),pg=+nb.inp.value||0;nf.hidden=!isNew;
+      hint.innerHTML='';if(prev){hint.appendChild(document.createTextNode('지난번에 '));hint.appendChild(el('b',null,prev+'쪽'));hint.appendChild(document.createTextNode('까지 읽었어요'+(pg>prev?' · 오늘 '+(pg-prev)+'쪽':'')))}else hint.textContent=pg?'오늘 '+pg+'쪽 읽었어요':'처음 읽는 책이에요. 오늘 마지막으로 읽은 쪽을 적어 주세요';
+      prog.hidden=!tot;if(tot)pf.style.width=Math.min(100,Math.round(pg/tot*100))+'%';
+      if(tot&&pg>=tot&&!fin){fin=true;fb.setAttribute('aria-pressed',true)}}
+    nb.inp.addEventListener('input',upd);totIn.addEventListener('input',upd);drawBooks();upd();
+    f.addEventListener('submit',function(e){e.preventDefault();var pg=Math.round(+nb.inp.value||0);if(isNew){var tn=tIn.value.trim().slice(0,30);if(!tn){tIn.focus();toast('책 제목을 적어 주세요');return}}if(pg<1){nb.inp.focus();toast('몇 쪽까지 읽었는지 적어 주세요');return}
+      if(!S.books)S.books=[];var b;if(isNew){b={id:Date.now(),n:tn,st:k};var tt=Math.round(+totIn.value||0);if(tt>0)b.tot=Math.min(tt,9999);S.books.push(b)}else b=bookOf(bid);
+      var prev=bookPg(b.id,k);if(old&&old.fin&&old.b!==b.id){var ob=bookOf(old.b);if(ob&&ob.end===k)delete ob.end}
+      if(!S.jlog)S.jlog={};if(!S.jlog[k])S.jlog[k]={};var x={t:'book',n:r.n,b:b.id,pg:Math.min(pg,9999),from:prev};var qq=q.value.trim().slice(0,60);if(qq)x.q=qq;if(fin){x.fin=1;b.end=k}else if(b.end===k)delete b.end;S.jlog[k][rid]=x;S.curBook=fin?0:b.id;
+      save();jnClose();render();toast(fin?'📚 '+b.n+' · 책장에 꽂았어요!':'📖 '+b.n+' · '+x.pg+'쪽까지 기록했어요')})}
+  f.appendChild(acts);
+  if(old){var dl=el('button','jndel','이 기록 지우기');dl.type='button';dl.addEventListener('click',function(){jnDrop(rid);save();jnClose();render();toast('기록을 지웠어요')});f.appendChild(dl)}
+  bd.appendChild(f);M.hidden=false}
+document.getElementById('jnM').addEventListener('click',function(e){if(e.target===this)jnClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('jnM').hidden)jnClose()});
+function jnDay(jl,sec,el){var F=[],B=[];for(var id in jl){var x=jl[id];(x.t==='fit'?F:B).push(x)}
+  if(F.length){var u=el('div');F.forEach(function(x){var p=el('div');p.textContent=x.k+(x.m?' '+fmtMin(x.m):'');u.appendChild(p);if(x.memo){var mp=el('p','dmnote',x.memo);mp.style.whiteSpace='pre-line';mp.style.margin='4px 0 6px';u.appendChild(mp)}});sec('운동',u)}
+  if(B.length){var u2=el('div');B.forEach(function(x){var b=bookOf(x.b),p=el('div');p.textContent=(b?b.n:'책')+' · '+(x.from&&x.pg>x.from?x.from+'→':'')+x.pg+'쪽'+(x.fin?' · 완독 📚':'');u2.appendChild(p);if(x.q)u2.appendChild(el('p','dmnote',x.q))});sec('독서',u2)}}
+
+function jnView(F,i){var M=document.getElementById('jnM'),bd=document.getElementById('jnBody'),o=F[i],x=o.x,d=parseKey(o.k),W='일월화수목금토';
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var ic=document.getElementById('jnIc');ic.innerHTML='';ic.appendChild(mapCanvas(ICONS.fit,{a:CATS.fit.a,b:CATS.fit.b}));
+  document.getElementById('jnT').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+W[d.getDay()]+'요일';
+  document.getElementById('jnD').textContent=x.n||'운동 기록';bd.innerHTML='';
+  var v=el('div','jnview'),kd=el('div','jvk');kd.appendChild(el('b',null,x.k));if(x.m)kd.appendChild(el('small',null,fmtMin(x.m)));v.appendChild(kd);
+  v.appendChild(x.memo?el('p','jvm',x.memo):el('p','jvm none','메모 없이 기록했어요'));bd.appendChild(v);
+  var nav=el('div','jvnav'),pv=el('button','dmnav','‹'),cn=el('span',null,(F.length-i)+' / '+F.length),nx=el('button','dmnav','›');pv.type=nx.type='button';pv.setAttribute('aria-label','이전 기록');nx.setAttribute('aria-label','다음 기록');
+  pv.disabled=i>=F.length-1;nx.disabled=i<=0;pv.addEventListener('click',function(){jnView(F,i+1)});nx.addEventListener('click',function(){jnView(F,i-1)});nav.appendChild(pv);nav.appendChild(cn);nav.appendChild(nx);bd.appendChild(nav);
+  var cl=el('button','btn big','닫기');cl.type='button';cl.style.width='100%';cl.addEventListener('click',jnClose);bd.appendChild(cl);M.hidden=false}
+
+function jnAllQ(){var J=S.jlog||{},Q=[];Object.keys(J).forEach(function(k){var L=J[k];for(var id in L){var x=L[id];if(x.t==='book'&&x.q)Q.push({k:k,x:x})}});Q.sort(function(a,b){return parseKey(b.k)-parseKey(a.k)});return Q}
+function jnYMD(k){var d=parseKey(k);return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()}
+function jnQCard(o,showBook){var w=document.createElement('figure');w.className='jqc';var bq=document.createElement('blockquote');bq.textContent=o.x.q;w.appendChild(bq);var fc=document.createElement('figcaption'),b=bookOf(o.x.b);fc.textContent=(showBook&&b?b.n+' · ':'')+jnYMD(o.k)+(o.x.pg?' · '+o.x.pg+'쪽 무렵':'');w.appendChild(fc);return w}
+function jnHead(title,sub,iconCat){var ic=document.getElementById('jnIc');ic.innerHTML='';ic.appendChild(mapCanvas(ICONS[iconCat],{a:CATS[iconCat].a,b:CATS[iconCat].b}));document.getElementById('jnT').textContent=title;document.getElementById('jnD').textContent=sub;var bd=document.getElementById('jnBody');bd.innerHTML='';return bd}
+function jnCloseBtn(bd,back){var row=document.createElement('div');row.className='jnacts';if(back){var bk=document.createElement('button');bk.type='button';bk.className='btn ghost';bk.textContent='‹ 모든 문장';bk.addEventListener('click',back);row.appendChild(bk)}var cl=document.createElement('button');cl.type='button';cl.className='btn';cl.textContent='닫기';cl.addEventListener('click',jnClose);row.appendChild(cl);bd.appendChild(row)}
+function jnBookView(id,back){var b=bookOf(id);if(!b)return;var pg=bookPg(id),Q=jnAllQ().filter(function(o){return o.x.b===id}),days={},J=S.jlog||{};for(var k in J)for(var r in J[k])if(J[k][r].t==='book'&&J[k][r].b===id)days[k]=1;var nd=Object.keys(days).length;
+  var bd=jnHead(b.n,b.end?'다 읽은 책 · '+jnYMD(b.end):'읽는 중인 책','book');
+  var meta=document.createElement('div');meta.className='jbmeta';meta.style.setProperty('--bc',spCol(b.n));function mi(a,v){var d=document.createElement('div'),sp=document.createElement('span'),bb=document.createElement('b');sp.textContent=a;bb.textContent=v;d.appendChild(sp);d.appendChild(bb);meta.appendChild(d)}
+  var per=null;if(b.end){var sy=b.st&&parseKey(b.st).getFullYear()===parseKey(b.end).getFullYear();per=b.st&&b.st!==b.end?['읽은 기간',jnYMD(b.st)+' → '+(sy?jnYMD(b.end).replace(/^\d+\./,''):jnYMD(b.end))]:['다 읽은 날',jnYMD(b.end)]}else if(b.st)per=['시작한 날',jnYMD(b.st)];if(per){mi(per[0],per[1]);meta.lastChild.className='wide'}
+  var nS=0;mi('쪽수',b.tot?b.tot+'쪽':(pg?pg+'쪽까지':'-'));nS++;if(nd){mi('읽은 날',nd+'일');nS++}mi('남긴 문장',Q.length+'개');nS++;meta.style.gridTemplateColumns='repeat('+nS+',minmax(0,1fr))';bd.appendChild(meta);
+  if(!b.end&&b.tot){var pr=document.createElement('div');pr.className='jnprog';var i=document.createElement('i');i.style.width=Math.min(100,Math.round(pg/b.tot*100))+'%';pr.appendChild(i);bd.appendChild(pr)}
+  var ls=document.createElement('div');ls.className='jqlist';if(!Q.length){var e=document.createElement('p');e.className='jqempty';e.textContent='이 책에서 남긴 문장이 아직 없어요.\n독서 기록을 남길 때 ‘마음에 남은 한 문장’을 적어 보세요.';ls.appendChild(e)}else Q.slice().reverse().forEach(function(o){ls.appendChild(jnQCard(o,false))});bd.appendChild(ls);
+  jnCloseBtn(bd,back);document.getElementById('jnM').hidden=false}
+function jnQuotes(fid){var Q=jnAllQ(),books=[],seen={};Q.forEach(function(o){if(!seen[o.x.b]){seen[o.x.b]=1;var b=bookOf(o.x.b);if(b)books.push(b)}});
+  var bd=jnHead('모은 문장','책에서 마음에 남은 문장 '+Q.length+'개','book');
+  if(books.length>1){var ch=document.createElement('div');ch.className='jqchips';ch.setAttribute('role','tablist');ch.setAttribute('aria-label','책으로 골라 보기');[{id:0,n:'전체'}].concat(books).forEach(function(b){var bt=document.createElement('button');bt.type='button';bt.setAttribute('role','tab');bt.setAttribute('aria-selected',b.id===fid);bt.textContent=b.n+(b.id?' '+Q.filter(function(o){return o.x.b===b.id}).length:'');bt.addEventListener('click',function(){jnQuotes(b.id)});ch.appendChild(bt)});bd.appendChild(ch)}
+  var L=fid?Q.filter(function(o){return o.x.b===fid}):Q,ls=document.createElement('div');ls.className='jqlist';
+  if(fid){var fb=bookOf(fid),go=document.createElement('button');go.type='button';go.className='jqbook';go.textContent='📕 '+(fb?fb.n:'')+' 책 정보 보기 ›';go.addEventListener('click',function(){jnBookView(fid,function(){jnQuotes(fid)})});ls.appendChild(go)}
+  L.forEach(function(o){ls.appendChild(jnQCard(o,!fid))});bd.appendChild(ls);jnCloseBtn(bd);document.getElementById('jnM').hidden=false;
+  var sel=bd.querySelector('.jqchips [aria-selected=true]');if(sel)sel.scrollIntoView({block:'nearest',inline:'center'})}
+var SPC=['#c85a4a','#4a7ac8','#5aa06a','#c8963a','#8a5ac8','#3a9aa0','#c86a9a','#6a6e98'];
+function spCol(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return SPC[h%SPC.length]}
+var RTAB='q';
+function recTabs(){var T=document.getElementById('recTabs');if(!T||!S)return;var J=S.jlog||{},hasT=function(t){if(S.routines.some(function(r){return r.c===t}))return true;if(t==='book'&&(S.books||[]).length)return true;for(var k in J)for(var i in J[k])if(J[k][i].t===t)return true;return false},on={q:1,mood:1,fit:hasT('fit'),book:hasT('book')};if(!on[RTAB])RTAB='q';
+  T.querySelectorAll('[data-rt]').forEach(function(b){var k=b.dataset.rt;b.hidden=!on[k];b.setAttribute('aria-selected',k===RTAB)});T.style.gridTemplateColumns='repeat('+T.querySelectorAll('[data-rt]:not([hidden])').length+',minmax(0,1fr))';document.querySelectorAll('#v-record [data-rp]').forEach(function(p){p.hidden=p.dataset.rp!==RTAB})}
+function renderJn(){var bf=document.getElementById('jnFit'),bb=document.getElementById('jnBook');if(!bf||!S)return;recTabs();var J=S.jlog||{};bf.innerHTML='';bb.innerHTML='';var box=bf;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var y=typeof viewY==='number'?viewY:new Date().getFullYear(),mo=typeof viewM==='number'?viewM:new Date().getMonth(),pre=y+'-'+(mo+1)+'-';
+  var F=[],B=[];Object.keys(J).forEach(function(k){if(k.indexOf(pre)!==0)return;var L=J[k];for(var id in L){var x=L[id];(x.t==='fit'?F:B).push({k:k,x:x})}});var byK=function(a,b){return parseKey(b.k)-parseKey(a.k)};F.sort(byK);B.sort(byK);
+  var mdl=function(k){var d=parseKey(k);return(d.getMonth()+1)+'/'+d.getDate()};
+  /* 운동 */
+  var c1=el('section','jncard fit'),h1=el('header');h1.appendChild(el('b',null,'운동 일지'));c1.appendChild(h1);
+  if(!F.length)c1.appendChild(el('p','jnempty','운동 퀘스트를 체크하면 ‘✎ 기록 남기기’ 버튼이 생겨요. 오늘 한 운동을 자유롭게 남겨 보세요.'));
+  else{var days={},by={};F.forEach(function(o){days[o.k]=1;by[o.x.k]=(by[o.x.k]||0)+1});var ks=Object.keys(by).sort(function(a,b){return by[b]-by[a]});h1.appendChild(el('small',null,F.length+'번 기록'));
+    var bg=el('div','jnbig');[['운동한 날',Object.keys(days).length+'일'],['자주 한 운동',ks[0]]].forEach(function(a){var d=el('div');d.appendChild(el('span',null,a[0]));d.appendChild(el('b',null,a[1]));bg.appendChild(d)});c1.appendChild(bg);
+    if(ks.length>1){var mx=by[ks[0]],bars=el('div','jnbars');ks.slice(0,4).forEach(function(n){var r=el('div');r.appendChild(el('span',null,n));var i=el('i'),u=el('u');u.style.width=Math.max(4,Math.round(by[n]/mx*100))+'%';i.appendChild(u);r.appendChild(i);r.appendChild(el('em',null,by[n]+'번'));bars.appendChild(r)});c1.appendChild(bars)}
+    var ul=el('ul','jnlog');F.slice(0,4).forEach(function(o,oi){var li=el('li'),hd=el('div');hd.appendChild(el('time',null,mdl(o.k)));hd.appendChild(el('b',null,o.x.k+(o.x.m?' '+fmtMin(o.x.m):'')));li.appendChild(hd);if(o.x.memo)li.appendChild(el('p',null,o.x.memo));li.tabIndex=0;li.setAttribute('role','button');li.addEventListener('click',function(){jnView(F,oi)});li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();jnView(F,oi)}});ul.appendChild(li)});c1.appendChild(ul)}
+  bf.appendChild(c1);
+  /* 독서: 책장은 지금까지 다 읽은 책 전부 */
+  var BK=S.books||[],done=BK.filter(function(b){return b.end}).sort(function(a,b){return parseKey(a.end)-parseKey(b.end)}),reading=BK.filter(function(b){return!b.end});
+  var c2=el('section','jncard book'),h2=el('header');h2.appendChild(el('b',null,'내 책장'));h2.appendChild(el('small',null,'다 읽은 책 '+done.length+'권'));c2.appendChild(h2);
+  var sh=el('div','shelf');sh.setAttribute('role','list');sh.setAttribute('aria-label','다 읽은 책');
+  if(!done.length)sh.appendChild(el('span','nob','다 읽은 책이 여기에 한 권씩 꽂혀요'));
+  done.forEach(function(b){var cell=el('span','bk'),sp=el('span','sp',b.n);cell.appendChild(sp);sp.setAttribute('role','listitem');sp.tabIndex=0;sp.style.background=spCol(b.n);var hh=0;for(var ci=0;ci<b.n.length;ci++)hh=(hh*17+b.n.charCodeAt(ci))>>>0;var wd=b.tot?Math.max(14,Math.min(38,Math.round(11+b.tot/22))):20;sp.style.width=wd+'px';if(wd<18)sp.style.fontSize='9px';sp.style.height=(62+hh%20)+'px';var e=parseKey(b.end);sp.title=b.n+' · '+e.getFullYear()+'.'+(e.getMonth()+1)+'.'+e.getDate()+' 완독';sp.setAttribute('aria-label',sp.title);sp.addEventListener('click',function(){jnBookView(b.id)});sp.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();jnBookView(b.id)}});sh.appendChild(cell)});c2.appendChild(sh);
+  if(reading.length){var rd=el('div','jnreading');reading.slice(-3).reverse().forEach(function(b){var w=el('div','rbk'),p=el('p');w.tabIndex=0;w.setAttribute('role','button');w.addEventListener('click',function(){jnBookView(b.id)});w.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();jnBookView(b.id)}});var pg=bookPg(b.id);p.appendChild(el('span',null,'📖 '+b.n));p.appendChild(el('small',null,pg?(pg+(b.tot?' / '+b.tot:'')+'쪽'):'시작 전'));w.appendChild(p);if(b.tot){var pr=el('div','jnprog'),i=el('i');i.style.width=Math.min(100,Math.round(pg/b.tot*100))+'%';pr.appendChild(i);w.appendChild(pr)}rd.appendChild(w)});c2.appendChild(rd)}
+  var mp=0;B.forEach(function(o){if(o.x.pg>(o.x.from|0))mp+=o.x.pg-(o.x.from|0)});if(B.length){var bg2=el('div','jnbig');bg2.style.margin='10px 0 0';[['이번 달 읽은 쪽',mp+'쪽'],['읽은 날',Object.keys(B.reduce(function(a,o){a[o.k]=1;return a},{})).length+'일']].forEach(function(a){var d=el('div');d.appendChild(el('span',null,a[0]));d.appendChild(el('b',null,a[1]));bg2.appendChild(d)});c2.appendChild(bg2)}
+  var Q=[];Object.keys(J).forEach(function(k){var L=J[k];for(var id in L){var x=L[id];if(x.t==='book'&&x.q)Q.push({k:k,x:x})}});Q.sort(byK);
+  if(Q.length){var qb=el('div','jnq'),qh=el('div','jqh');qh.appendChild(el('span',null,'모은 문장'));qh.appendChild(el('small',null,Q.length+'개'));qb.appendChild(qh);var w0=el('div'),b0=bookOf(Q[0].x.b);w0.appendChild(el('blockquote',null,Q[0].x.q));w0.appendChild(el('cite',null,(b0?b0.n+' · ':'')+mdl(Q[0].k)));qb.appendChild(w0);
+    var mb=el('button','jqall',Q.length>1?'모은 문장 '+Q.length+'개 모두 보기 ›':'모은 문장 보기 ›');mb.type='button';mb.addEventListener('click',function(){jnQuotes(0)});qb.appendChild(mb);c2.appendChild(qb)}
+  else if(!B.length&&!BK.length)c2.appendChild(el('p','jnempty',' 독서 퀘스트를 체크하면 ‘✎ 기록 남기기’ 버튼이 생겨요. 몇 쪽까지 읽었는지 남기면 진도가 쌓여요.'));
+  bb.appendChild(c2)}
+document.getElementById('recTabs').addEventListener('click',function(e){var b=e.target.closest('[data-rt]');if(!b)return;RTAB=b.dataset.rt;recTabs()});
 function dayGo(k){sel=k;var d=parseKey(k);if(d.getFullYear()!==viewY||d.getMonth()!==viewM){viewY=d.getFullYear();viewM=d.getMonth()}renderCal();openDay(k)}
 document.getElementById('dayPrev').addEventListener('click',function(){dayGo(this.dataset.k)});
 document.getElementById('dayNext').addEventListener('click',function(){if(!this.disabled)dayGo(this.dataset.k)});
@@ -5273,7 +5543,7 @@ document.getElementById('dayM').addEventListener('click',function(e){if(e.target
 document.getElementById('prevM').addEventListener('click',function(){viewM--;if(viewM<0){viewM=11;viewY--}renderCal()});
 document.getElementById('nextM').addEventListener('click',function(){viewM++;if(viewM>11){viewM=0;viewY++}renderCal()});
 
-document.getElementById('list').addEventListener('click',function(e){var t=e.target.closest('[data-t]'),d=e.target.closest('[data-d]');
+document.getElementById('list').addEventListener('click',function(e){var lg=e.target.closest('[data-lg]');if(lg){openJn(+lg.dataset.lg);return}var t=e.target.closest('[data-t]'),d=e.target.closest('[data-d]');
   var ed=e.target.closest('[data-e]');if(ed){var rid=+ed.dataset.e,rr=S.routines.filter(function(x){return x.id===rid})[0];if(!rr)return;var li=ed.closest('li');if(li.nextSibling&&li.nextSibling.classList&&li.nextSibling.classList.contains('qedit')){li.nextSibling.remove();return}document.querySelectorAll('#list .qedit').forEach(function(x){x.remove()});
     var box=document.createElement('li');box.className='qedit';var inp=document.createElement('input');inp.maxLength=30;inp.value=rr.n;inp.setAttribute('aria-label','퀘스트 이름');box.appendChild(inp);var RP=repPicker(rr);box.appendChild(RP.el);
     var row=document.createElement('div');row.className='row';var sv=document.createElement('button');sv.type='button';sv.className='btn';sv.textContent='저장';var cc=document.createElement('button');cc.type='button';cc.className='btn ghost';cc.textContent='취소';row.appendChild(sv);row.appendChild(cc);var dl=document.createElement('button');dl.type='button';dl.className='del qdel';dl.dataset.d=rr.id;dl.textContent='퀘스트 삭제';dl.setAttribute('aria-label',rr.n+' 삭제');row.appendChild(dl);box.appendChild(row);li.after(box);inp.focus();
