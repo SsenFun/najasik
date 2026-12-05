@@ -835,7 +835,7 @@ button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .jnreading p span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
 .jnreading p small{flex:none;font-size:11px;color:var(--mute)}
 .jnq{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #34345e}
-.jnq blockquote{margin:0;padding-left:10px;border-left:3px solid #5aa0e8;font-size:13px;line-height:1.6;color:#fff}
+.jnq blockquote{white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0;padding-left:10px;border-left:3px solid #5aa0e8;font-size:13px;line-height:1.6;color:#fff}
 .jnq cite{display:block;margin-top:4px;padding-left:13px;font-style:normal;font-size:11px;color:var(--mute)}
 .jnq button{margin-top:8px;font:inherit;font-size:12px;color:var(--gold);background:transparent;border:0;padding:0;cursor:pointer}
 .jnq .more{display:flex;flex-direction:column;gap:10px;margin-top:10px}
@@ -870,7 +870,7 @@ button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .jqchips button[aria-selected=true]{color:#fff;border-color:#5aa0e8;background:#1c2a48}
 .jqlist{display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0;max-height:52vh;padding-right:2px}
 .jqc{margin:0;padding:12px 12px 10px;background:var(--edge);box-shadow:inset 3px 0 0 #5aa0e8}
-.jqc blockquote{margin:0;font-size:14px;line-height:1.7;color:#fff}
+.jqc blockquote{margin:0;font-size:14px;line-height:1.7;color:#fff;white-space:pre-line}
 .jqc figcaption{margin-top:6px;font-size:11px;color:var(--mute)}
 .jqempty{margin:0;padding:22px 10px;text-align:center;white-space:pre-line;font-size:12px;line-height:1.6;color:var(--mute);background:var(--edge)}
 .jqbook{flex:none;text-align:left;font:inherit;font-size:12px;padding:8px 10px;color:#bfe0ff;background:transparent;border:1px dashed #3a5a8a;cursor:pointer}
@@ -894,6 +894,7 @@ button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .jncust .jnin{padding-right:48px}
 .jncust .cnt,.jnmemo .cnt{position:absolute;right:10px;bottom:10px;font-size:11px;color:#6a6e98;pointer-events:none}
 .jncust .cnt{bottom:auto;top:50%;transform:translateY(-50%)}
+.jnqw textarea{min-height:124px}
 .jnmemo textarea{display:block;resize:none;min-height:148px;line-height:1.6;padding:10px 10px 26px;font-size:16px}
 .jnmemo textarea::placeholder{line-height:1.6}
 .jnlog{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -5451,7 +5452,7 @@ function openJn(rid){var r=S.routines.filter(function(x){return x.id===rid})[0];
     box1.appendChild(bl);box1.appendChild(nf);f.appendChild(box1);
     var box2=el('div');box2.appendChild(lab('오늘 몇 쪽까지 읽었나요?'));var nb=numBox(old?old.pg:(bid&&!isNew?bookPg(bid,k)||'':''),'쪽',5,'오늘 읽은 마지막 쪽');box2.appendChild(nb.el);var hint=el('p','jnhint'),prog=el('div','jnprog'),pf=el('i');prog.appendChild(pf);box2.appendChild(hint);box2.appendChild(prog);f.appendChild(box2);
     var fin=!!(old&&old.fin),fb=el('button','jnfin');fb.type='button';fb.appendChild(el('i',null,'✓'));fb.appendChild(document.createTextNode('이 책을 다 읽었어요 · 책장에 꽂기'));fb.addEventListener('click',function(){fin=!fin;fb.setAttribute('aria-pressed',fin)});fb.setAttribute('aria-pressed',fin);f.appendChild(fb);
-    var box3=el('div');box3.appendChild(lab('마음에 남은 한 문장','선택'));var q=el('input','jnin');q.type='text';q.maxLength=60;q.placeholder='오늘 읽은 부분에서 한 문장';q.value=old&&old.q||'';box3.appendChild(q);f.appendChild(box3);
+    var box3=el('div');box3.appendChild(lab('마음에 남은 문장','선택'));var qw=el('div','jnmemo jnqw'),q=el('textarea','jnin'),qc=el('span','cnt');q.maxLength=300;q.rows=5;q.placeholder='오늘 읽은 부분에서 마음에 남은 문장을 옮겨 적어 보세요.\n여러 문장이나 내 생각을 함께 적어도 좋아요.';q.value=old&&old.q||'';qc.textContent=q.value.length+'/300';q.addEventListener('input',function(){qc.textContent=q.value.length+'/300'});qw.appendChild(q);qw.appendChild(qc);box3.appendChild(qw);f.appendChild(box3);
     function upd(){var b=isNew?null:bookOf(bid),prev=b?bookPg(b.id,k):0,tot=b?b.tot|0:(+totIn.value|0),pg=+nb.inp.value||0;nf.hidden=!isNew;
       hint.innerHTML='';if(prev){hint.appendChild(document.createTextNode('지난번에 '));hint.appendChild(el('b',null,prev+'쪽'));hint.appendChild(document.createTextNode('까지 읽었어요'+(pg>prev?' · 오늘 '+(pg-prev)+'쪽':'')))}else hint.textContent=pg?'오늘 '+pg+'쪽 읽었어요':'처음 읽는 책이에요. 오늘 마지막으로 읽은 쪽을 적어 주세요';
       prog.hidden=!tot;if(tot)pf.style.width=Math.min(100,Math.round(pg/tot*100))+'%';
@@ -5460,7 +5461,7 @@ function openJn(rid){var r=S.routines.filter(function(x){return x.id===rid})[0];
     f.addEventListener('submit',function(e){e.preventDefault();var pg=Math.round(+nb.inp.value||0);if(isNew){var tn=tIn.value.trim().slice(0,30);if(!tn){tIn.focus();toast('책 제목을 적어 주세요');return}}if(pg<1){nb.inp.focus();toast('몇 쪽까지 읽었는지 적어 주세요');return}
       var b;if(isNew){b={id:Date.now(),n:tn,st:k};var tt=Math.round(+totIn.value||0);if(tt>0)b.tot=Math.min(tt,9999);BKS().push(b)}else b=bookOf(bid);
       var prev=bookPg(b.id,k);if(old&&old.fin&&old.b!==b.id){var ob=bookOf(old.b);if(ob&&ob.end===k)delete ob.end}
-      if(!S.jlog)S.jlog={};if(!S.jlog[k])S.jlog[k]={};var x={t:'book',n:r.n,b:b.id,pg:Math.min(pg,9999),from:prev};var qq=q.value.trim().slice(0,60);if(qq)x.q=qq;if(fin){x.fin=1;b.end=k}else if(b.end===k)delete b.end;S.jlog[k][rid]=x;S.curBook=fin?0:b.id;
+      if(!S.jlog)S.jlog={};if(!S.jlog[k])S.jlog[k]={};var x={t:'book',n:r.n,b:b.id,pg:Math.min(pg,9999),from:prev};var qq=q.value.trim().slice(0,300);if(qq)x.q=qq;if(fin){x.fin=1;b.end=k}else if(b.end===k)delete b.end;S.jlog[k][rid]=x;S.curBook=fin?0:b.id;
       save();jnClose();render();toast(fin?'📚 '+b.n+' · 책장에 꽂았어요!':'📖 '+b.n+' · '+x.pg+'쪽까지 기록했어요')})}
   f.appendChild(acts);
   if(old){var dl=el('button','jndel','이 기록 지우기');dl.type='button';dl.addEventListener('click',function(){jnDrop(rid);save();jnClose();render();toast('기록을 지웠어요')});f.appendChild(dl)}
@@ -5469,7 +5470,7 @@ document.getElementById('jnM').addEventListener('click',function(e){if(e.target=
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('jnM').hidden)jnClose()});
 function jnDay(jl,sec,el){var F=[],B=[];for(var id in jl){var x=jl[id];(x.t==='fit'?F:B).push(x)}
   if(F.length){var u=el('div');F.forEach(function(x){var p=el('div');p.textContent=x.k+(x.m?' '+fmtMin(x.m):'');u.appendChild(p);if(x.memo){var mp=el('p','dmnote',x.memo);mp.style.whiteSpace='pre-line';mp.style.margin='4px 0 6px';u.appendChild(mp)}});sec('운동',u)}
-  if(B.length){var u2=el('div');B.forEach(function(x){var b=bookOf(x.b),p=el('div');p.textContent=(b?b.n:'책')+' · '+(x.from&&x.pg>x.from?x.from+'→':'')+x.pg+'쪽'+(x.fin?' · 완독 📚':'');u2.appendChild(p);if(x.q)u2.appendChild(el('p','dmnote',x.q))});sec('독서',u2)}}
+  if(B.length){var u2=el('div');B.forEach(function(x){var b=bookOf(x.b),p=el('div');p.textContent=(b?b.n:'책')+' · '+(x.from&&x.pg>x.from?x.from+'→':'')+x.pg+'쪽'+(x.fin?' · 완독 📚':'');u2.appendChild(p);if(x.q){var qp=el('p','dmnote',x.q);qp.style.whiteSpace='pre-line';qp.style.margin='4px 0 6px';u2.appendChild(qp)}});sec('독서',u2)}}
 
 function jnView(F,i){var M=document.getElementById('jnM'),bd=document.getElementById('jnBody'),o=F[i],x=o.x,d=parseKey(o.k),W='일월화수목금토';
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
