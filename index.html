@@ -942,6 +942,19 @@ button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #addf .rephint{line-height:1.5}
 #addf .addgo{margin-top:2px}
 #addf .slotnote{margin:-8px 0 0;font-size:11px;text-align:center;line-height:1.5}
+
+.vkick{display:block;margin-top:6px;font:inherit;font-size:11px;padding:5px 8px;color:#ff9a8a;background:transparent;border:0;box-shadow:inset 0 0 0 1px #6a3a40;cursor:pointer}
+.vlast{margin:6px 0 0;font-size:11px;line-height:1.4;color:#7a7ea8}.vlast.warn{color:#ff9a8a}
+.vkick:hover,.vkick:focus-visible{background:#3a2030;outline:none}
+.vkick.un{color:#8fe3ff;box-shadow:inset 0 0 0 1px #2a4a6a}
+.vsleep{grid-column:1/-1;margin-top:4px;padding:10px 12px;background:var(--panel-lo)}
+.vsleep summary{cursor:pointer;font-size:13px;color:var(--mute);list-style:none}.vsleep summary::-webkit-details-marker{display:none}
+.vsleep summary::before{content:'▸ ';color:var(--gold)}.vsleep[open] summary::before{content:'▾ '}
+.vsleep p{margin:8px 0 6px;font-size:12px;line-height:1.5;color:#7a7ea8}
+.vsleep .vrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #34345e}
+.vsleep .vrow b{font-weight:400;font-size:13px;color:#fff}.vsleep .vrow span{flex:1;font-size:11px;color:var(--mute)}.vsleep .vrow .vkick{margin:0}
+.vkbox{gap:12px}.vkbox h2{margin:0;font-size:17px;color:var(--gold)}.vkbox p{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
+.vkbox .vkyes{background:#e0584a;color:#fff;box-shadow:0 3px 0 #8a2e24}
 #loginGate{position:fixed;inset:0;z-index:200;background:var(--night);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
 #loginGate[hidden]{display:none}
 .lgin{max-width:360px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center}
@@ -1364,6 +1377,12 @@ body.gated{overflow:hidden}
     <div id="jnBody"></div>
   </div>
 </div>
+<div class="modal" id="vkM" hidden>
+  <div class="frame mbox vkbox" role="alertdialog" aria-modal="true" aria-labelledby="vkT" aria-describedby="vkD">
+    <h2 id="vkT"></h2><p id="vkD"></p>
+    <div class="pcbacts"><button class="btn ghost" type="button" id="vkNo">취소</button><button class="btn vkyes" type="button" id="vkYes">내보내기</button></div>
+  </div>
+</div>
 <div class="modal" id="dayM" hidden>
   <div class="frame mbox daym" role="dialog" aria-modal="true" aria-labelledby="dayTt">
     <div class="dmhead"><button class="dmnav" type="button" id="dayPrev" aria-label="이전 날">‹</button><div><h2 id="dayTt"></h2><small id="daySub"></small></div><button class="dmnav" type="button" id="dayNext" aria-label="다음 날">›</button></div>
@@ -1415,7 +1434,7 @@ body.gated{overflow:hidden}
     location.href='https://kauth.kakao.com/oauth/authorize?'+qs({client_id:CFG.kakao,redirect_uri:REDIRECT,response_type:'code',scope:'openid,profile_nickname',state:st})})};
   window.najasikLogout=function(){ready().then(function(){return sb&&sb.auth.signOut()}).then(function(){try{localStorage.removeItem('najasik_login')}catch(e){}location.reload()})};
   window.najasikSession=function(){return ready().then(function(){return session})};
-  var TB={village:'village',cheers:'cheers'};
+  var TB={village:'village',cheers:'cheers',village_ban:'village_ban',village_admin:'village_admin'};
   function mapDoc(path){var p=path.split('/');if(p[0]==='data'&&p[1]==='users'&&p[3]==='state')return{t:'user_state',uid:p[2],col:'s',wrap:true};if(TB[p[0]]&&p.length===2)return{t:TB[p[0]],uid:p[1],col:'data'};return null}
   function err(e){var x=new Error((e&&e.message)||'db error');x.code=e&&(e.code==='42501'||/row-level security/i.test(e.message||''))?'invalid_argument':'unavailable';return x}
   var polls={};
@@ -5174,7 +5193,8 @@ function renderPlaza(){var box=document.getElementById('plaza');if(vState!=='on'
   if(nl)s+=' '+nl[0]+'번 달성하면 「'+nl[1]+'」이 돼요.';
   document.getElementById('plzTx').textContent=s}
 function claimVG(){var v=vgState();if(!joined||v.sum<v.target||S.vgClaim[v.wk])return;S.vgClaim[v.wk]=1;S.gold+=100;S.dia+=1;banner('공동 목표 달성!','+100 G · 다이아 +1');save();render();renderVillage()}
-function summary(){var h=S.hist[S.date]||{d:[],t:req().length};return{name:String(S.name).slice(0,10),gender:S.gender==='f'?'f':'m',lv:info(S.xp).lv,home:S.home,car:S.car,pet:S.pet,dragC:S.dragC||'black',plant:S.plant,tmood:treeMood(),books:S.books|0,gym:S.gym|0,bank:S.bank|0,acc:myAcc(),vgw:Object.keys(S.vgWon||{}).sort(function(a,b){return parseKey(a)-parseKey(b)}).slice(-80),hap:Math.round(hapNow()),tt:myTitle(),ts:myStyle(),hat:S.hat||'',wk:weekKey(),wkN:weekCount(),chal:S.chal[today()]?today():'',doneAt:S.allDone?(S.doneAt||0):0,hair:S.hair,outfit:S.outfit,partner:S.partner?{g:partnerG(),name:String(S.partner.name).slice(0,10),look:partnerLook()}:null,workEnd:S.work?S.work.start+WORK_MS:0,job:S.work?jobOf(S.work.job).n:'',streak:S.streak,date:S.date,done:h.d.length,total:h.t,month:monthRate(),updated:Date.now()}}
+function summary(){var h=S.hist[S.date]||{d:[],t:req().length};return{name:String(S.name).slice(0,10),gender:S.gender==='f'?'f':'m',lv:info(S.xp).lv,home:S.home,car:S.car,pet:S.pet,dragC:S.dragC||'black',plant:S.plant,tmood:treeMood(),books:S.books|0,gym:S.gym|0,bank:S.bank|0,acc:myAcc(),vgw:Object.keys(S.vgWon||{}).sort(function(a,b){return parseKey(a)-parseKey(b)}).slice(-80),hap:Math.round(hapNow()),tt:myTitle(),ts:myStyle(),hat:S.hat||'',wk:weekKey(),wkN:weekCount(),chal:S.chal[today()]?today():'',doneAt:S.allDone?(S.doneAt||0):0,hair:S.hair,outfit:S.outfit,partner:S.partner?{g:partnerG(),name:String(S.partner.name).slice(0,10),look:partnerLook()}:null,workEnd:S.work?S.work.start+WORK_MS:0,job:S.work?jobOf(S.work.job).n:'',streak:S.streak,date:S.date,done:h.d.length,total:h.t,month:monthRate(),lastQ:lastQDay(),vJoin:S.vJoin||'',updated:Date.now()}}
+function lastQDay(){var best='',bt=0;for(var k in S.hist){var h=S.hist[k];if(h&&h.d&&h.d.length){var t=parseKey(k).getTime();if(t>bt){bt=t;best=k}}}return best}
 function allCheers(){var out=[];cheerDocs.forEach(function(d){(Array.isArray(d.list)?d.list:[]).forEach(function(c){if(c&&typeof c.to==='string')out.push({from:d.id,name:d.name,to:c.to,msg:String(c.msg||'').slice(0,40),at:+c.at||0,date:c.date})})});return out}
 function cheersFor(id,todayOnly){var tk=today(),wk=Date.now()-7*864e5;return allCheers().filter(function(c){return c.to===id&&c.from!==id&&(todayOnly?c.date===tk:c.at>wk)}).sort(function(a,b){return b.at-a.at})}
 function sentToday(to){var tk=today();return allCheers().filter(function(c){return c.from===UID&&c.to===to&&c.date===tk})[0]}
@@ -5208,11 +5228,33 @@ function syncNow(){if(!DB||!UID||!REMOTE_OK)return;if(syncing){syncAgain=true;re
   var job=DB.doc('data/users/'+UID+'/state').set({s:JSON.parse(JSON.stringify(S))}).then(function(){if(joined&&canWrite&&!S.trial)return DB.doc('village/'+UID).set(summary())});
   job.catch(function(e){if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}}).then(function(){syncing=false;if(syncAgain){syncAgain=false;syncNow()}})}
 function joinVillage(){
+  if(BANS[UID]){toast('이장이 마을에서 내보냈어요. 다시 들어오려면 이장에게 말해 주세요.');return}
   if(S.trial){toast('체험 모드에서는 마을에 집을 지을 수 없어요. 원래대로 돌린 뒤에 지어 주세요.');return}
   if(!S.name||S.name==='나'){if(S.setDone){toast('상점 소모품의 이름 바꾸기권으로 이름을 정해 주세요');go('shop');return}openSet(true);document.getElementById('setMsg').textContent='마을에 들어가기 전에 주민들이 알아볼 이름을 정해 주세요.';document.getElementById('setF').scrollIntoView({block:'nearest'});document.getElementById('rn').focus();return}
-  joined=true;DB.doc('village/'+UID).set(summary()).then(function(){toast('마을에 내 집을 지었어요');renderVillage()},function(e){joined=false;if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}else toast('지금은 마을에 연결할 수 없어요. 잠시 뒤 다시 눌러 주세요.')})}
+  joined=true;S.vJoin=today();save();DB.doc('village/'+UID).set(summary()).then(function(){toast('마을에 내 집을 지었어요');renderVillage()},function(e){joined=false;if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}else toast('지금은 마을에 연결할 수 없어요. 잠시 뒤 다시 눌러 주세요.')})}
 function leaveVillage(b){if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 나갈까요? 한 번 더';setTimeout(function(){b.dataset.c='';b.textContent='마을에서 나가기'},3000);return}
   joined=false;DB.doc('village/'+UID).delete().then(function(){toast('마을에서 내 집을 치웠어요');renderVillage()},function(){joined=true;toast('지금은 나갈 수 없어요. 잠시 뒤 다시 해 주세요.')})}
+
+/* ---------- 마을 정리: 잠든 주민(14일) · 이장이 내보낸 주민 ---------- */
+var ALLM=[],BANS={},ADMINS={},SLEEP=[],SLEEP_D=14;
+function isAdmin(){return!!(UID&&ADMINS[UID])}
+function lastAct(m){var k=typeof m.lastQ==='string'&&m.lastQ?m.lastQ:'';if(!k&&typeof m.vJoin==='string'&&m.vJoin)k=m.vJoin;if(!k&&typeof m.date==='string')k=m.date;var t=k?parseKey(k).getTime():(+m.updated||0);if(typeof m.vJoin==='string'&&m.vJoin&&!m.lastQ)t=Math.max(t,parseKey(m.vJoin).getTime());return t}
+function asleep(m){var t=lastAct(m);return!t||(parseKey(today()).getTime()-t)/864e5>SLEEP_D}
+function vgFilter(){members=ALLM.filter(function(m){return!BANS[m.id]&&(m.id===UID||!asleep(m))});SLEEP=ALLM.filter(function(m){return!BANS[m.id]&&m.id!==UID&&asleep(m)});
+  var mine=ALLM.some(function(m){return m.id===UID});joined=mine&&!BANS[UID];
+  if(BANS[UID]&&mine&&DB){DB.doc('village/'+UID).delete().catch(function(){})}}
+function daysAgo(m){var t=lastAct(m);return t?Math.round((parseKey(today()).getTime()-t)/864e5):null}
+function kickAsk(m,onYes){var M=document.getElementById('vkM');document.getElementById('vkT').textContent=(m.name||'주민')+' 님을 마을에서 내보낼까요?';var d=daysAgo(m);document.getElementById('vkD').textContent=(d==null?'':(m.lastQ?'마지막 퀘스트 ':'마지막 접속 ')+(d<=0?'오늘':d+'일 전')+' · ')+'내보내면 마을 목록과 공동 목표에서 빠지고, 이장이 다시 받아주기 전까지 들어올 수 없어요. 그 주민의 기록은 지워지지 않아요.';
+  var y=document.getElementById('vkYes');y.onclick=function(){M.hidden=true;onYes()};M.hidden=false;document.getElementById('vkNo').focus()}
+function kickMember(m){if(!isAdmin())return;var nm=String(m.name||'주민').slice(0,10);DB.doc('village_ban/'+m.id).set({name:nm,by:UID,at:Date.now()}).then(function(){BANS[m.id]={name:nm,at:Date.now()};return DB.doc('village/'+m.id).delete().catch(function(){})}).then(function(){vgFilter();toast(nm+' 님을 마을에서 내보냈어요');renderVillage()},function(){toast('지금은 내보낼 수 없어요. 이장 설정을 확인해 주세요')})}
+function unban(id){if(!isAdmin())return;var nm=(BANS[id]&&BANS[id].name)||'주민';DB.doc('village_ban/'+id).delete().then(function(){delete BANS[id];vgFilter();toast(nm+' 님이 다시 들어올 수 있어요');renderVillage()},function(){toast('지금은 바꿀 수 없어요. 잠시 뒤 다시 해 주세요')})}
+function renderVgAdmin(box,list){
+  if(SLEEP.length){var sl=document.createElement('details');sl.className='vsleep';var sm=document.createElement('summary');sm.textContent='쉬고 있는 주민 '+SLEEP.length+'명';sl.appendChild(sm);var sp=document.createElement('p');sp.textContent=SLEEP_D+'일 넘게 퀘스트를 하지 않은 주민은 마을 목록과 공동 목표에서 잠시 빠져요. 다시 퀘스트를 하면 저절로 돌아와요.';sl.appendChild(sp);
+    SLEEP.slice().sort(function(a,b){return lastAct(a)-lastAct(b)}).forEach(function(m){var r=document.createElement('div');r.className='vrow';var b=document.createElement('b');b.textContent=m.name||'주민';r.appendChild(b);var d=daysAgo(m),e=document.createElement('span');e.textContent='Lv.'+(m.lv|0)+' · '+(d==null?'기록 없음':d+'일째 쉬는 중');r.appendChild(e);
+      if(isAdmin()){var k=document.createElement('button');k.type='button';k.className='vkick';k.textContent='내보내기';k.addEventListener('click',function(){kickAsk(m,function(){kickMember(m)})});r.appendChild(k)}sl.appendChild(r)});box.appendChild(sl)}
+  var bl=Object.keys(BANS);if(isAdmin()&&bl.length){var bx=document.createElement('details');bx.className='vsleep vban';var bs=document.createElement('summary');bs.textContent='내보낸 주민 '+bl.length+'명';bx.appendChild(bs);
+    bl.forEach(function(id){var r=document.createElement('div');r.className='vrow';var b=document.createElement('b');b.textContent=BANS[id].name||'주민';r.appendChild(b);var e=document.createElement('span');var at=+BANS[id].at;e.textContent=at?(new Date(at).getMonth()+1)+'/'+new Date(at).getDate()+' 내보냄':'';r.appendChild(e);var u=document.createElement('button');u.type='button';u.className='vkick un';u.textContent='다시 받아주기';u.addEventListener('click',function(){unban(id)});r.appendChild(u);bx.appendChild(r)});box.appendChild(bx)}}
+document.getElementById('vkNo').addEventListener('click',function(){document.getElementById('vkM').hidden=true});document.getElementById('vkM').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
 function renderVillage(){try{renderMailPop()}catch(e){}renderVillage0();updateTiles()}
 function renderVillage0(){
   var note=document.getElementById('vnote'),grid=document.getElementById('vgrid'),act=document.getElementById('vact'),sum=document.getElementById('vsum');
@@ -5235,7 +5277,7 @@ function renderVillage0(){
   var firstId=null,firstT=Infinity;list.forEach(function(m){if(m.date===tk&&m.total&&m.done>=m.total&&+m.doneAt>0&&+m.doneAt<firstT){firstT=+m.doneAt;firstId=m.id}});
   var fin=list.filter(function(m){return m.date===tk&&m.total&&m.done>=m.total}).length;
   sum.textContent=list.length?'주민 '+list.length+'명 · 오늘 다 끝낸 주민 '+fin+'명':'';
-  note.textContent=!canWrite?'이 링크로는 마을을 구경만 할 수 있어요. 집을 지으려면 운영자에게 편집자로 초대받아야 해요.':joined?'주민들의 오늘 진행 상황이 실시간으로 보여요. 내 정보는 레벨, 모습, 집, 탈것, 오늘 진행률, 이번 주 기여, 이번 달 이행률만 공개돼요.':'마을에 들어가면 다른 주민들의 삶을 구경하고, 내 삶도 보여줄 수 있어요. 퀘스트 이름과 달력 기록은 공개되지 않아요.';
+  if(BANS[UID])note.textContent='이장이 나를 마을에서 내보냈어요. 다시 들어오고 싶으면 습관방에서 이장에게 말해 주세요. 혼자 쓰는 기능은 그대로 쓸 수 있어요.';else note.textContent=!canWrite?'이 링크로는 마을을 구경만 할 수 있어요. 집을 지으려면 운영자에게 편집자로 초대받아야 해요.':joined?'주민들의 오늘 진행 상황이 실시간으로 보여요. 내 정보는 레벨, 모습, 집, 탈것, 오늘 진행률, 이번 주 기여, 이번 달 이행률만 공개돼요.':'마을에 들어가면 다른 주민들의 삶을 구경하고, 내 삶도 보여줄 수 있어요. 퀘스트 이름과 달력 기록은 공개되지 않아요.';
   if(joined){inbox.hidden=false;var got=cheersFor(UID,false).slice(0,6),h=document.createElement('b');h.textContent='받은 편지'+(got.length?' · 최근 7일 '+cheersFor(UID,false).length+'통':'');inbox.appendChild(h);
     if(!got.length){var p=document.createElement('p');p.textContent='아직 받은 편지가 없어요. 먼저 다른 주민에게 편지를 써 보세요.';inbox.appendChild(p)}
     got.forEach(function(c){var row=document.createElement('div');var nm=document.createElement('b');nm.textContent=memberName(c.from,c.name);nm.style.color='var(--ink)';var ms=document.createElement('span');ms.textContent=c.msg;var tm=document.createElement('em');var dd=new Date(c.at);tm.textContent=(c.date===tk?'오늘 ':(dd.getMonth()+1)+'/'+dd.getDate()+' ')+String(dd.getHours()).padStart(2,'0')+':'+String(dd.getMinutes()).padStart(2,'0');row.appendChild(nm);row.appendChild(ms);row.appendChild(tm);inbox.appendChild(row)})}
@@ -5257,10 +5299,12 @@ function renderVillage0(){
     var bar=document.createElement('div');bar.className='tbar';var bi=document.createElement('i');bi.style.width=(tt?Math.min(100,Math.round(dn/tt*100)):0)+'%';bar.appendChild(bi);hc.appendChild(bar);
     if(nCh){var gc=document.createElement('div');gc.className='got';gc.textContent='✉ 오늘 받은 편지 '+nCh+'통';hc.appendChild(gc)}
     if(!me){var vb=document.createElement('button');vb.type='button';vb.className='visitbtn';vb.textContent='🏠 집 구경하기';vb.addEventListener('click',function(){openVisit(m.id,'out')});hc.appendChild(vb)}
+    if(!me&&isAdmin()){var la=document.createElement('p');la.className='vlast';var dq=m.lastQ?Math.round((parseKey(today()).getTime()-parseKey(m.lastQ).getTime())/864e5):null,dd=typeof m.date==='string'&&m.date?Math.round((parseKey(today()).getTime()-parseKey(m.date).getTime())/864e5):null;var ago=function(n){return n==null?'기록 없음':n<=0?'오늘':n+'일 전'};la.textContent='마지막 퀘스트 '+ago(dq)+' · 마지막 접속 '+ago(dd);if((dq==null||dq>=7)&&(dd==null||dd>=3))la.classList.add('warn');hc.appendChild(la);var kb=document.createElement('button');kb.type='button';kb.className='vkick';kb.textContent='이장: 내보내기';kb.addEventListener('click',function(){kickAsk(m,function(){kickMember(m)})});hc.appendChild(kb)}
     if(!me&&joined&&canWrite){var st=sentToday(m.id),cb=document.createElement('button');cb.type='button';cb.className='cheerbtn';cb.setAttribute('aria-haspopup','dialog');
       cb.textContent=st?'✉ 편지 보냄 · "'+st.msg+'" (바꾸기)':'✉ 편지 쓰기';cb.addEventListener('click',function(){openVisit(m.id,'out',true)});hc.appendChild(cb)}
     card.appendChild(hc);grid.appendChild(card)});
-  if(canWrite){var btn=document.createElement('button');btn.type='button';btn.className=joined?'btn ghost':'btn';btn.textContent=joined?'마을에서 나가기':'마을에 내 집 짓기';btn.addEventListener('click',function(){joined?leaveVillage(btn):joinVillage()});act.appendChild(btn)}
+  renderVgAdmin(grid,list);
+  if(canWrite&&!BANS[UID]){var btn=document.createElement('button');btn.type='button';btn.className=joined?'btn ghost':'btn';btn.textContent=joined?'마을에서 나가기':'마을에 내 집 짓기';btn.addEventListener('click',function(){joined?leaveVillage(btn):joinVillage()});act.appendChild(btn)}
   var cp=document.createElement('button');cp.type='button';cp.className='btn ghost';cp.textContent='오늘 마을 소식 복사';cp.addEventListener('click',function(){
     var lines=['[나자식키우기 성장 마을 · '+(new Date().getMonth()+1)+'/'+new Date().getDate()+']'];list.forEach(function(m){var td=m.date===tk&&m.total;lines.push((td&&m.done>=m.total?'★ ':'· ')+(m.name||'주민')+' Lv.'+(m.lv|0)+' — '+(td?'오늘 '+m.done+'/'+m.total:'아직')+', 연속 '+(m.streak|0)+'일'+(m.chal===tk?', 도전 성공':''))});var V2=vgState();lines.splice(1,0,'오늘의 도전: '+chalOf(tk),'이번 주 공동 목표: '+V2.sum+'/'+V2.target);
     var tx=lines.join('\n');try{navigator.clipboard.writeText(tx).then(function(){toast('복사했어요. 습관방에 붙여넣어 보세요')},function(){toast('복사가 막혀 있어요')})}catch(e){toast('복사가 막혀 있어요')}});
@@ -5337,9 +5381,10 @@ function startVillage(){
         REMOTE_OK=true;scheduleSync()},function(){setTimeout(startVillageRetry,15000)});
       var timer=setTimeout(function(){if(vState==='loading'){vState='slow';renderVillage()}},10000);
       DB.collection('cheers').onSnapshot(function(snap){cheerDocs=snap.docs.map(function(d){var o=d.data()||{};return{id:d.id,name:typeof o.name==='string'?o.name:'',list:o.list}});notifyCheers();if(vState==='on')renderVillage()},function(){});
+      try{DB.collection('village_ban').onSnapshot(function(snap){BANS={};snap.docs.forEach(function(d){BANS[d.id]=d.data()||{}});vgFilter();if(vState==='on')renderVillage()},function(){})}catch(e){}
+      try{DB.collection('village_admin').onSnapshot(function(snap){ADMINS={};snap.docs.forEach(function(d){ADMINS[d.id]=1});if(vState==='on')renderVillage()},function(){})}catch(e){}
       DB.collection('village').onSnapshot(function(snap){
-        members=snap.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o});
-        joined=members.some(function(m){return m.id===UID});
+        ALLM=snap.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o});vgFilter();
         if(!snap.metadata.fromCache){clearTimeout(timer)}vState='on';renderVillage()},
         function(){clearTimeout(timer);vState='off';renderVillage()})})}).catch(function(){vState='off';renderVillage()})}
 
