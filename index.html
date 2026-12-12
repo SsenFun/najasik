@@ -3799,13 +3799,13 @@ PHX.B1={name:'화이트 마블 & 골드',out:bOut,room:function(c,L,R,t,eve,f,an
   px(c,40,74,8,8,OUT);px(c,41,75,6,6,'#f4f0ea');px(c,41,75,6,1,G);for(var i=0;i<5;i++)disc(c,40+i*2,66-(i%2)*4,3,i%2?'#4a8a52':'#6aa86a')}};
 // B2 월넛 & 브라스 리조트
 PHX.B2={name:'월넛 & 브라스 리조트',out:bOut,room:function(c,L,R,t,eve,f,an,on){var G='#c89a4a',night=t==='night';
-  rWall(c,L,R,'#5a3a26','none');for(var x=0;x<44;x+=4)px(c,x,0,1,64,'#4a2e1e');px(c,0,0,160,2,G);
+  rWall(c,L,R,'#5a3a26','none');px(c,0,0,160,2,G);
   rBase(c,L,R,'#3e2618');px(c,0,64,160,1,G);px(c,L,70,R-L,26,'#d8c8b0');for(var y=74;y<96;y+=6)px(c,L,y,R-L,1,'#c4b294');for(var x=L+8;x<R;x+=24)px(c,x,70,1,26,'#c4b294');
   S_(c,'p_view');poolView(c,46,6,110,56,t,f,an,G,22);;S_(c,null);
   // brass pendant cluster
   S_(c,'p_lamp');b2Lamp(c,window.B2L||'L1',eve,f,an,G);;S_(c,null);
   // walnut bar with brass + bottles shelf
-  S_(c,'p_wine');px(c,0,2,46,3,'#4a2e1e');px(c,0,5,46,1,eve?'#ffd890':'#b8986a');if(eve){c.fillStyle='rgba(255,210,130,.20)';c.fillRect(0,6,46,3);c.fillStyle='rgba(255,210,130,.10)';c.fillRect(0,9,46,4)}
+  S_(c,'p_wine');
   whiskyShelf(c,eve,G);;S_(c,null);
   S_(c,'p_bar');barPro(c,G);
   S_(c,'p_glass');wineGlass(c,20,54);;S_(c,null);
@@ -3826,9 +3826,8 @@ function b2Lamp(c,k,eve,f,an,G){var W='#ffe8a0',Wd='#e8d8b0';
   for(var x=x0+3;x<x1;x+=8){px(c,x,y+2,1,3,G);disc(c,x,y+7,2,eve?(an&&((x+f)%5===0)?'#fff4c0':W):'#f4ecd8');px(c,x-1,y+6,1,1,'#ffffff');px(c,x-2,y+5,5,1,'rgba(0,0,0,0)')}
   if(eve){c.fillStyle='rgba(255,226,150,.14)';c.fillRect(x0-4,70,x1-x0+8,10);c.fillRect(x0+4,80,x1-x0-8,6)}}
  else { // 매입 스팟 + 간접 조명
-  [62,96,130].forEach(function(x){px(c,x-3,0,7,2,OUT);px(c,x-2,0,5,1,eve?W:'#c8b090');px(c,x-1,2,3,1,eve?'#fff4c0':'#a8906a');if(eve){c.fillStyle='rgba(255,226,150,.16)';c.fillRect(x-10,72,21,6);c.fillRect(x-6,78,13,4)}});
-  var pk=window.S_K,sp=pk==='p_lamp';if(sp)S_(c,'p_wlight');[25,37].forEach(function(y){px(c,2,y,40,1,eve?'#ffe8a0':'#a88050');if(eve){c.fillStyle='rgba(255,210,120,.10)';c.fillRect(2,y-4,40,4)}});
-  if(sp)S_(c,'p_bar');px(c,4,81,34,1,eve?'#ffe8a0':'#a88050');if(eve){c.fillStyle='rgba(255,226,150,.18)';c.fillRect(4,82,34,4)}if(sp)S_(c,pk)}}
+  [14,40,66,94,120,146].forEach(function(x){px(c,x-3,0,7,2,OUT);px(c,x-2,0,5,1,eve?W:'#c8b090');px(c,x-1,2,3,1,eve?'#fff4c0':'#a8906a');if(eve){c.fillStyle='rgba(255,236,170,.10)';c.fillRect(x-2,3,5,2);c.fillStyle='rgba(255,226,150,.13)';c.fillRect(x-8,72,17,6);c.fillRect(x-5,78,11,4)}});
+  var pk=window.S_K,sp=pk==='p_lamp';  if(sp)S_(c,'p_bar');px(c,4,81,34,1,eve?'#ffe8a0':'#a88050');if(eve){c.fillStyle='rgba(255,226,150,.18)';c.fillRect(4,82,34,4)}if(sp)S_(c,pk)}}
 
 // B3 네이비 & 골드 나이트 라운지
 PHX.B3={name:'네이비 & 골드 라운지',out:bOut,room:function(c,L,R,t,eve,f,an,on){var G='#e0b050',night=t==='night';
@@ -3853,17 +3852,17 @@ PHX.L3={name:'매입 스팟 + 벽 조명',out:bOut,room:function(){window.B2L='L
 delete PHX.B1;delete PHX.B2_;delete PHX.B3;
 
 function whisky(c,x,by,k,liq,cap,lab){var A=liq,AH=dk(liq,1.25),AD=dk(liq,.78),GL='#f4ecd8';
-  if(k==='tall'){px(c,x-1,by-12,6,13,OUT);px(c,x,by-8,4,8,A);px(c,x,by-8,4,1,AH);px(c,x+1,by-11,2,3,OUT);px(c,x+1,by-11,2,1,cap);px(c,x,by-5,4,3,lab);px(c,x,by-4,4,1,'#c89a4a');px(c,x,by-7,1,6,'rgba(255,255,255,.45)');px(c,x+3,by-8,1,8,AD)}
-  else if(k==='dec'){px(c,x-1,by-9,7,10,OUT);px(c,x,by-7,5,7,A);px(c,x,by-7,5,1,AH);px(c,x+1,by-10,3,3,OUT);px(c,x+2,by-11,1,1,OUT);px(c,x+1,by-9,3,1,GL);px(c,x,by-6,1,5,'rgba(255,255,255,.5)');px(c,x+4,by-7,1,7,AD);px(c,x+1,by-3,3,1,lab)}
-  else if(k==='round'){px(c,x-1,by-10,7,11,OUT);px(c,x,by-7,5,7,A);px(c,x+1,by-8,3,1,A);px(c,x,by-7,5,1,AH);px(c,x+2,by-10,1,2,cap);px(c,x,by-4,5,2,lab);px(c,x,by-6,1,4,'rgba(255,255,255,.45)');px(c,x+4,by-6,1,6,AD)}
+  if(k==='tall'){if(window.WBARE){px(c,x-1,by-9,6,10,OUT);px(c,x,by-12,4,4,OUT)}else px(c,x-1,by-12,6,13,OUT);px(c,x,by-8,4,8,A);px(c,x,by-8,4,1,AH);px(c,x+1,by-11,2,3,OUT);px(c,x+1,by-11,2,1,cap);px(c,x,by-5,4,3,lab);px(c,x,by-4,4,1,'#c89a4a');px(c,x,by-7,1,6,'rgba(255,255,255,.45)');px(c,x+3,by-8,1,8,AD)}
+  else if(k==='dec'){if(window.WBARE)px(c,x-1,by-8,7,9,OUT);else px(c,x-1,by-9,7,10,OUT);px(c,x,by-7,5,7,A);px(c,x,by-7,5,1,AH);px(c,x+1,by-10,3,3,OUT);px(c,x+2,by-11,1,1,OUT);px(c,x+1,by-9,3,1,GL);px(c,x,by-6,1,5,'rgba(255,255,255,.5)');px(c,x+4,by-7,1,7,AD);px(c,x+1,by-3,3,1,lab)}
+  else if(k==='round'){if(window.WBARE){px(c,x-1,by-8,7,9,OUT);px(c,x,by-9,5,1,OUT);px(c,x+1,by-11,3,3,OUT)}else px(c,x-1,by-10,7,11,OUT);px(c,x,by-7,5,7,A);px(c,x+1,by-8,3,1,A);px(c,x,by-7,5,1,AH);px(c,x+2,by-10,1,2,cap);px(c,x,by-4,5,2,lab);px(c,x,by-6,1,4,'rgba(255,255,255,.45)');px(c,x+4,by-6,1,6,AD)}
   else if(k==='glass'){px(c,x-1,by-4,5,5,OUT);px(c,x,by-3,3,3,'#e8f0f4');px(c,x,by-2,3,2,liq);px(c,x,by-3,1,3,'#ffffff')}}
 function whiskyShelf(c,eve,G){
   // walnut niche + brass shelves
-  px(c,1,8,42,32,OUT);px(c,2,9,40,30,'#3a2416');for(var x=6;x<42;x+=6)px(c,x,9,1,30,'#33200f');
+  var bare=!!(DZ&&DZ.show==='p_wine');if(!bare){px(c,1,8,42,32,OUT);px(c,2,9,40,30,'#3a2416');for(var x=6;x<42;x+=6)px(c,x,9,1,30,'#33200f')}
   
-  px(c,1,22,42,2,OUT);px(c,2,22,40,1,G);px(c,1,38,42,2,OUT);px(c,2,38,40,1,G);
-  whisky(c,5,21,'tall','#c8782a','#1e1e22','#efe2c4');whisky(c,12,21,'dec','#a8521e','#c89a4a','#c89a4a');whisky(c,20,21,'round','#e0a040','#7a1e1e','#1e2a3a');whisky(c,28,21,'tall','#8a3e18','#c89a4a','#1e1e22');whisky(c,35,21,'dec','#d08a3a','#c89a4a','#efe2c4');
-  wineBottle(c,5,37,'#1e3a26','#7a1e2a','#efe2c4');wineBottle(c,13,37,'#2a1a20','#c89a4a','#efe2c4');wineBottle(c,21,37,'#1e3a26','#1e1e22','#c89a4a');wineBottle(c,29,37,'#3a1a24','#7a1e2a','#efe2c4');wineBottle(c,37,37,'#1e3a26','#c89a4a','#1e1e22')}
+  px(c,1,22,42,2,OUT);px(c,2,22,40,1,G);px(c,1,38,42,2,OUT);px(c,2,38,40,1,G);if(bare){[[3,24],[38,24],[3,40],[38,40]].forEach(function(b){px(c,b[0],b[1],3,1,OUT);px(c,b[0]+1,b[1]+1,1,1,OUT)})}
+  window.WBARE=bare;whisky(c,5,21,'tall','#c8782a','#1e1e22','#efe2c4');whisky(c,12,21,'dec','#a8521e','#c89a4a','#c89a4a');whisky(c,20,21,'round','#e0a040','#7a1e1e','#1e2a3a');whisky(c,28,21,'tall','#8a3e18','#c89a4a','#1e1e22');whisky(c,35,21,'dec','#d08a3a','#c89a4a','#efe2c4');
+  wineBottle(c,5,37,'#1e3a26','#7a1e2a','#efe2c4');wineBottle(c,13,37,'#2a1a20','#c89a4a','#efe2c4');wineBottle(c,21,37,'#1e3a26','#1e1e22','#c89a4a');wineBottle(c,29,37,'#3a1a24','#7a1e2a','#efe2c4');wineBottle(c,37,37,'#1e3a26','#c89a4a','#1e1e22');window.WBARE=false}
 
 function barPro(c,G){var W='#5e3a22',WH='#7a4e30',WD='#3e2414',M='#f4f0ea',MV='#d8d2c8';
   // fluted walnut front
@@ -3900,7 +3899,7 @@ function snakePlant(c,cx,G){var GL='#3e7a4a',GH='#6aa86a',GE='#c8c070';
   [[-4,-16],[-1,-21],[2,-18],[5,-14]].forEach(function(l){var x=cx+l[0],top=69+l[1];px(c,x-1,top-1,4,69-top+1,OUT);px(c,x,top,2,69-top,GL);px(c,x,top,1,69-top,GH);px(c,x+1,top+2,1,69-top-2,GE)});
   px(c,cx-7,68,15,14,OUT);px(c,cx-6,69,13,12,'#1e1e24');px(c,cx-6,69,13,1,G);px(c,cx-6,70,2,10,'#2e2e36')}
 
-function wineBottle(c,x,by,glass,foil,lab){px(c,x-1,by-13,5,14,OUT);px(c,x,by-8,3,8,glass);px(c,x+1,by-11,1,3,glass);px(c,x+1,by-12,1,2,foil);px(c,x,by-12,3,1,OUT);px(c,x,by-5,3,3,lab);px(c,x,by-4,3,1,dk(lab,.8));px(c,x,by-8,1,6,'rgba(255,255,255,.35)');px(c,x-1,by-10,1,2,OUT);px(c,x+3,by-10,1,2,OUT)}
+function wineBottle(c,x,by,glass,foil,lab){if(window.WBARE){px(c,x-1,by-9,5,10,OUT);px(c,x,by-13,3,5,OUT)}else px(c,x-1,by-13,5,14,OUT);px(c,x,by-8,3,8,glass);px(c,x+1,by-11,1,3,glass);px(c,x+1,by-12,1,2,foil);px(c,x,by-12,3,1,OUT);px(c,x,by-5,3,3,lab);px(c,x,by-4,3,1,dk(lab,.8));px(c,x,by-8,1,6,'rgba(255,255,255,.35)');px(c,x-1,by-10,1,2,OUT);px(c,x+3,by-10,1,2,OUT)}
 function wineGlass(c,x,by){px(c,x-1,by-9,7,5,OUT);px(c,x,by-8,5,3,'#e8f0f4');px(c,x,by-6,5,2,'#8a1e2e');px(c,x,by-6,5,1,'#b03040');px(c,x,by-8,1,3,'#ffffff');px(c,x+1,by-4,3,1,OUT);px(c,x+2,by-4,1,3,OUT);px(c,x+2,by-4,1,3,'#e8f0f4');px(c,x,by-1,5,1,OUT);px(c,x+1,by-1,3,1,'#e8f0f4')}
 function fiddleLeaf(c,cx,G){var GL='#2e6a3e',GH='#4e8a52',GV='#1e4a2a';
   px(c,cx,54,1,15,'#5a3a24');
@@ -3948,9 +3947,19 @@ var ROOMS=[
  {L:0,R:160,ox:70,px:88,pet:[40,95],plant:[108,93]}
 ];
 ROOMS.push({L:0,R:160,ox:70,px:88,pet:[142,95],plant:[8,93]});var STUDY_LV=9;
-HX[STUDY_LV]={room:function(c,L,R,t,eve){rWall(c,0,160,'#ece6da','none');rBase(c,0,160,'#d8ccb8');rFloor(c,0,160,'wood2');if(eve){c.fillStyle='rgba(20,20,60,.10)';c.fillRect(0,0,160,96)}}};
-function studyState(){if(!S.sdeco||typeof S.sdeco!=='object')S.sdeco={on:1,home:STUDY_LV,items:[]};var D=S.sdeco;D.on=1;D.home=STUDY_LV;if(!D.items)D.items=[];return D}
-function drawStudy(c,st,live){var o={};for(var k in st)o[k]=st[k];var D=st.sdeco||{items:[]};o.deco={on:1,home:STUDY_LV,items:D.items||[],wall:D.wall,floor:D.floor,ch:D.ch};if(st.sdeco===S.sdeco&&S.sdeco)o.deco=S.sdeco;o.study=1;drawRoom(c,o,live)}
+/* 서재 기본 벽지·바닥 = 거실(지금 집)의 벽지·바닥. 서재 꾸미기에서 따로 고르면 그게 우선이에요. */
+var STUDY_SRC=null,STUDY_SH={},STUDY_FLAT={4:1,5:1};
+function studyShell(h,t,eve,f,an,on){var key=h+'|'+t+'|'+(eve?1:0)+'|'+(on?1:0);if(STUDY_SH[key])return STUDY_SH[key];
+  var cv=document.createElement('canvas');cv.width=160;cv.height=96;var g=cv.getContext('2d'),pz=DZ;DZ={c:g,show:'@shell'};
+  try{HX[h].room(g,0,160,t,eve,f,an,on)}catch(e){}DZ=pz;delete g.fillRect;g.setTransform(1,0,0,1,0,0);
+  if(STUDY_FLAT[h]){var im=g.getImageData(0,0,160,70),d=im.data;for(var y=0;y<70;y++){var r=(y*160+157)*4;for(var x=0;x<160;x++){var o=(y*160+x)*4;d[o]=d[r];d[o+1]=d[r+1];d[o+2]=d[r+2];d[o+3]=d[r+3]}}g.putImageData(im,0,0)}
+  return STUDY_SH[key]=cv}
+HX[STUDY_LV]={room:function(c,L,R,t,eve,f,an,on){var src=STUDY_SRC||{home:S.home|0,deco:S.deco},h=src.home|0;
+  if(h<HOBBY_HOME||h>=STUDY_LV||!HX[h]){rWall(c,0,160,'#ece6da','none');rBase(c,0,160,'#d8ccb8');rFloor(c,0,160,'wood2');if(eve){c.fillStyle='rgba(20,20,60,.10)';c.fillRect(0,0,160,96)}return}
+  if(DZ&&DZ.c===c&&DZ.show!=='@shell')return;c.drawImage(studyShell(h,t,eve,f,an,on),0,0);
+  var ld=src.deco;if(ld&&ld.on&&ld.home===h&&(ld.wall||ld.floor))decoSurf(c,{wall:ld.wall,floor:ld.floor},ROOMS[h])}};
+function studyState(){if(!S.sdeco||typeof S.sdeco!=='object')S.sdeco={on:1,home:STUDY_LV,items:[]};var D=S.sdeco;D.on=1;D.home=STUDY_LV;if(!D.items)D.items=[];if(D.items.some(function(q){return!FMAP[q.k]}))D.items=D.items.filter(function(q){return!!FMAP[q.k]});return D}
+function drawStudy(c,st,live){STUDY_SRC={home:st.home|0,deco:st.deco};var o={};for(var k in st)o[k]=st[k];var D=st.sdeco||{items:[]};o.deco={on:1,home:STUDY_LV,items:D.items||[],wall:D.wall,floor:D.floor,ch:D.ch};if(st.sdeco===S.sdeco&&S.sdeco)o.deco=S.sdeco;o.study=1;drawRoom(c,o,live)}
 function dk(h,f){var n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;function m(v){return Math.max(0,Math.min(255,Math.round(f<1?v*f:v+(255-v)*(f-1))))}return'#'+[m(r),m(g),m(b)].map(function(v){return(v<16?'0':'')+v.toString(16)}).join('')}
 function rWall(c,L,R,col,pat,pc){px(c,L,0,R-L,70,col);
   if(pat==='dots'){for(var y=5,i=0;y<64;y+=8,i++)for(var x=L+(i%2?3:7);x<R-1;x+=8)px(c,x,y,1,1,pc)}
@@ -4052,7 +4061,7 @@ var FURN=[
  {k:'j_lamp',h:6,n:'앤티크 플로어 램프',cat:'light',z:'floor'},{k:'j_sofa',h:6,n:'블루 소파',cat:'sofa',z:'floor'},{k:'j_rug',h:6,n:'페르시안 러그',cat:'rug',z:'rug',d:12},{k:'j_table',h:6,n:'원목 커피 테이블',cat:'desk',z:'floor'},
  {k:'h_kotatsu',h:7,n:'좌식 다탁과 이불',cat:'desk',z:'floor'},{k:'h_tea',h:7,n:'찻주전자 세트',cat:'deco',z:'top'},{k:'h_sofa',h:7,n:'올리브 소파',cat:'sofa',z:'floor'},{k:'h_table',h:7,n:'원목 소반',cat:'desk',z:'floor'},{k:'h_bowl',h:7,n:'귤 바구니',cat:'deco',z:'top'},{k:'h_vase',h:7,n:'매화 꽃병',cat:'deco',z:'top'},{k:'h_lantern',h:7,n:'한지 등',cat:'light',z:'ceil',d:10},
  {k:'p_bar',h:8,n:'마블 홈바',cat:'desk',z:'floor',d:20},{k:'p_glass',h:8,n:'와인잔',cat:'deco',z:'top'},{k:'p_stools',h:8,n:'바 스툴 한 쌍',cat:'chair',z:'floor'},{k:'p_sofa',h:8,n:'블랙 라운지 소파',cat:'sofa',z:'floor'},{k:'p_table',h:8,n:'유리 사이드 테이블',cat:'desk',z:'floor'},{k:'p_candle',h:8,n:'캔들과 디저트 접시',cat:'deco',z:'top'},{k:'p_plant',h:8,n:'떡갈고무나무',cat:'deco',z:'floor'},
- {k:'g_win',h:0,n:'작은 창',cat:'win',z:'wall'},{k:'g_fluo',h:0,n:'형광등',cat:'light',z:'ceil'},{k:'r_win',h:1,n:'블라인드 창',cat:'win',z:'wall'},{k:'r_kitchen',h:1,n:'미니 주방',cat:'built',z:'floor'},{k:'r_fridge',h:1,n:'냉장고',cat:'tech',z:'floor'},{k:'r_micro',h:1,n:'전자레인지',cat:'tech',z:'top'},{k:'k_door',h:2,n:'옥상 마당 통창',cat:'win',z:'wall'},{k:'k_win',h:2,n:'커튼 다락 창',cat:'win',z:'wall'},{k:'v_door',h:3,n:'열린 방문',cat:'win',z:'wall'},{k:'v_door2',h:3,n:'닫힌 방문',cat:'win',z:'wall',nd:1},{k:'v_win',h:3,n:'로만쉐이드 창',cat:'win',z:'wall'},{k:'o_view',h:4,n:'시티뷰 통창',cat:'win',z:'wall'},{k:'o_loft',h:4,n:'복층 다락과 사다리',cat:'built',z:'floor'},{k:'o_kitchen',h:4,n:'주방',cat:'built',z:'floor'},{k:'a_view',h:5,n:'커튼 큰 창',cat:'win',z:'wall'},{k:'a_slat',h:5,n:'우드 슬랫 아트월',cat:'built',z:'wall'},{k:'a_ceil',h:5,n:'라인 천장 조명',cat:'light',z:'ceil'},{k:'j_view',h:6,n:'정원 커튼 창',cat:'win',z:'wall'},{k:'j_fire',h:6,n:'벽돌 벽난로',cat:'built',z:'fix'},{k:'j_mantel',h:6,n:'벽난로 위 소품',cat:'deco',z:'top'},{k:'h_doors',h:7,n:'창호지 문',cat:'win',z:'wall'},{k:'h_garden',h:7,n:'정원 창',cat:'win',z:'wall'},{k:'h_deco',h:7,n:'노리개',cat:'deco',z:'wall'},{k:'p_wine',h:8,n:'위스키 진열장',cat:'built',z:'wall'},{k:'p_view',h:8,n:'오션뷰 통창',cat:'win',z:'wall'},{k:'p_lamp',h:8,n:'매입 스팟 조명',cat:'light',z:'ceil'},{k:'p_wlight',h:8,n:'벽 라인 조명',cat:'light',z:'wall',zb:40},{k:'c_laptop',h:0,n:'노트북',cat:'pc',z:'top'},{k:'c_mug',h:0,n:'화이트 머그컵',cat:'deco',z:'top'},{k:'c_monitor',h:4,n:'모니터와 키보드',cat:'pc',z:'top'}];
+ {k:'g_win',h:0,n:'작은 창',cat:'win',z:'wall'},{k:'g_fluo',h:0,n:'형광등',cat:'light',z:'ceil'},{k:'r_win',h:1,n:'블라인드 창',cat:'win',z:'wall'},{k:'r_kitchen',h:1,n:'미니 주방',cat:'built',z:'floor'},{k:'r_fridge',h:1,n:'냉장고',cat:'tech',z:'floor'},{k:'r_micro',h:1,n:'전자레인지',cat:'tech',z:'top'},{k:'k_door',h:2,n:'옥상 마당 통창',cat:'win',z:'wall'},{k:'k_win',h:2,n:'커튼 다락 창',cat:'win',z:'wall'},{k:'v_door',h:3,n:'열린 방문',cat:'win',z:'wall'},{k:'v_door2',h:3,n:'닫힌 방문',cat:'win',z:'wall',nd:1},{k:'v_win',h:3,n:'로만쉐이드 창',cat:'win',z:'wall'},{k:'o_view',h:4,n:'시티뷰 통창',cat:'win',z:'wall'},{k:'o_loft',h:4,n:'복층 다락과 사다리',cat:'built',z:'floor'},{k:'o_kitchen',h:4,n:'주방',cat:'built',z:'floor'},{k:'a_view',h:5,n:'커튼 큰 창',cat:'win',z:'wall'},{k:'a_slat',h:5,n:'우드 슬랫 아트월',cat:'built',z:'wall'},{k:'a_ceil',h:5,n:'라인 천장 조명',cat:'light',z:'ceil'},{k:'j_view',h:6,n:'정원 커튼 창',cat:'win',z:'wall'},{k:'j_fire',h:6,n:'벽돌 벽난로',cat:'built',z:'fix'},{k:'j_mantel',h:6,n:'벽난로 위 소품',cat:'deco',z:'top'},{k:'h_doors',h:7,n:'창호지 문',cat:'win',z:'wall'},{k:'h_garden',h:7,n:'정원 창',cat:'win',z:'wall'},{k:'h_deco',h:7,n:'노리개',cat:'deco',z:'wall'},{k:'p_wine',h:8,n:'위스키 진열장',cat:'built',z:'wall'},{k:'p_view',h:8,n:'오션뷰 통창',cat:'win',z:'wall'},{k:'p_lamp',h:8,n:'매입 스팟 조명',cat:'light',z:'ceil'},{k:'c_laptop',h:0,n:'노트북',cat:'pc',z:'top'},{k:'c_mug',h:0,n:'화이트 머그컵',cat:'deco',z:'top'},{k:'c_monitor',h:4,n:'모니터와 키보드',cat:'pc',z:'top'}];
 /* ---------- 새 가구 60종 (상점에서 골드로 사는 가구, 방 기본 배치에는 없어요) ---------- */
 function NB(c,x,y,w,h,col){px(c,x-1,y-1,w+2,h+2,OUT);px(c,x,y,w,h,col)}
 function NE(c,cx,cy,rx,ry,col){for(var y=-ry;y<=ry;y++){var w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/((ry+.5)*(ry+.5)))));px(c,cx-w,cy+y,w*2+1,1,col)}}
@@ -4060,6 +4069,11 @@ function NEO(c,cx,cy,rx,ry,col){NE(c,cx,cy,rx+1,ry+1,OUT);NE(c,cx,cy,rx,ry,col)}
 function NSKY(n){return n?'#2a3a6a':'#a8d4ec'}
 var NBK=['#b8402e','#d4604a','#8a2e20'];
 function NBL(c,x,y,w,h){px(c,x,y,w,h,NBK[0]);px(c,x,y,w,1,NBK[1]);px(c,x,y+h-1,w,1,NBK[2])}
+function NFR(c,x,y,w,h,fr,hi,lo,mat){c.fillStyle='rgba(0,0,0,.16)';c.fillRect(x+1,y+h+1,w,1);c.fillRect(x+w+1,y+1,1,h);px(c,x-1,y-1,w+2,h+2,OUT);px(c,x,y,w,h,fr);px(c,x,y,w,1,hi);px(c,x,y,1,h,hi);px(c,x,y+h-1,w,1,lo);px(c,x+w-1,y,1,h,lo);px(c,x+2,y+2,w-4,h-4,mat);return[x+3,y+3,w-6,h-6]}
+var NCARDS=[['#f8d8e0','#e88aa0','#5fb86a'],['#d8ecf8','#5a8ad0','#ffffff'],['#e4f0d4','#5e8a6a','#e8c070']];
+function NCARD(c,x,y,i){var P=NCARDS[i%3];c.fillStyle='rgba(0,0,0,.16)';c.fillRect(x+1,y+10,8,1);c.fillRect(x+8,y+1,1,9);px(c,x-1,y-1,9,11,'#3a3a44');px(c,x,y,7,9,'#ffffff');px(c,x+1,y+1,5,5,P[0]);if(i%3===0){disc(c,x+3,y+3,1,P[1]);px(c,x+3,y+5,1,1,P[2])}else if(i%3===1){px(c,x+1,y+4,5,2,P[1]);px(c,x+3,y+3,1,1,P[1]);px(c,x+4,y+1,1,1,P[2])}else{px(c,x+3,y+2,1,4,'#8a5a36');disc(c,x+3,y+2,1,P[1]);px(c,x+5,y+1,1,1,P[2])}px(c,x+1,y+7,3,1,'#c8c4b8')}
+function NLF(c,x,y,col){px(c,x,y,2,2,col);px(c,x,y,1,1,dk(col,1.3));px(c,x+1,y+1,1,1,dk(col,.75))}
+function NVINE(c,x,y,len,seed){for(var i=0;i<len;i++){var xx=x+Math.round(Math.sin((i+seed*2)/3)*1);px(c,xx,y+i,1,1,'#2f6e3c');if(i%4===2)NLF(c,xx+((((i>>2)+seed)%2)?1:-2),y+i,(i+seed)%3?'#3e9a4c':'#6ab85a')}}
 var NEWF=[
 // 창문·문
 {k:'n_arch',n:'아치 창',cat:'win',z:'wall',p:900,draw:function(c,n){var W='#a8723e',H='#c8925a',K=NSKY(n);disc(c,80,31,13,OUT);px(c,67,31,27,23,OUT);disc(c,80,31,12,W);px(c,68,31,25,22,W);disc(c,80,31,10,K);px(c,70,31,21,21,K);px(c,72,20,8,1,H);px(c,80,20,1,31,W);px(c,70,37,21,1,W);if(n)px(c,74,27,1,1,'#f4ecd8');else{px(c,72,26,5,1,'#ffffff');px(c,71,27,7,1,'#ffffff')}px(c,64,53,33,3,OUT);px(c,65,53,31,1,H);}},
@@ -4133,7 +4147,21 @@ var NEWF=[
 {k:'n_cactus',n:'미니 선인장',cat:'deco',z:'top',p:300,draw:function(c){NB(c,76,54,8,5,'#c8764e');px(c,76,54,8,1,'#e08a5e');NB(c,78,45,4,9,'#5fb86a');px(c,78,45,1,9,'#7ad084');NB(c,75,49,2,3,'#5fb86a');NB(c,83,47,2,3,'#5fb86a');px(c,79,44,2,1,'#ff9ab8');[[79,47],[81,49],[79,51],[81,52],[75,50],[84,48]].forEach(function(p){px(c,p[0],p[1],1,1,'#f4f2ec')})}},
 {k:'n_aquarium',n:'수족관',cat:'deco',z:'floor',p:1500,draw:function(c,n,eve,f,an){NB(c,67,75,26,11,'#2a2a34');px(c,67,75,26,1,'#4a4a56');px(c,80,76,1,10,'#1e1e28');px(c,77,80,2,1,'#8a8e98');px(c,82,80,2,1,'#8a8e98');px(c,66,58,28,17,OUT);for(var y=60;y<74;y++)px(c,67,y,26,1,y<64?'#5ab4e0':(y<69?'#3a98cc':'#2a7ab0'));px(c,67,59,26,1,'#e8f4ff');px(c,66,57,28,2,'#2a2a34');px(c,68,58,24,1,eve||n?'#fff4cc':'#c8ccd4');px(c,67,71,26,3,'#e8d4a0');[[69,71],[74,72],[88,71]].forEach(function(p){px(c,p[0],p[1],2,1,'#c8b080')});NE(c,87,70,2,1,'#7a7e88');[[69,1],[72,-1],[91,1]].forEach(function(p,i){for(var y=62+i*2;y<71;y++)px(c,p[0]+((y>>1)%2?p[1]:0),y,1,1,i==1?'#3e8a4c':'#5fb86a')});var o=an?((f>>1)%10):0;[[73,63,'#ff8a3a',1],[85,66,'#4ae0ff',-1],[78,68,'#ffd84a',1]].forEach(function(q){var fx=q[0]+(q[3]>0?o:-o);while(fx<68)fx+=20;while(fx>89)fx-=20;px(c,fx,q[1],2,2,q[2]);px(c,fx+(q[3]>0?-1:2),q[1],1,2,q[2])});px(c,90,62-(an?(f%3):0),1,1,'#e8f4ff');px(c,68,61,1,8,'rgba(255,255,255,.45)')}},
 {k:'n_mirror',n:'전신 거울',cat:'deco',z:'floor',p:800,draw:function(c){var G='#c8a050',H='#e8c870';disc(c,80,54,7,OUT);px(c,73,54,15,30,OUT);disc(c,80,54,6,G);px(c,74,54,13,29,G);disc(c,80,54,4,'#dcecf2');px(c,76,54,9,27,'#dcecf2');px(c,77,49,3,1,H);line(c,77,55,82,60,'#ffffff');line(c,77,59,79,61,'#ffffff');px(c,74,54,1,29,H);disc(c,80,47,1,H);px(c,71,84,4,2,OUT);px(c,86,84,4,2,OUT)}},
-{k:'n_teddy',n:'곰 인형',cat:'deco',z:'top',p:400,draw:function(c){var B='#c8925a',M='#f2d4a8';NEO(c,80,55,4,3,B);NE(c,80,56,2,1,M);disc(c,80,49,3,OUT);disc(c,80,49,2,B);px(c,78,49,5,2,B);[[77,46],[83,46]].forEach(function(p){disc(c,p[0],p[1],1,OUT);px(c,p[0],p[1],1,1,B)});px(c,79,50,3,1,M);px(c,80,50,1,1,OUT);px(c,78,48,1,1,OUT);px(c,82,48,1,1,OUT);px(c,78,52,5,1,'#e8506a');[[75,55],[85,55]].forEach(function(p){px(c,p[0],p[1]-1,1,3,OUT)});[[77,58],[83,58]].forEach(function(p){px(c,p[0]-1,p[1],3,2,OUT);px(c,p[0],p[1],1,1,M)})}},
+{k:'n_teddy',n:'곰 인형',cat:'deco',z:'top',p:400,draw:function(c){var B='#c8925a',M='#f2d4a8';NEO(c,80,55,4,3,B);NE(c,80,56,2,1,M);disc(c,80,49,3,OUT);disc(c,80,49,2,B);px(c,78,49,5,2,B);[[77,46],[83,46]].forEach(function(p){disc(c,p[0],p[1],1,OUT);px(c,p[0],p[1],1,1,B)});px(c,79,50,3,1,M);px(c,80,50,1,1,OUT);px(c,78,48,1,1,OUT);px(c,82,48,1,1,OUT);px(c,78,52,5,1,'#e8506a');[[75,55],[85,55]].forEach(function(p){px(c,p[0],p[1]-1,1,3,OUT)});[[77,58],[83,58]].forEach(function(p){px(c,p[0]-1,p[1],3,2,OUT);px(c,p[0],p[1],1,1,M)})}},,
+// 인테리어 포스터
+{k:'n_pArch',n:'아치 포스터',cat:'deco',z:'wall',p:400,draw:function(c){var A=NFR(c,71,20,18,25,'#c8925a','#e0b07a','#a8723e','#fbf6ec');px(c,A[0],A[1],A[2],A[3],'#f1e4cf');disc(c,80,32,6,'#c8764e');px(c,74,32,13,9,'#c8764e');disc(c,80,32,4,'#e8a07a');px(c,76,32,9,9,'#e8a07a');disc(c,80,33,2,'#f1e4cf');px(c,78,33,5,8,'#f1e4cf');disc(c,84,25,2,'#f0c050');px(c,84,24,1,1,'#fff0b0');px(c,74,40,13,1,'#8a5a3a');px(c,75,42,6,1,'#c8b8a0')}},
+{k:'n_pWave',n:'바다 포스터',cat:'deco',z:'wall',p:400,draw:function(c){var A=NFR(c,71,20,18,25,'#f4f4f0','#ffffff','#c8ccd4','#ffffff');var x=A[0],y=A[1],w=A[2];px(c,x,y,w,3,'#9fd0ee');px(c,x,y+3,w,3,'#bfe0f4');px(c,x,y+6,w,2,'#dcecf6');disc(c,x+8,y+6,2,'#ffd84a');px(c,x+8,y+5,1,1,'#fff4c0');px(c,x,y+8,w,2,'#3a7ab8');px(c,x,y+10,w,3,'#2f6aa0');px(c,x,y+13,w,2,'#5a9ad0');[[x+1,y+9],[x+6,y+11],[x+10,y+9]].forEach(function(p){px(c,p[0],p[1],2,1,'#e8f4ff')});px(c,x,y+15,w,4,'#e8d4a0');px(c,x,y+15,w,1,'#f4e4bc');px(c,x+3,y+6,1,3,'#f4f4f0');px(c,x+2,y+7,1,1,'#e84a3a')}},
+{k:'n_pLeaf',n:'식물 드로잉 포스터',cat:'deco',z:'wall',p:400,draw:function(c){var A=NFR(c,71,20,18,25,'#2a2a34','#4a4a56','#1a1a22','#fbf8f0');var x=A[0],y=A[1];px(c,x,y,A[2],A[3],'#f6f2e8');for(var i=0;i<14;i++)px(c,x+6+Math.round(Math.sin(i/4)*1),y+2+i,1,1,'#3e6a4c');[[0,3,-1],[1,5,1],[2,8,-1],[3,10,1],[4,13,-1]].forEach(function(q){var lx=x+6+(q[2]<0?-4:2),ly=y+q[1];px(c,lx,ly,3,1,'#5e8a6a');px(c,lx+(q[2]<0?1:0),ly+1,3,1,'#7aa886');px(c,lx+(q[2]<0?3:-1),ly,1,1,'#3e6a4c')});px(c,x+1,y+17,6,1,'#8a8a80');px(c,x+1,y+18,4,1,'#c8c4b8')}},
+{k:'n_pMono',n:'모노 추상 포스터',cat:'deco',z:'wall',p:400,draw:function(c){var A=NFR(c,71,20,18,25,'#2a2a34','#4a4a56','#1a1a22','#ffffff');var x=A[0],y=A[1];px(c,x,y,A[2],A[3],'#f2f0ea');px(c,x+6,y+8,7,9,'#d8ccb4');disc(c,x+5,y+6,4,'#2a2a34');px(c,x+3,y+4,2,1,'#5a5a66');px(c,x+10,y+1,1,8,'#e84a3a');[[x+2,y+14],[x+4,y+16],[x+2,y+18]].forEach(function(p){px(c,p[0],p[1],1,1,'#2a2a34')});px(c,x+7,y+18,5,1,'#8a8a80')}},
+// 엽서
+{k:'n_card3',n:'엽서 3장',cat:'deco',z:'wall',p:300,draw:function(c){[[67,30,0],[77,27,1],[87,31,2]].forEach(function(q){NCARD(c,q[0],q[1],q[2]);px(c,q[0]+2,q[1]-1,5,2,'rgba(240,220,170,.85)');px(c,q[0]+2,q[1]-1,5,1,'rgba(255,240,200,.9)')})}},
+{k:'n_cardLine',n:'엽서 줄걸이',cat:'deco',z:'wall',p:400,draw:function(c){function ry(x){return 23+Math.round(Math.sin((x-61)/38*Math.PI)*3)}for(var x=61;x<100;x++){px(c,x,ry(x),1,1,'#8a6a4a');if(x%3===0)px(c,x,ry(x),1,1,'#b08a62')}px(c,60,22,2,2,'#5a5a66');px(c,99,22,2,2,'#5a5a66');[64,73,82,91].forEach(function(x0,i){var y=ry(x0+3);NCARD(c,x0,y+3,i%3);px(c,x0+3,y-1,1,4,'#c8925a');px(c,x0+2,y,3,2,'#e0b07a');px(c,x0+2,y,1,2,'#a8723e')})}},
+{k:'n_cardBoard',n:'엽서 코르크 보드',cat:'deco',z:'wall',p:500,draw:function(c){var A=NFR(c,64,22,32,24,'#a8723e','#c8925a','#8a5a36','#d8a878');var x=A[0],y=A[1];px(c,x,y,A[2],A[3],'#d8a878');for(var i=0;i<40;i++)px(c,x+(i*7)%A[2],y+(i*5)%A[3],1,1,i%2?'#c89868':'#e4b888');[[x+1,y+1,0],[x+10,y+2,1],[x+18,y+1,2]].forEach(function(q){NCARD(c,q[0],q[1],q[2]);px(c,q[0]+3,q[1],2,2,'#e84a3a');px(c,q[0]+3,q[1],1,1,'#ff9a8a')});[[x+2,y+13,'#fff0a0'],[x+9,y+14,'#c8ecf8']].forEach(function(n){px(c,n[0],n[1],5,4,n[2]);px(c,n[0]+1,n[1]+1,3,1,'#c8b890');px(c,n[0]+2,n[1],1,1,'#3a6ab0')});line(c,x+17,y+16,x+24,y+13,'#e84a3a');px(c,x+24,y+13,1,1,'#ffffff')}},
+// 행잉 플랜트
+{k:'n_hMacrame',n:'마크라메 행잉 플랜트',cat:'deco',z:'ceil',p:500,draw:function(c){var R='#f2eadc',D='#d0c4aa';px(c,80,0,1,8,D);disc(c,80,9,2,'#c8925a');disc(c,80,9,1,'#e0b07a');for(var y=11;y<24;y++){var s=Math.round((y-11)*0.45);px(c,80-s,y,1,1,R);px(c,80+s,y,1,1,R);px(c,80-Math.round(s/2),y,1,1,D);px(c,80+Math.round(s/2),y,1,1,D)}[14,18].forEach(function(y){px(c,79,y,3,2,R);px(c,80,y,1,1,'#ffffff')});[[75,22],[78,20],[81,20],[84,22]].forEach(function(p,i){NLF(c,p[0],p[1],i%2?'#3e9a4c':'#5fb86a')});NEO(c,80,27,6,4,'#c8764e');px(c,74,24,13,1,'#e08a5e');px(c,76,25,2,4,'#d8865e');px(c,77,31,7,1,'#a85a3a');px(c,79,32,3,2,R);px(c,79,34,1,4,R);px(c,81,34,1,3,R);NVINE(c,74,25,10,0);NVINE(c,86,25,13,1)}},
+{k:'n_hPothos',n:'스킨답서스 행잉',cat:'deco',z:'ceil',p:400,draw:function(c){px(c,76,0,1,10,'#8a8e98');px(c,84,0,1,10,'#8a8e98');NEO(c,80,13,6,3,'#c8a070');for(var x=75;x<86;x+=2)px(c,x,12+(x%4?1:0),1,2,'#a8804e');px(c,74,12,13,1,'#e0c090');[[75,10],[78,9],[81,9],[84,10]].forEach(function(p,i){NLF(c,p[0],p[1],i%2?'#3e9a4c':'#6ab85a')});NVINE(c,74,14,16,0);NVINE(c,80,16,22,1);NVINE(c,86,14,14,2)}},
+{k:'n_hWall',n:'벽걸이 화분',cat:'deco',z:'wall',p:300,draw:function(c){px(c,79,21,3,2,'#3a3a44');px(c,80,23,1,4,'#3a3a44');[[27,11],[28,11],[29,11],[30,9],[31,7]].forEach(function(r,i){px(c,80-(r[1]>>1)-1,r[0],r[1]+2,1,OUT)});px(c,77,32,7,1,OUT);[[27,11],[28,11],[29,11],[30,9],[31,7]].forEach(function(r){px(c,80-(r[1]>>1),r[0],r[1],1,'#f4f2ec')});px(c,75,27,11,1,'#ffffff');px(c,75,29,11,1,'#c8764e');px(c,76,30,1,1,'#ffffff');[[76,25],[79,24],[82,24],[85,25]].forEach(function(p,i){NLF(c,p[0],p[1],i%2?'#3e9a4c':'#5fb86a')});NVINE(c,76,28,10,0);NVINE(c,84,29,13,1)}},
+
 ];
 NEWF.forEach(function(it){it.h=0;it.nd=1;FURN.push(it)});
 /* 생활 상점에서 산 책장·운동 기구 — 사면 꾸미기의 내 가구에 들어와요 (방에는 직접 놓아야 생겨요) */
@@ -4618,7 +4646,7 @@ var ACH=[
  {k:'study1',g:'deco',n:'서재의 첫 가구',d:'서재에 가구 처음 놓기',v:function(){return roomN('sdeco')},n0:1,dia:1},
  {k:'study10',g:'deco',n:'나만의 서재 완성',d:'서재에 가구 10개 놓기',v:function(){return roomN('sdeco')},n0:10,dia:3},
  {k:'furn20',g:'deco',n:'가구 쇼핑',d:'상점에서 가구 20종 사기',v:function(){return Object.keys(S.furn||{}).length},n0:20,dia:3},
- {k:'furnAll',g:'deco',n:'가구 컬렉터',d:'상점의 새 가구 60종 모두 모으기',v:function(){return NEWF.filter(function(it){return S.furn&&S.furn[it.k]}).length},n0:60,dia:10},
+ {k:'furnAll',g:'deco',n:'가구 컬렉터',d:'상점 가구 60종 모으기',v:function(){return NEWF.filter(function(it){return S.furn&&S.furn[it.k]}).length},n0:60,dia:10},
  {k:'surf1',g:'deco',n:'새 단장',d:'벽지나 바닥 무늬 처음 사기',v:function(){return Object.keys(S.decoOwn||{}).length},n0:1,dia:1},
  {k:'surfAll',g:'deco',n:'인테리어 디자이너',d:'벽지·바닥 무늬 모두 모으기',v:function(){return Object.keys(S.decoOwn||{}).length},n0:23,dia:6},
  {k:'q1',g:'steady',n:'첫걸음',d:'퀘스트를 처음 끝내기',v:anyDays,n0:1,dia:1},
@@ -6013,7 +6041,7 @@ window.addEventListener('hashchange',route);window.addEventListener('hashchange'
 function go(h){if(location.hash.replace('#','')===h)route();else location.hash=h}
 /* ===== 가구 꾸미기 편집 화면 ===== */
 var DSEL=null,DCAT='all',FSCAT='all',DDRAG=null;
-function decoState(){if(place==='hobby')return studyState();if(!S.deco)S.deco={on:0,home:S.home|0,items:[]};if(S.deco.home!==(S.home|0)){S.deco.home=S.home|0;S.deco.items=[]}return S.deco}
+function decoState(){if(place==='hobby')return studyState();if(!S.deco)S.deco={on:0,home:S.home|0,items:[]};if(S.deco.items&&S.deco.items.some(function(q){return!FMAP[q.k]}))S.deco.items=S.deco.items.filter(function(q){return!!FMAP[q.k]});if(S.deco.home!==(S.home|0)){S.deco.home=S.home|0;S.deco.items=[]}return S.deco}
 function furnThumb(k,max){var b=furnBox(k),w=b.x1-b.x0+1,h=b.y1-b.y0+1,cv=document.createElement('canvas'),sc=Math.max(1,Math.min(3,Math.floor((max||44)/Math.max(w,h))));cv.width=w*sc;cv.height=h*sc;var g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(furnRender(k,'day',false,0,false,true),b.x0,b.y0,w,h,0,0,w*sc,h*sc);cv.className='fth';return cv}
 var FTH={};function fthumb(k,m){var key=k+(m||44);if(!FTH[key])FTH[key]=furnThumb(k,m);return FTH[key].cloneNode?copyCv(FTH[key]):FTH[key]}
 function copyCv(src){var c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.className=src.className;c.getContext('2d').drawImage(src,0,0);return c}
@@ -6119,7 +6147,7 @@ function renderDeco(){var D=decoState(),B=document.getElementById('decoBody');if
   if(D.items.length){var a2=document.createElement('button');a2.type='button';a2.className='btn ghost';a2.textContent='모두 치우기';a2.addEventListener('click',function(){if(!a2.dataset.c){a2.dataset.c='1';a2.textContent='정말 다 치울까요?';setTimeout(function(){if(a2.isConnected){a2.dataset.c='';a2.textContent='모두 치우기'}},3000);return}D.items=[];DSEL=null;save();renderDeco();decoRedraw()});ft.appendChild(a2)}
   var a3=document.createElement('button');a3.type='button';a3.className='dkshop';a3.textContent='가구 더 사러 가기 ›';a3.addEventListener('click',function(){closeDeco();location.hash='#shop';setTimeout(function(){var k=document.getElementById('tabK');if(k)k.click();setKGroup('furn')},60)});ft.appendChild(a3);B.appendChild(ft)}
 (function(){var cv=document.getElementById('scene');function pt(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*160,y:(e.clientY-r.top)/r.height*96}}
-  cv.addEventListener('pointerdown',function(e){if(!DECO_EDIT||!decoState().on||place!=='in')return;var q=pt(e);if(window.DMODE==='ch'){var D0=decoState();D0.ch=D0.ch||{dx:0,dy:0};e.preventDefault();DDRAG={ch:1,x:q.x,y:q.y,dx:D0.ch.dx,dy:D0.ch.dy,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(_){}return}if(window.DMODE!=='furn')return;var p=decoHit(q.x,q.y);if(!p){if(DSEL){DSEL=null;renderDeco();decoRedraw()}return}e.preventDefault();DSEL=p.k;DDRAG={p:p,x:q.x,y:q.y,dx:p.dx,dy:p.dy,id:e.pointerId,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}renderDeco();decoRedraw()});
+  cv.addEventListener('pointerdown',function(e){if(!DECO_EDIT||!decoState().on||(place!=='in'&&place!=='hobby'))return;var q=pt(e);if(window.DMODE==='ch'){var D0=decoState();D0.ch=D0.ch||{dx:0,dy:0};e.preventDefault();DDRAG={ch:1,x:q.x,y:q.y,dx:D0.ch.dx,dy:D0.ch.dy,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(_){}return}if(window.DMODE!=='furn')return;var p=decoHit(q.x,q.y);if(!p){if(DSEL){DSEL=null;renderDeco();decoRedraw()}return}e.preventDefault();DSEL=p.k;DDRAG={p:p,x:q.x,y:q.y,dx:p.dx,dy:p.dy,id:e.pointerId,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}renderDeco();decoRedraw()});
   var raf=0;cv.addEventListener('pointermove',function(e){if(!DDRAG||e.pointerId!==DDRAG.id)return;e.preventDefault();var q=pt(e);if(DDRAG.ch){var D1=decoState();D1.ch.dx=Math.round(DDRAG.dx+q.x-DDRAG.x);D1.ch.dy=Math.round(DDRAG.dy+q.y-DDRAG.y);if(!raf)raf=requestAnimationFrame(function(){raf=0;decoRedraw()});return}DDRAG.p.dx=Math.round(DDRAG.dx+q.x-DDRAG.x);DDRAG.p.dy=Math.round(DDRAG.dy+q.y-DDRAG.y);furnClamp(DDRAG.p,decoState().home);DDRAG.moved=true;if(!raf)raf=requestAnimationFrame(function(){raf=0;decoRedraw()})});
   function end(e){if(!DDRAG)return;if(DDRAG.ch)chFix();DDRAG=null;save();decoRedraw()}cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)})();
 document.getElementById('decoBtn').addEventListener('click',openDeco);
