@@ -353,6 +353,7 @@ body:has(#setF:not([hidden])) .toast{z-index:300}
 .shop.lux .pv{background:radial-gradient(circle,#3a2a5a 0,#1a1438 70%)}
 .shop .t .luxtag{display:block;color:#ffd84a;font-size:12px;font-weight:700}
 .dchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#gchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;margin-inline:-2px}#gchips::-webkit-scrollbar{display:none}#gchips button{flex:none}
 .door.dkbtn{background:var(--panel-hi);color:var(--ink);box-shadow:-2px 0 0 0 var(--edge),2px 0 0 0 var(--edge),0 -2px 0 0 var(--edge),0 2px 0 0 var(--edge),inset 0 -2px 0 0 var(--panel-lo)}
 .decom{position:fixed;left:0;right:0;bottom:0;z-index:28;max-height:min(52vh,440px);display:flex;flex-direction:column;background:var(--panel);box-shadow:0 -4px 0 0 var(--edge),inset 0 4px 0 0 var(--panel-hi);padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px))}
 .decom>*{max-width:560px;width:100%;margin-inline:auto}
@@ -620,6 +621,8 @@ h3.sub.sp{margin-top:18px}
 .scenebar .plate{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;background:none;box-shadow:none;padding:0;min-width:0}
 .scenebar .door{flex:none;margin:2px}
 .doors{display:flex;flex:none;gap:6px}
+.scenebar .plate{flex:1 1 auto;flex-direction:column;align-items:flex-start;gap:0;overflow:hidden}.scenebar .plate>*{max-width:100%}.scenebar .plate b,.scenebar .plate span{white-space:nowrap}.scenebar .plate span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:380px){.doors{gap:3px}.scenebar .door{padding:4px 6px 3px;font-size:11px;margin:2px 1px}.scenebar .plate b{font-size:15px}}
 .bonus{background:var(--edge);padding:10px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:4px;box-shadow:inset 0 0 0 2px var(--leaf)}
 .bonus h3{margin:0 0 2px;font-size:12px;color:var(--leaf);font-weight:700}
 .bonus div{display:flex;justify-content:space-between;gap:8px}.bonus div span{min-width:0}.bonus b{color:var(--leaf);font-variant-numeric:tabular-nums;flex:none}
@@ -1872,7 +1875,7 @@ function fmtN(n){return(n|0).toLocaleString('ko-KR')}
 function boostOn(k){return!!(S&&S.boost&&S.boost.date===today()&&S.boost[k])}
 var STREAK_DIA={3:1,7:3,14:5,21:5,30:10};
 function streakDia(n){return STREAK_DIA[n]||(n>30&&n%30===0?10:0)}
-var LIFE={home:{lab:'퀘스트·도전 경험치',per:4},car:{lab:'일하기 시급',per:5},pet:{lab:'출석·도전 골드',per:12},plant:{lab:'퀘스트 골드',per:3},books:{lab:'독서·글쓰기·공부 퀘스트 보상',per:5},gym:{lab:'운동 퀘스트 보상',per:5},bank:{lab:'매일 이자',per:0}};
+var LIFE={home:{lab:'퀘스트·도전 경험치',per:4},car:{lab:'일하기 시급',per:5},pet:{lab:'출석·도전 골드',per:12},plant:{lab:'퀘스트 골드',per:3},books:{lab:'독서·글쓰기·공부 보상',per:5},gym:{lab:'운동 퀘스트 보상',per:5},bank:{lab:'매일 이자',per:0}};
 function lifeB(k,lvl){return (lvl==null?(S&&S[k])||0:lvl)*LIFE[k].per/100}
 function wageOf(j){return Math.round(j.w*(1+lifeB('car')+hapB('w')))}
 var BOOKS=[{n:'없음',p:0,lv:1,w:10},{n:'책 세 권',p:150,lv:1,w:10},{n:'작은 책꽂이',p:500,lv:3,w:12},{n:'원목 책장',p:1300,lv:7,w:14,room:1},{n:'독서 조명',p:3000,lv:12,w:22,room:1},{n:'큰 책장',p:6000,lv:17,w:24,room:1},{n:'흔들의자',p:10000,lv:23,w:32,room:1},{n:'사다리 책장',p:17000,lv:31,w:28,room:1},{n:'나만의 서재',p:28000,lv:39,w:46,room:1}];
@@ -4601,7 +4604,23 @@ function cntOwn(list,bag){return list.filter(function(x){return x.p&&bag&&bag[x.
 function C(k){return (S.cnt&&S.cnt[k])|0}
 function bestSt(){return Math.max(S.cnt.bestSt|0,S.streak|0)}
 var ACH_G=[['steady','꾸준함','#ffc94a'],['habit','습관별','#ff7a8a'],['note','기록','#8fe3ff'],['work','일과 돈','#c8873a'],['life','생활','#7ed957'],['deco','꾸미기와 개성','#ffd84a'],['people','사람','#ff9ad0'],['luck','행복과 행운','#b89aff'],['play','힐링 쉼터','#5aa0e8']];
+function jlCount(t){var n=0,J=S.jlog||{};for(var k in J)for(var r in J[k]){var x=J[k][r];if(t==='q'?x.q:x.t===t)n++}return n}
+function finBooks(){return BKS().filter(function(b){return b.end}).length}
+function roomN(key){var D=S[key];return D&&D.items?D.items.length:0}
 var ACH=[
+ {k:'jfit1',g:'note',n:'첫 운동 일지',d:'운동 일지 처음 남기기',v:function(){return jlCount('fit')},n0:1,dia:1},
+ {k:'jfit30',g:'note',n:'땀의 일지',d:'운동 일지 30개 남기기',v:function(){return jlCount('fit')},n0:30,dia:3},
+ {k:'jbook1',g:'note',n:'첫 완독',d:'독서 일지로 책 한 권 끝까지 읽기',v:finBooks,n0:1,dia:2},
+ {k:'jbook10',g:'note',n:'열 권의 책장',d:'책 10권 완독하기',v:finBooks,n0:10,dia:6},
+ {k:'jq10',g:'note',n:'문장 수집가',d:'마음에 남은 문장 10개 모으기',v:function(){return jlCount('q')},n0:10,dia:2},
+ {k:'room1',g:'deco',n:'내 방의 시작',d:'내 꾸미기로 가구 처음 놓기',v:function(){return roomN('deco')+roomN('sdeco')},n0:1,dia:1},
+ {k:'room15',g:'deco',n:'인테리어 감각',d:'거실에 가구 15개 놓기',v:function(){return roomN('deco')},n0:15,dia:3},
+ {k:'study1',g:'deco',n:'서재의 첫 가구',d:'서재에 가구 처음 놓기',v:function(){return roomN('sdeco')},n0:1,dia:1},
+ {k:'study10',g:'deco',n:'나만의 서재 완성',d:'서재에 가구 10개 놓기',v:function(){return roomN('sdeco')},n0:10,dia:3},
+ {k:'furn20',g:'deco',n:'가구 쇼핑',d:'상점에서 가구 20종 사기',v:function(){return Object.keys(S.furn||{}).length},n0:20,dia:3},
+ {k:'furnAll',g:'deco',n:'가구 컬렉터',d:'상점의 새 가구 60종 모두 모으기',v:function(){return NEWF.filter(function(it){return S.furn&&S.furn[it.k]}).length},n0:60,dia:10},
+ {k:'surf1',g:'deco',n:'새 단장',d:'벽지나 바닥 무늬 처음 사기',v:function(){return Object.keys(S.decoOwn||{}).length},n0:1,dia:1},
+ {k:'surfAll',g:'deco',n:'인테리어 디자이너',d:'벽지·바닥 무늬 모두 모으기',v:function(){return Object.keys(S.decoOwn||{}).length},n0:23,dia:6},
  {k:'q1',g:'steady',n:'첫걸음',d:'퀘스트를 처음 끝내기',v:anyDays,n0:1,dia:1},
  {k:'all1',g:'steady',n:'완벽한 하루',d:'하루 퀘스트 전부 끝내기',v:allDays,n0:1,dia:1},
  {k:'all30',g:'steady',n:'한 달의 힘',d:'퀘스트를 전부 끝낸 날 30일',v:allDays,n0:30,dia:3},
@@ -5023,7 +5042,7 @@ function renderLifeShop(sh,I){var ch=document.getElementById('gchips');
   if(ch&&!ch.childNodes.length)SHOP.forEach(function(g){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.k=g.k;b.textContent=g.label;b.addEventListener('click',function(){gGroup=g.k;render()});ch.appendChild(b)});
   if(ch)ch.querySelectorAll('button').forEach(function(b){var g=SHOP.filter(function(x){return x.k===b.dataset.k})[0],cur=S[g.k]|0;b.setAttribute('aria-selected',b.dataset.k===gGroup)});
   var g=SHOP.filter(function(x){return x.k===gGroup})[0]||SHOP[0],k=g.k,a=g.a,cur=S[k]|0,L0=LIFE[k];
-  var hd=document.createElement('p');hd.className='lhead';hd.textContent='받는 보너스 · '+L0.lab;sh.appendChild(hd);
+  var hd=document.createElement('p');hd.className='lhead';hd.textContent='받는 보너스 · '+L0.lab;sh.appendChild(hd);if(k==='books'||k==='gym'){var fn=document.createElement('p');fn.className='vnote lfnote';fn.textContent='산 물건은 꾸미기의 내 가구에 들어가요. 거실이나 서재에 직접 놓아 꾸며 보세요.';sh.appendChild(fn)}
   a.forEach(function(item,idx){if(idx===0&&(k==='pet'||k==='plant'||k==='books'||k==='gym'||k==='bank'))return;
     var div=document.createElement('div');div.className='shop lrow'+(idx===cur?' now':idx<cur?' had':idx>cur+1?' far':'');
     var pv=document.createElement('div');pv.className='pv';pv.appendChild(lifePv(k,a,idx));div.appendChild(pv);
@@ -6016,6 +6035,7 @@ function decoDefaults(){var D=decoState(),lv=D.home;FURN.filter(function(it){ret
 /* ===== 벽지·바닥재 ===== */
 var WPAT=[['plain','민무늬',0],['stripe','세로 줄무늬',300],['dot','도트',300],['wains','아래 판넬',400],['tile','타일',400],['brick','벽돌',500],['wood','나무 판넬',500],['hanji','한지 격자',600],['thin','가는 세로 줄',300],['half','투톤',300],['grid','큰 격자',300],['mold','몰딩',400],['cwall','콘크리트',400]];
 var FPAT=[['fplain','민무늬',0],['plank','원목 마루',0],['carpet','카펫',300],['tile','큰 타일',400],['check','체크 타일',400],['herring','헤링본',500],['maru','한옥 마루',600],['marble','대리석',700],['jang','장판',300],['wide','넓은 마루',300],['vline','세로 마루',400],['small','작은 타일',400],['conc','콘크리트',400]];
+setTimeout(function(){var n=WPAT.concat(FPAT).filter(function(x){return x[2]}).length;ACH.forEach(function(a){if(a.k==='surfAll')a.n0=n})},0);
 var WCOL=['#f6f4ee','#efe6d2','#e6d6b8','#f4d8d8','#e0d6ee','#cfe0f0','#cfe6da','#c8d0b4','#d89a7a','#8a6a52','#3a4a6a','#4a4e58','#e4e2dc','#d2cbbf','#bcc6c8','#d8c8b4','#b4b8a4','#9a9088'];
 var FCOL=['#e2c294','#d6a86e','#b07a4e','#7a4e30','#e8e4da','#d8c8b0','#b8b8b4','#6a6e78','#3a3a40','#7a9a6a','#a85a4a','#4a5a8a','#c8b090','#9a7a5a','#d4ccc0','#8a8680','#f0ece4','#5a4636'];
 function decoSurf(c,D,RM){if(!D)return;var L=RM.L,R=RM.R,W=R-L;
