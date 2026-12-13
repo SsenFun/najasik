@@ -1093,6 +1093,8 @@ body.deco-on .dkintro .btn{margin-top:auto;width:100%;padding:12px 0}
 .vsleep .vrow b{font-weight:400;font-size:13px;color:#fff}.vsleep .vrow span{flex:1;font-size:11px;color:var(--mute)}.vsleep .vrow .vkick{margin:0}
 .vkbox{gap:12px}.vkbox h2{margin:0;font-size:17px;color:var(--gold)}.vkbox p{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
 .vkbox .vkyes{background:#e0584a;color:#fff;box-shadow:0 3px 0 #8a2e24}
+.alb .ab.lk{color:var(--mute);background:transparent;box-shadow:none;font-size:10px}
+.fplock{color:var(--gold)}
 #loginGate{position:fixed;inset:0;z-index:200;background:var(--night);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
 #loginGate[hidden]{display:none}
 .lgin{max-width:360px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center}
@@ -1324,7 +1326,7 @@ body.gated{overflow:hidden}
       <div class="kgrp" data-k="t" hidden><div id="tshop"></div></div>
       <div class="kgrp" data-k="h" hidden><div id="hshop"></div></div>
       <div class="kgrp" data-k="char" hidden><div id="dsx-char"></div></div>
-      <div class="kgrp" data-k="furn" hidden><p class="vnote fnote">가구는 골드로 사요. 집을 사면 그 집의 가구는 저절로 생겨요. 산 가구는 집 안 '꾸미기'에서 놓아요.</p><div id="fshop"></div></div>
+      <div class="kgrp" data-k="furn" hidden><p class="vnote fnote">새 가구는 골드로 사요. 집에 딸린 가구는 그 집으로 이사하면 생기고, 따로 살 수는 없어요. 가구는 집 안 '꾸미기'에서 놓아요.</p><div id="fshop"></div></div>
       <div class="kgrp" data-k="out" hidden><div id="dsx-out"></div></div>
       <div class="kgrp" data-k="title" hidden><div id="dsx-title"></div></div>
     </div>
@@ -2792,7 +2794,7 @@ PHX.AA={name:'화이트 발코니 아파트',
     S_(c,'a_pot');pot(c,125,51,'#ffffff');[[126,49],[128,47],[130,49],[124,52]].forEach(function(p){disc(c,p[0],p[1],1,'#5fb86a')});px(c,125,57,1,3,'#4e9a4a');px(c,131,56,1,4,'#4e9a4a');S_(c,'a_tv');
     S_(c,'a_books');shape(c,[[141,54,14,2,'#4a7ac8'],[142,51,12,2,'#e8dcc4'],[141,49,13,1,'#c8764e']]);S_(c,'a_tv')};S_(c,null);
   // pendant
-  px(c,0,0,120,4,'#fbfaf6');px(c,0,4,120,1,'#dcdad2');px(c,0,5,120,1,'#f0eee6');S_(c,'a_ceil');[34,82].forEach(function(x){px(c,x,0,1,6,'#9a9890')});px(c,28,6,64,4,OUT);px(c,29,7,62,1,'#e4e2da');px(c,29,8,62,1,eve?'#fff4cc':'#ffffff');if(eve){c.fillStyle='rgba(255,226,150,.20)';c.fillRect(26,10,68,3);c.fillStyle='rgba(255,226,150,.10)';c.fillRect(20,13,80,5);warmGlow(c,40,70,80,14,.08)};S_(c,null);
+  px(c,0,0,120,4,'#fbfaf6');px(c,0,4,120,1,'#dcdad2');px(c,0,5,120,1,'#f0eee6');S_(c,'a_ceil');px(c,26,0,90,3,OUT);px(c,27,0,88,1,'#e4e2da');px(c,27,1,88,1,eve?'#fff4cc':'#ffffff');[26,115].forEach(function(x){px(c,x,0,1,3,'#9a9890')});if(eve){c.fillStyle='rgba(255,226,150,.16)';c.fillRect(27,3,88,1);c.fillStyle='rgba(255,226,150,.08)';c.fillRect(22,62,98,10);warmGlow(c,30,70,90,14,.07)};S_(c,null);
   // sofa left + side table
   if(window.APS){S_(c,'a_plant');c.save();c.translate(-141,-14);var PT='#f4f2ec';px(c,145,74,14,16,OUT);px(c,146,75,12,14,PT);px(c,146,75,12,1,'#ffffff');px(c,156,75,2,14,'#dcdad2');px(c,145,74,14,2,OUT);px(c,146,74,12,1,'#e8e6de');px(c,151,52,1,22,'#6b4a32');line(c,151,64,147,58,'#6b4a32');line(c,151,60,155,54,'#6b4a32');[[146,56,3],[150,50,4],[155,52,3],[153,58,3],[147,61,3],[151,45,3],[156,47,2]].forEach(function(p){disc(c,p[0],p[1],p[2]+1,OUT)});[[146,56,3],[150,50,4],[155,52,3],[153,58,3],[147,61,3],[151,45,3],[156,47,2]].forEach(function(p,i){disc(c,p[0],p[1],p[2],i%2?'#7a9a6a':'#8aac76');px(c,p[0]-1,p[1]-1,1,1,'#b4cc9a')});c.restore();;S_(c,null);S_(c,'a_sofa');leatherSofa2(c,8,60,34);S_(c,null);}else if(window.APF){leatherSofa(c,4,60,34,'#a0582e');px(c,8,64,6,5,'#e8e4da');px(c,26,64,6,5,'#5a8ad0')}else{rSofa(c,4,60,34,'#c8c8c4');px(c,8,64,6,5,'#5a8ad0');px(c,26,64,6,5,'#f2d27a')}
   S_(c,'a_table');if(window.APS){if(1){var M='#c8ccd4';c.fillStyle='rgba(190,225,240,.45)';c.fillRect(10,83,32,3);px(c,9,82,34,1,'#5a7a8a');px(c,9,86,34,1,'#5a7a8a');px(c,9,83,1,3,'#5a7a8a');px(c,42,83,1,3,'#5a7a8a');px(c,11,83,10,1,'#ffffff');px(c,24,84,3,1,'#ffffff');
@@ -6352,16 +6354,19 @@ document.getElementById('decoBtn').addEventListener('click',openDeco);
 document.getElementById('decoDone').addEventListener('click',closeDeco);
 document.querySelectorAll('#decoSeg button').forEach(function(b){b.addEventListener('click',function(){decoMode(b.dataset.m==='1')})});
 /* 상점 · 가구 */
-function furnBuy(k){var it=FMAP[k];if(!it||it.life||furnOwn(k))return;if(it.d){if(S.dia<it.d)return;S.dia-=it.d}else{var p=furnPrice(it);if(S.gold<p)return;S.gold-=p}S.furn=S.furn||{};S.furn[k]=1;save();render();toast(it.n+' 구매 완료! 집 안 꾸미기에서 놓을 수 있어요')}
+/* 집에 딸린 가구: 그 집으로 이사해야만 생겨요 (따로 살 수 없어요) */
+function furnHomeOnly(it){return!!it&&!it.p&&!it.d&&!it.life}
+function homeTo(h){var n=HOMES[h].n,c=n.charCodeAt(n.length-1)-44032,j=c>=0&&c<11172?c%28:0;return n+(j===0||j===8?'로':'으로')}
+function furnBuy(k){var it=FMAP[k];if(!it||it.life||furnOwn(k)||furnHomeOnly(it))return;if(it.d){if(S.dia<it.d)return;S.dia-=it.d}else{var p=furnPrice(it);if(S.gold<p)return;S.gold-=p}S.furn=S.furn||{};S.furn[k]=1;save();render();toast(it.n+' 구매 완료! 집 안 꾸미기에서 놓을 수 있어요')}
 function renderFShop(){var el=document.getElementById('fshop');if(!el)return;el.innerHTML='';
   var ch=document.createElement('div');ch.className='dkchips fsc';FCATS.forEach(function(c){var n=FURN.filter(function(it){return(c[0]==='all'||it.cat===c[0])&&(!it.life||furnOwn(it.k))}).length;if(!n)return;var b=document.createElement('button');b.type='button';b.setAttribute('aria-selected',FSCAT===c[0]);b.textContent=c[1];b.addEventListener('click',function(){FSCAT=c[0];renderFShop()});ch.appendChild(b)});el.appendChild(ch);
   var L=FURN.filter(function(it){return(FSCAT==='all'||it.cat===FSCAT)&&(!it.life||furnOwn(it.k))}),nOwn=L.filter(function(it){return furnOwn(it.k)}).length;albHead(el,FSCAT==='all'?'모은 가구':'모은 '+FCATS.filter(function(c){return c[0]===FSCAT})[0][1],nOwn,L.length);
   var D=decoState(),gr=document.createElement('div');gr.className='albgrid fgrid';
-  L.sort(function(a,b){return(furnOwn(b.k)?1:0)-(furnOwn(a.k)?1:0)||(a.d?1:0)-(b.d?1:0)||furnPrice(a)-furnPrice(b)||a.h-b.h}).forEach(function(it){var own=furnOwn(it.k),placed=D.items.some(function(q){return q.k===it.k});
+  L.sort(function(a,b){return(furnOwn(b.k)?1:0)-(furnOwn(a.k)?1:0)||(furnHomeOnly(a)?1:0)-(furnHomeOnly(b)?1:0)||(a.d?1:0)-(b.d?1:0)||furnPrice(a)-furnPrice(b)||a.h-b.h}).forEach(function(it){var own=furnOwn(it.k),placed=D.items.some(function(q){return q.k===it.k});
     var d=document.createElement('div');d.className='alb'+(placed?' on':own?' own':'');d.tabIndex=0;d.setAttribute('role','button');
     var pv=document.createElement('span');pv.className='ap fap';pv.appendChild(fthumb(it.k,56));d.appendChild(pv);
     var nm=document.createElement('span');nm.className='an';nm.textContent=it.n;d.appendChild(nm);
-    var bd=document.createElement('span');bd.className='ab'+(placed?' on':own?' own':' pr');bd.textContent=placed?'방에 있음':own?'보유':it.d?it.d+' 다이아':furnPrice(it).toLocaleString()+' G';d.appendChild(bd);
+    var bd=document.createElement('span');bd.className='ab'+(placed?' on':own?' own':' pr');var lk=!own&&furnHomeOnly(it);if(lk)bd.className='ab lk';bd.textContent=placed?'방에 있음':own?'보유':lk?'🔒 '+HOMES[it.h].n:it.d?it.d+' 다이아':furnPrice(it).toLocaleString()+' G';d.appendChild(bd);
     d.setAttribute('aria-label',it.n+' · '+bd.textContent);var go=function(){openFPrev(it.k)};d.addEventListener('click',go);d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});gr.appendChild(d)});el.appendChild(gr)}
 var FPK=null,FPCOL=null;
 function fpDraw(){var it=FMAP[FPK];if(!it)return;var cv=document.getElementById('fpC'),g=cv.getContext('2d'),st=sceneState(),D=JSON.parse(JSON.stringify(decoState()));D.on=1;D.home=S.home|0;var p={k:FPK,dx:FPP.dx,dy:FPP.dy};if(FPP.fl)p.fl=1;D.items=[p];if(FPCOL)p.col=FPCOL;st.deco=D;var ed=DECO_EDIT;DECO_EDIT=false;try{drawRoom(g,st,false)}catch(e){}DECO_EDIT=ed;
@@ -6374,6 +6379,7 @@ function renderFPrev(){var it=FMAP[FPK],own=furnOwn(FPK),price=furnPrice(it),bal
   var cb=document.getElementById('fpCols');cb.innerHTML='';cb.hidden=!FTINT[FPK];if(FTINT[FPK])bedCols(cb,FPCOL,function(col){FPCOL=col===BEDCOL[0][0]?null:col;renderFPrev()});
   var pr=document.getElementById('fpP');pr.innerHTML='';var y=document.getElementById('fpYes');
   if(own){var o=document.createElement('span');o.className='fpown';o.textContent=it.life?'보유 중 · 생활 상점에서 샀어요':(it.h<=(S.home|0)&&!it.p)?'보유 중 · '+HOMES[it.h].n+'에 딸려 왔어요':'보유 중';pr.appendChild(o);y.textContent='방에 놓으러 가기';y.disabled=false}
+  else if(furnHomeOnly(it)){var lb=document.createElement('span');lb.className='fplock';lb.textContent='🔒 '+homeTo(it.h)+' 이사하면 생기는 가구예요';pr.appendChild(lb);pr.appendChild(document.createElement('br'));var ls=document.createElement('span');ls.textContent='집에 딸린 가구라 따로 살 수는 없어요';pr.appendChild(ls);y.textContent='이사하면 생겨요';y.disabled=true}
   else{var bb=document.createElement('b');bb.textContent=it.d?it.d+' 다이아':price.toLocaleString()+' 골드';pr.appendChild(bb);pr.appendChild(document.createTextNode('를 써요'));pr.appendChild(document.createElement('br'));var sm=document.createElement('span');if(lack>0){sm.className='lack';sm.textContent=(it.d?'다이아가 '+lack+'개':'골드가 '+lack.toLocaleString()+' G')+' 모자라요'}else sm.textContent='남는 '+(it.d?'다이아: '+(bal-it.d)+'개':'골드: '+(bal-price).toLocaleString()+' G');pr.appendChild(sm);y.textContent='사기';y.disabled=lack>0}}
 function closeFPrev(){document.getElementById('fpM').hidden=true;FPK=null}
 document.getElementById('fpNo').addEventListener('click',closeFPrev);
