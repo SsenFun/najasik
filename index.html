@@ -2291,7 +2291,7 @@ function drawCharAcc(c,si,ox,oy,opt){var a=opt.acc||{},hat=opt.look&&opt.look.ha
   if(a.cape){px(c,ox+1,oy+16,18,12,OUT);px(c,ox+2,oy+17,16,10,'#c8303a');px(c,ox+2,oy+17,16,1,'#e85a5a')}
   if(a.balloon){line(c,ox+19,oy+20,ox+21,oy+5,'#f4ecd8');drawMap(c,BALLOON,{k:OUT,r:'#e8384a',w:'#ffb0b8'},ox+18,oy-2)}
   drawChar(c,si,ox,oy,opt);luxSpark(c,opt.look,ox,oy);
-  if(a.cat)drawCat2(c,ox+20,oy+16);
+  if(a.cat)drawCat2(c,a.dog?ox-25:ox-13,oy+16);
   if(a.dog)drawDog(c,ox-13,oy+16);
   if(a.bag){[6,13].forEach(function(sx){px(c,ox+sx,oy+16,1,7,'#8a6a3a')});px(c,ox+6,oy+20,1,2,'#5a4a2a');px(c,ox+13,oy+20,1,2,'#5a4a2a')}
   if(a.pearl){[[6,16],[7,17],[8,17],[9,18],[10,18],[11,17],[12,17],[13,16]].forEach(function(q){px(c,ox+q[0],oy+q[1],1,1,'#e0b040')});px(c,ox+8,oy+19,4,2,OUT);px(c,ox+9,oy+21,2,1,OUT);px(c,ox+9,oy+19,2,2,'#e0303a');px(c,ox+9,oy+19,1,1,'#ff8a8a')}
@@ -5184,10 +5184,10 @@ function dPreview(k){var cv=document.createElement('canvas'),c,it=DSHOP.filter(f
   if(it&&USE_IC[k]){var ic=USE_IC[k];var m=mapCanvas(ic.m,ic.p);m.style.width='28px';return m}
   if(it&&(OUT_PV[k]||it.g==='room'))return cropScene(k,it.g==='room');
   if(k==='shield'){cv.width=9;cv.height=10;cv.style.width='27px';drawMap(cv.getContext('2d'),['aaaaaaaaa','abbbbbbba','abbbcbbba','abbcccbba','abbbcbbba','abbbbbbba','.abbbbba.','..abbba..','...aba...','....a....'],{a:'#2f8fd0',b:'#8fe3ff',c:'#ffffff'},0,0)}
-  else{var wideW=k==='wings'||k==='dwing'||k==='bwing';cv.width=wideW?40:30;cv.height=40;cv.style.width=wideW?'60px':'45px';c=cv.getContext('2d');
+  else{var wideW=k==='wings'||k==='dwing'||k==='bwing',petW=k==='dog'||k==='cat';cv.width=wideW||petW?40:30;cv.height=40;cv.style.width=wideW||petW?'60px':'45px';c=cv.getContext('2d');
     if(k==='lamp')drawLamp(c,10,39,true);
     else if(k==='rain'){cv.width=40;cv.height=24;cv.style.width='60px';drawRainbow(cv.getContext('2d'),20,30,26,1)}
-    else{var a={};a[k]=1;drawCharAcc(c,stageIdx(info(S.xp).lv),wideW?10:3,8,{g:S.gender,acc:a,look:{g:myG(),hair:S.hair,outfit:S.outfit,hat:S.hat}})}}
+    else{var a={};a[k]=1;drawCharAcc(c,stageIdx(info(S.xp).lv),petW?17:wideW?10:3,8,{g:S.gender,acc:a,look:{g:myG(),hair:S.hair,outfit:S.outfit,hat:S.hat}})}}
   return cv}
 var dGroup='char',RENAME_V='';
 function dAlbum(ds,g){var L=DSHOP.filter(function(x){return x.g===g&&(!x.prize||S.own[x.k]||g==='title')}),isOwn=function(x){return!!(S.own[x.k]||x.free)};
