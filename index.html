@@ -808,6 +808,7 @@ button.rate:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .rate em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
 @media (max-width:420px){.stats{grid-template-columns:1fr 1fr}.day{font-size:10px;padding:2px 3px}.day.l4::after{font-size:10px;right:2px}}
 .note{color:var(--mute);margin:0 4px}
+.newv{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:400;background:var(--edge);color:var(--ink);border:0;padding:8px 14px;font:inherit;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}.newv b{color:#ffd84a;font-weight:inherit}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--edge);color:var(--ink);padding:8px 14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;box-shadow:-3px 0 0 0 var(--gold),3px 0 0 0 var(--gold),0 -3px 0 0 var(--gold),0 3px 0 0 var(--gold);z-index:5;font-size:12px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:420px){.hud{grid-template-columns:1fr 1fr;row-gap:10px}.hud > div:first-child{grid-column:1/-1}.hud > div:nth-child(2){border-left:0;margin-left:0;padding-left:0}.dex span{font-size:10px}}
@@ -6232,6 +6233,14 @@ function renderVisitCheer(){var m=visitMember(),box=document.getElementById('vis
   fr.addEventListener('submit',function(e){e.preventDefault();sendCheer(m.id,inp.value);setTimeout(renderVisitCheer,300)});box.appendChild(fr)}
 function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf){clearTimeout(VISIT.raf);VISIT.raf=0}VISIT.id=null}
 function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
+function resumeSync(){if(!DB||!UID||!REMOTE_OK||!S)return;var lu=+S.updated||0,lx0=+S.xp||0;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s;if(!rem||!rem.routines)return;var rx=+rem.xp||0,lx=+S.xp||0;
+  if(lx===lx0&&(rx>lx||(rx===lx&&(+rem.updated||0)>lu+2000))){bakLocal('resume');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}},function(){})}
+var APPV='20261216-0202',NEWV='';
+function verCheck(auto){if(TRIAL||APPV.indexOf('__')===0||!/^https?:$/.test(location.protocol))return;try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===APPV)return;NEWV=j.v;
+  var busy=(S&&workState()==='working')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');var tried='';try{tried=sessionStorage.getItem('najasik_rl')||''}catch(e){}if(auto&&!busy&&tried!==j.v){try{sessionStorage.setItem('najasik_rl',j.v)}catch(e){}try{save()}catch(e){}setTimeout(function(){location.reload()},60)}else showNewV()},function(){})}catch(e){}}
+function showNewV(){if(document.getElementById('newV'))return;var b=document.createElement('button');b.type='button';b.id='newV';b.className='newv';b.innerHTML='새 버전이 나왔어요 · <b>눌러서 업데이트</b>';b.addEventListener('click',function(){try{save()}catch(e){}location.reload()});document.body.appendChild(b)}
+setTimeout(function(){verCheck(true)},4000);setInterval(function(){if(!document.hidden)verCheck(false)},10*60*1000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){verCheck(true);resumeSync()}});
 function startVillageRetry(){if(REMOTE_OK||!DB||!UID)return;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s,rx=rem&&+rem.xp||0,lx=+S.xp||0;if(rem&&rem.routines&&rx>lx){bakLocal('server');S=JSON.parse(JSON.stringify(rem));normalize();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}REMOTE_OK=true;scheduleSync()},function(){setTimeout(startVillageRetry,30000)})}
 function startVillage(){
   if(!window.claude||!window.claude.use){vState='off';renderVillage();return}
