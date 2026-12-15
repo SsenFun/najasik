@@ -667,7 +667,8 @@ h3.sub.sp{margin-top:18px}
 .mgift .gget{grid-column:2;grid-row:1/4;font-size:13px;padding:8px 12px}
 .mletter{background:#f4ecd8;color:#2a1a10;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;box-shadow:0 0 0 2px var(--edge)}
 .mletter.new{box-shadow:0 0 0 2px var(--edge),inset 4px 0 0 #e0303a}
-.mletter b{font-size:14px}.mletter em{font-style:normal;font-size:12px;color:#8a6a4a;grid-column:1}
+.mletter b{font-size:14px}
+.mletter.mlove{background:#fff0f4;box-shadow:0 0 0 2px var(--edge),inset 4px 0 0 #ff7a9a}.mletter.mlove b{color:#c8386a}.mletter.mlove p{font-size:14px}.mletter em{font-style:normal;font-size:12px;color:#8a6a4a;grid-column:1}
 .mletter p{margin:0;font-size:16px;grid-column:1;overflow-wrap:anywhere}
 .mletter .rep{grid-column:2;grid-row:1/4;font:inherit;font-size:12px;cursor:pointer;border:0;padding:8px 10px;background:#ff7a8a;color:#2a1a10;box-shadow:inset 0 -3px 0 #c8485a}
 .mletter .rep:focus-visible{outline:2px solid #2a1a10}
@@ -2197,7 +2198,7 @@ function crAct(k){var c=crS(),A=c.acts;if(A[k])return;var nm=c.name;
   save();render()}
 function pickL(){var c=S.crush,arr=CR_LINES[crStage(c.aff|0)];return arr[(new Date().getDate()+(c.name.length))%arr.length]}
 function crConfess(){var c=crS();if((c.aff|0)<80||c.acts.conf)return;c.acts.conf=1;var nm=c.name;
-  if(Math.random()*100<crChance()){S.partner={name:nm,since:today(),love:60};S.crush=null;banner('고백 성공!',josa(nm,'와','과')+' 사귀기 시작했어요');hapAdd(10);toast('행복도 +10')}
+  if(Math.random()*100<crChance()){S.partner=pNew(nm);if(S.lvMail&&S.lvMail.k==='bye')delete S.lvMail;S.crush=null;banner('고백 성공!',josa(nm,'와','과')+' 사귀기 시작했어요');hapAdd(10);toast('행복도 +10')}
   else{c.fails=(c.fails|0)+1;if(c.fails>=2){S.crush=null;S.crGone={name:nm,date:today()};crMsg='';banner('고백 실패…',nm+': “우린 친구로 지내는 게 좋겠어…”');toast('내일부터 새로운 사람을 만날 수 있어요')}
     else{c.aff=Math.max(0,(c.aff|0)-15);crMsg=nm+': “조금만 더 시간을 줄래…?” 호감 -15 · 남은 기회 1번'}}
   save();render()}
@@ -2233,6 +2234,12 @@ function weekKey(d){d=d||new Date();var x=new Date(d.getFullYear(),d.getMonth(),
 function wdone(){var k=weekKey();if(!S.wdone[k])S.wdone[k]={};return S.wdone[k]}
 function wReward(){return{xp:Math.round(WEEK_XP*(1+lifeB('home')+hapB('xp'))),gold:Math.round(WEEK_GOLD*mult(info(S.xp).lv)*(1+lifeB('plant')))}}
 function partnerG(){return S.gender==='f'?'m':'f'}
+function pWard(){var w=S.pWard||(S.pWard={});['ownH','ownO','ownT'].forEach(function(k){if(!w[k]||typeof w[k]!=='object')w[k]={}});return w}
+function pNew(nm){var w=pWard();return{name:nm,since:today(),love:60,ownH:Object.assign({},w.ownH),ownO:Object.assign({},w.ownO),ownT:Object.assign({},w.ownT)}}
+function pBreak(){var p=S.partner;if(!p)return'';var w=pWard();['ownH','ownO','ownT'].forEach(function(k){var o=p[k]||{};for(var x in o)if(o[x])w[k][x]=1});S.partner=null;return p.name||''}
+/* 연인 편지: 애정도 20 아래면 경고, 0이 되어 떠나면 작별 편지(7일) */
+function lvMailVis(){var m=S.lvMail;if(!m)return null;if(m.k==='warn'&&(!S.partner||(S.partner.love|0)>=20||S.partner.name!==m.name)){delete S.lvMail;return null}if(m.k==='bye'&&(parseKey(today())-parseKey(m.date))/864e5>7){delete S.lvMail;return null}return m}
+function lvMailUnread(){var m=lvMailVis();return m&&!m.seen?1:0}
 function loveTier(v){return v>=70?2:v>=30?1:0}
 function loveBonus(){return S&&S.partner?[0,.1,.2][loveTier(S.partner.love)]:0}
 function loveAdd(n){if(!S.partner)return;S.partner.love=Math.max(0,Math.min(100,(S.partner.love|0)+n))}
@@ -2296,6 +2303,7 @@ function rollover(){if(S.date===today())return false;if(S.date){if(!S.hist[S.dat
   if(missed>0&&(broke||prevSt===0)){S.back={date:today(),missed:missed,prev:broke?prevSt:0,prevDsc:broke?prevDsc:0,can:broke&&missed===1&&prevSt>0,got:{}}}
   if(S.crush&&S.crush.last){var cg=Math.round((parseKey(today())-parseKey(S.crush.last))/864e5)-1;if(cg>0){S.crush.aff=Math.max(0,(S.crush.aff|0)-6*cg);pendingNote=(pendingNote?pendingNote+' · ':'')+S.crush.name+'의 호감이 '+(6*cg)+' 줄었어요'}}
   if(S.partner&&missed>0){loveAdd(-10*missed);pendingNote=(pendingNote?pendingNote+' · ':'')+S.partner.name+'의 애정도가 '+(10*missed)+' 줄었어요'}
+  if(S.partner){var lvv=S.partner.love|0;if(lvv<=0){var gn=pBreak();S.lvMail={k:'bye',name:gn,date:today(),seen:0};pendingNote=(pendingNote?pendingNote+' · ':'')+josa(gn,'가','이')+' 곁을 떠났어요 · 우편함에 편지를 남겼어요'}else if(lvv<20&&!(S.lvMail&&S.lvMail.k==='warn'&&S.lvMail.name===S.partner.name)){S.lvMail={k:'warn',name:S.partner.name,date:today(),seen:0}}}
   var hb=hapNow(),noQ=Object.keys(S.done||{}).length===0,dh=-3*gap-(noQ?5:0)-5*(gap-1)+comfort()+(S.partner&&(S.partner.love|0)>=70?2:0);hapAdd(dh);var hd=hapNow()-hb;if(hd)pendingNote=(pendingNote?pendingNote+' · ':'')+'행복도 '+(hd>0?'+':'')+hd+' (집과 반려동물이 채워준 만큼 포함)'}var it0=bankInt();if(it0>0){S.gold+=it0;S.cnt.intSum=(S.cnt.intSum|0)+it0;S.intLast={date:today(),g:it0};pendingNote=(pendingNote?pendingNote+' · ':'')+BANK[S.bank].n+' 이자 +'+it0+' G'}S.date=today();S.done={};S.allDone=false;S.doneAt=0;if(!S.mlv)S.mlv={};if(!S.mlv[ymNow()])S.mlv[ymNow()]=info(S.xp).lv;record();return true}
 function save(){S.updated=Date.now();if(S&&S.cnt&&(S.gold|0)>(S.cnt.goldMax|0))S.cnt.goldMax=S.gold|0;try{if(S.hist)record();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}scheduleSync()}
 function info(xp){var lv=1,need=100;while(xp>=need){xp-=need;lv++;need=100+(lv-1)*80}return{lv:lv,cur:xp,need:need}}
@@ -2361,6 +2369,10 @@ var BALLOON=['.kk.kk.','krrkrrk','krwrrrk','krrrrrk','.krrrk.','..krk..','...k..
 function luxOf(look){return null;var g=look.g==='f'?'f':'m',r={};var h=HAIRS.filter(function(x){return x.id===look.hair&&x.g===g})[0];if(h&&h.lux)r.h=1;var ht=look.hat&&hatOf(look.hat);if(ht&&ht.lux)r.t=1;var o=OUTFITS.filter(function(x){return x.id===look.outfit})[0];if(o&&o.lux)r.o=1;return(r.h||r.t||r.o)?r:null}
 var LUXP={h:[[4,7],[15,6],[3,12]],t:[[2,9],[17,8],[10,2]],o:[[4,20],[15,23],[8,26],[12,18]]};
 function luxSpark(c,look,ox,oy){var L=luxOf(look);if(!L)return;var f=typeof frame==='number'?frame:0,i=0;['h','t','o'].forEach(function(k){if(!L[k])return;LUXP[k].forEach(function(p){var ph=((f>>2)+i*3)%8;i++;var x=ox+p[0],y=oy+p[1];if(ph===0||ph===1){px(c,x,y,1,1,'#ffffff');px(c,x-1,y,1,1,'#fff4c0');px(c,x+1,y,1,1,'#fff4c0');px(c,x,y-1,1,1,'#fff4c0');px(c,x,y+1,1,1,'#fff4c0')}else if(ph<4)px(c,x,y,1,1,'#ffe58a')})})}
+function faceMood(c,ox,oy,m){if(m===0){px(c,ox+9,oy+13,2,1,'#b5524f');px(c,ox+8,oy+14,1,1,'#b5524f');px(c,ox+11,oy+14,1,1,'#b5524f')}
+  else if(m===3){px(c,ox+8,oy+13,1,1,'#7a2a34');px(c,ox+11,oy+13,1,1,'#7a2a34');px(c,ox+9,oy+13,2,1,'#ff8a9a');px(c,ox+9,oy+14,2,1,'#7a2a34')}}
+/* 연인 표정: 애정도 70 이상 활짝, 그 밖엔 기본 */
+function loveMood(v){return v!=null&&v>=70?3:1}
 function drawCharAcc(c,si,ox,oy,opt){var a=opt.acc||{},hat=opt.look&&opt.look.hat;
   if(a.wings){var wp={k:OUT,w:'#ffffff',g:'#c8d4ec'};drawMap(c,WING,wp,ox-4,oy+12);drawMap(c,mirR(WING),wp,ox+13,oy+12)}
   if(a.bwing){var bp={k:OUT,b:'#3a7ad8',B:'#8ad4ff',c:'#2a48a8',C:'#5a8ae8',w:'#ffffff'};drawMap(c,BWING,bp,ox-2,oy+14);drawMap(c,mirR(BWING),bp,ox+12,oy+14)}
@@ -2375,8 +2387,7 @@ function drawCharAcc(c,si,ox,oy,opt){var a=opt.acc||{},hat=opt.look&&opt.look.ha
   if(a.pearl){[[6,16],[7,17],[8,17],[9,18],[10,18],[11,17],[12,17],[13,16]].forEach(function(q){px(c,ox+q[0],oy+q[1],1,1,'#e0b040')});px(c,ox+8,oy+19,4,2,OUT);px(c,ox+9,oy+21,2,1,OUT);px(c,ox+9,oy+19,2,2,'#e0303a');px(c,ox+9,oy+19,1,1,'#ff8a8a')}
 
   if(a.pin){var pk='#ff8ab0';px(c,ox+15,oy+5,1,1,pk);px(c,ox+14,oy+6,1,1,pk);px(c,ox+16,oy+6,1,1,pk);px(c,ox+15,oy+7,1,1,pk);px(c,ox+15,oy+6,1,1,'#ffd84a')}
-  if(opt.mood===0){px(c,ox+9,oy+13,2,1,'#b5524f');px(c,ox+8,oy+14,1,1,'#b5524f');px(c,ox+11,oy+14,1,1,'#b5524f')}
-  else if(opt.mood===3){px(c,ox+8,oy+13,1,1,'#7a2a34');px(c,ox+11,oy+13,1,1,'#7a2a34');px(c,ox+9,oy+13,2,1,'#ff8a9a');px(c,ox+9,oy+14,2,1,'#7a2a34')}
+  faceMood(c,ox,oy,opt.mood);
   if(a.scarf){px(c,ox+5,oy+15,10,3,OUT);px(c,ox+6,oy+15,8,2,'#d9383a');px(c,ox+6,oy+15,8,1,'#f06a5a');px(c,ox+11,oy+17,3,5,OUT);px(c,ox+12,oy+17,1,4,'#d9383a')}
   if(a.headset){var hy0=hat?oy+2:oy+5;px(c,ox+5,hy0,10,1,OUT);px(c,ox+4,hy0+1,1,1,OUT);px(c,ox+15,hy0+1,1,1,OUT);px(c,ox+3,hy0+2,1,oy+9-hy0-2,OUT);px(c,ox+16,hy0+2,1,oy+9-hy0-2,OUT);px(c,ox+1,oy+9,3,5,OUT);px(c,ox+16,oy+9,3,5,OUT);px(c,ox+2,oy+10,1,3,'#e0453a');px(c,ox+17,oy+10,1,3,'#e0453a')}
   if(a.chick)drawMap(c,CHICK,{k:OUT,g:'#45c46a',e:OUT,o:'#ffb020',b:'#2f8fd0',y:'#e0453a'},ox+14,oy+10);
@@ -4108,7 +4119,7 @@ function charPos(where,st){var hp=!!partnerOf(st);
 function drawFigures(c,st,cp,f,an,night,live){
   var ht=typeof st.hap==='number'?hapTier(st.hap):1;var si=stageIdx(st.lv||1),bob=ht===0?0:(an&&f%4>=2)?(ht===3?2:1):0;if(live&&juiceT0){var jt=(performance.now()-juiceT0)/420;if(jt<1)bob=-Math.round(Math.sin(jt*Math.PI)*5)}var ox=cp.ox,oy=cp.oy,acc=st.acc||{},pg=partnerOf(st);
   px(c,ox+2,oy+28,16,1,'rgba(15,16,38,.35)');
-  if(pg){px(c,cp.px+2,oy+28,16,1,'rgba(15,16,38,.35)');var plk=(st.partner&&st.partner.look&&typeof st.partner.look==='object')?{g:pg,hair:st.partner.look.hair,outfit:st.partner.look.outfit,hat:st.partner.look.hat}:partnerLookG(pg);drawPerson(c,plk,cp.px,oy+((an&&f%4<2)?1:0),{pal:pPal(plk),blink:an&&f%17===0});drawMap(c,HEART,{a:'#ff7a8a',b:'#ffc4d0'},ox+17,oy+1-(an&&f%6<3?1:0))}
+  if(pg){px(c,cp.px+2,oy+28,16,1,'rgba(15,16,38,.35)');var plk=(st.partner&&st.partner.look&&typeof st.partner.look==='object')?{g:pg,hair:st.partner.look.hair,outfit:st.partner.look.outfit,hat:st.partner.look.hat}:partnerLookG(pg);var poy=oy+((an&&f%4<2)?1:0);drawPerson(c,plk,cp.px,poy,{pal:pPal(plk),blink:an&&f%17===0});faceMood(c,cp.px,poy,loveMood(st.partner&&st.partner.love));drawMap(c,HEART,{a:'#ff7a8a',b:'#ffc4d0'},ox+17,oy+1-(an&&f%6<3?1:0))}
   drawCharAcc(c,si,ox,oy+bob,{blink:an&&f%14===0,look:{g:st.gender==='f'?'f':'m',hair:st.hair,outfit:st.outfit,hat:st.hat},acc:acc,mood:ht});
   if(ht===0){var cy=oy-3+(an&&f%8<4?1:0);drawMap(c,['...kkk....','..kaaak.kk.','.kkaaaakaak','kaaaaaaaaak','kbbbbbbbbbk','.kkkkkkkkk.'],{k:'#4a4e68',a:'#a8aec4',b:'#7a809a'},ox+13,cy);[0,1,2].forEach(function(i){var dy=an?((f>>1)+i*2)%4:i;px(c,ox+15+i*3,cy+7+dy,1,2,'#8fb8ff')})}
   if(ht===3){var ny=oy+2-(an?(f>>1)%6:2);if(!an||(f>>1)%6<5){px(c,ox+21,ny,1,4,'#ffd84a');px(c,ox+22,ny,2,1,'#ffd84a');px(c,ox+20,ny+3,2,2,'#ffd84a')}}
@@ -4633,11 +4644,11 @@ var NOTICES=[{"id": "n20261216", "date": "2026-12-16", "t": "바깥 풍경 5종�
 function ntcList(){var t0=parseKey(today()).getTime();return NOTICES.filter(function(n){var d=parseKey(n.date).getTime();return d<=t0&&t0-d<=14*864e5}).sort(function(a,b){return parseKey(b.date)-parseKey(a.date)})}
 function ntcUnread(){var sn=S.ntcSeen||{};return ntcList().filter(function(n){return!sn[n.id]}).length}
 function evUnread(){var sn=S.evSeen||{};return evMail().filter(function(m){return!sn[m.key]}).length}
-function mailUnread(){var ev=evUnread()+ntcUnread();if(!UID||!joined)return ev;var seen=(+S.mailSeen||0);return ev+cheersFor(UID,false).filter(function(c){return c.at>seen}).length}
+function mailUnread(){var ev=evUnread()+ntcUnread()+lvMailUnread();if(!UID||!joined)return ev;var seen=(+S.mailSeen||0);return ev+cheersFor(UID,false).filter(function(c){return c.at>seen}).length}
 function myAcc(){var a={};DSHOP.forEach(function(it){if(!it.use&&it.g!=='title'&&S.own[it.k]&&S.wear[it.k])a[it.k]=1});return a}
 function myTitle(){return cleanT(S.ttext)}
 function myStyle(){return ownStyle(S.tstyle)&&TSTY[S.tstyle]?S.tstyle:'s_basic'}
-function sceneState(){var A0=myAcc();return{deco:S.deco||null,sdeco:S.sdeco||null,mail:{style:mailStyle(A0),unread:mailUnread()+(achReady().length?1:0)},hap:hapNow(),hat:S.hat,hair:S.hair,outfit:S.outfit,acc:myAcc(),home:S.home,car:S.car,plant:S.plant,tmood:treeMood(),pet:S.pet,dragC:S.dragC||'black',books:S.books|0,gym:S.gym|0,bank:S.bank|0,lv:info(S.xp).lv,gender:S.gender,cheers:UID?cheersFor(UID,true).length:0,partner:S.partner?{g:partnerG(),look:partnerLook()}:null,working:workState()==='working'}}
+function sceneState(){var A0=myAcc();return{deco:S.deco||null,sdeco:S.sdeco||null,mail:{style:mailStyle(A0),unread:mailUnread()+(achReady().length?1:0)},hap:hapNow(),hat:S.hat,hair:S.hair,outfit:S.outfit,acc:myAcc(),home:S.home,car:S.car,plant:S.plant,tmood:treeMood(),pet:S.pet,dragC:S.dragC||'black',books:S.books|0,gym:S.gym|0,bank:S.bank|0,lv:info(S.xp).lv,gender:S.gender,cheers:UID?cheersFor(UID,true).length:0,partner:S.partner?{g:partnerG(),look:partnerLook(),love:S.partner.love|0}:null,working:workState()==='working'}}
 var place='out',trans=null,juiceT0=0,floats=[],confetti=[],juiceUntil=0;
 var DIG={'0':['111','101','101','101','111'],'1':['010','110','010','010','111'],'2':['111','001','111','100','111'],'3':['111','001','111','001','111'],'4':['101','101','111','001','001'],'5':['111','100','111','001','111'],'6':['111','100','111','101','111'],'7':['111','001','010','010','010'],'8':['111','101','111','101','111'],'9':['111','101','111','001','111'],'+':['000','010','111','010','000']};
 function pxText(c,s,x,y,col){for(var i=0;i<s.length;i++){var g=DIG[s[i]];if(!g)continue;for(var r=0;r<5;r++)for(var q=0;q<3;q++)if(g[r][q]==='1'){px(c,x+i*4+q+1,y+r+1,1,1,OUT);px(c,x+i*4+q,y+r,1,1,col)}}}
@@ -5984,7 +5995,7 @@ function renderLove(){var no=document.getElementById('loveNo'),yes=document.getE
   var pg=partnerG(),si=stageIdx(info(S.xp).lv);
   if(!S.partner){no.hidden=false;var c=document.getElementById('lvPrev').getContext('2d');c.clearRect(0,0,120,60);drawCrushBg(c,sky());drawPerson(c,partnerLookG(pg),50,24);
     document.getElementById('lvIntro').textContent='마음에 드는 '+(pg==='f'?'여자':'남자')+'가 생겼어요! 이름을 지어 주고 매일 조금씩 다가가 보세요. 호감이 80을 넘으면 고백할 수 있어요. 단, 고백 기회는 2번뿐이에요.';fillPerks('lvPerks');document.getElementById('lvSince').textContent='';renderCrush();return}
-  yes.hidden=false;var p=S.partner,c2=document.getElementById('lvCouple').getContext('2d');c2.clearRect(0,0,120,60);drawLoveBg(c2,sky());drawCharAcc(c2,si,38,24,{g:S.gender,acc:myAcc()});var pl2=partnerLook();drawPerson(c2,pl2,60,24,{pal:pPal(pl2)});drawMap(c2,HEART,{a:'#ff7a8a',b:'#ffc4d0'},57,22);
+  yes.hidden=false;var p=S.partner,c2=document.getElementById('lvCouple').getContext('2d');c2.clearRect(0,0,120,60);drawLoveBg(c2,sky());drawCharAcc(c2,si,38,24,{g:S.gender,acc:myAcc(),mood:hapTier(hapNow())});var pl2=partnerLook();drawPerson(c2,pl2,60,24,{pal:pPal(pl2)});faceMood(c2,60,24,loveMood(S.partner&&S.partner.love));drawMap(c2,HEART,{a:'#ff7a8a',b:'#ffc4d0'},57,22);
   var days=Math.round((parseKey(today())-parseKey(p.since))/864e5)+1;document.getElementById('lvSince').textContent=p.name+' · 사귄 지 '+days+'일';
   document.getElementById('lvLine').textContent='“'+loveLine()+'”';document.getElementById('lvBar').style.width=(p.love|0)+'%';document.getElementById('lvVal').textContent=(p.love|0);
   renderPCust();
@@ -6224,13 +6235,17 @@ function renderVillage0(){
 function renderMailPop(){var b=document.getElementById('mailPop');if(!b)return;var n=mailUnread(),r=achReady().length;b.hidden=!(n||r);b.textContent=n&&r?'📮 편지 '+n+'통 · 🎁 보상':r?'🎁 업적 보상 도착':'📮 편지 '+n+'통';b.setAttribute('aria-label',(n?'새 편지 '+n+'통':'')+(n&&r?', ':'')+(r?'받을 업적 보상 '+r+'개':'')+' — 우편함 열기')}
 function openMail(){var L=document.getElementById('mailList');L.innerHTML='';var seen=(+S.mailSeen||0),list=UID?cheersFor(UID,false):[];
   var R=achReady();if(R.length){var g=document.createElement('div');g.className='mgift';var gh=document.createElement('b');gh.textContent='🏆 업적 보상이 도착했어요';var gl=document.createElement('p');gl.textContent=R.slice(0,3).map(function(a){return '「'+a.n+'」'}).join(' ')+(R.length>3?' 외 '+(R.length-3)+'개':'');var sum=R.reduce(function(t,a){return t+a.dia},0),tl=R.filter(function(a){return a.title}).length;var gs=document.createElement('em');gs.textContent='💎 다이아 +'+sum+(tl?' · 칭호 문양 '+tl+'개':'');var gb=document.createElement('button');gb.type='button';gb.className='btn gget';gb.textContent='모두 받기';gb.addEventListener('click',function(){claimAll();openMail()});g.appendChild(gh);g.appendChild(gl);g.appendChild(gs);g.appendChild(gb);L.appendChild(g)}
+  var LM=lvMailVis();if(LM){var d=document.createElement('div');d.className='mletter mlove'+(LM.seen?'':' new');var nm=document.createElement('b');nm.textContent=(LM.k==='bye'?'💌 ':'💭 ')+LM.name;var ms=document.createElement('p');
+    ms.textContent=LM.k==='bye'?'그동안 고마웠어. 요즘 너무 멀게 느껴져서… 우리 잠시 각자의 시간을 갖자. 네가 다시 힘을 내는 날을 응원할게.':'요즘 많이 바빠? 얼굴 보기가 너무 힘드네… 오늘 하루만이라도 같이 힘내 보자.';
+    var tm=document.createElement('em');tm.textContent=LM.k==='bye'?'애정도가 0이 되어 헤어졌어요 · 선물한 옷은 옷장에 남아 있어요':'애정도가 '+(S.partner.love|0)+'예요. 0이 되면 '+josa(LM.name,'가','이')+' 떠나요 · 퀘스트를 끝내거나 꽃다발·데이트로 마음을 채워 주세요';
+    d.appendChild(nm);d.appendChild(ms);d.appendChild(tm);L.appendChild(d);LM.seen=1}
   var NT=ntcList(),ns=S.ntcSeen||{};NT.forEach(function(n){var d=document.createElement('div');d.className='mntc'+(ns[n.id]?'':' new');var hd=document.createElement('b');hd.textContent='📢 나자식키우기 업데이트 소식';var ti=document.createElement('p');ti.className='mevt';ti.textContent=n.t;d.appendChild(hd);d.appendChild(ti);
     var dt=document.createElement('details');if(!ns[n.id])dt.open=true;var sm=document.createElement('summary');sm.textContent='자세히 보기';dt.appendChild(sm);(n.s||[]).forEach(function(sec){var h=document.createElement('h4');h.textContent=sec[0];dt.appendChild(h);var ul=document.createElement('ul');(sec[1]||[]).forEach(function(line){var li=document.createElement('li');li.textContent=line;ul.appendChild(li)});dt.appendChild(ul)});d.appendChild(dt);
     var tm=document.createElement('em');var dd=parseKey(n.date);tm.textContent=(dd.getMonth()+1)+'/'+dd.getDate()+' · 운영자';d.appendChild(tm);L.appendChild(d)});
   var nk={};NT.forEach(function(n){nk[n.id]=1});S.ntcSeen=nk;
   var EV=evMail(),sn=S.evSeen||(S.evSeen={});EV.forEach(function(m){var d=document.createElement('div');d.className='mev'+(m.tom?' tom':'')+(sn[m.key]?'':' new');var hd=document.createElement('b');hd.textContent=m.tom?'📅 내일 일정 미리 알림':'★ 오늘은 잊지 말아야 할 날';var ti=document.createElement('p');ti.className='mevt';ti.textContent=m.e.t+(m.yr>0?' · '+m.yr+'주년':'');var ms=document.createElement('p');ms.textContent=m.tom?'내일이에요. 미리 준비해 두면 마음이 편해요.':m.e.y?'올해도 이 날이 왔어요. 오늘 꼭 챙겨 주세요!':'오늘 약속이 있어요. 늦지 않게 챙겨요!';var tm=document.createElement('em');tm.textContent=(m.dd.getMonth()+1)+'/'+m.dd.getDate()+(m.e.y?' · 매년':'')+' · 달력 알림';d.appendChild(hd);d.appendChild(ti);d.appendChild(ms);d.appendChild(tm);var go=document.createElement('button');go.type='button';go.className='mevgo';go.textContent='달력에서 보기 ›';go.addEventListener('click',function(){closeMail();go2Day(m.dd)});d.appendChild(go);L.appendChild(d)});
   var keep={};EV.forEach(function(m){keep[m.key]=1});S.evSeen=keep;
-  if(!list.length&&!EV.length&&!NT.length){var e=document.createElement('p');e.className='mempty';e.textContent=joined?'아직 받은 편지가 없어요. 먼저 이웃에게 편지를 써 보세요!':'마을에 내 집을 지으면 이웃에게 편지를 받을 수 있어요.';L.appendChild(e)}
+  if(!list.length&&!EV.length&&!NT.length&&!LM){var e=document.createElement('p');e.className='mempty';e.textContent=joined?'아직 받은 편지가 없어요. 먼저 이웃에게 편지를 써 보세요!':'마을에 내 집을 지으면 이웃에게 편지를 받을 수 있어요.';L.appendChild(e)}
   list.forEach(function(c){var d=document.createElement('div');d.className='mletter'+(c.at>seen?' new':'');var nm=document.createElement('b');nm.textContent=memberName(c.from,c.name);var ms=document.createElement('p');ms.textContent=c.msg;var tm=document.createElement('em');var dd=new Date(c.at);tm.textContent=(c.date===today()?'오늘 ':(dd.getMonth()+1)+'/'+dd.getDate()+' ')+String(dd.getHours()).padStart(2,'0')+':'+String(dd.getMinutes()).padStart(2,'0');d.appendChild(nm);d.appendChild(ms);d.appendChild(tm);
     if(joined&&canWrite&&members.some(function(m){return m.id===c.from})){var r=document.createElement('button');r.type='button';r.className='rep';r.textContent='답장 쓰기';r.setAttribute('aria-label',memberName(c.from,c.name)+'에게 답장 쓰기');r.addEventListener('click',function(){closeMail();openVisit(c.from,'out')});d.appendChild(r)}L.appendChild(d)});
   S.mailSeen=Date.now();save();renderMailPop();var M=document.getElementById('mailM');M.hidden=false;setTimeout(function(){document.getElementById('mailClose').focus()},0)}
@@ -6282,7 +6297,7 @@ function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf
 function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
 function resumeSync(){if(!DB||!UID||!REMOTE_OK||!S)return;var lu=+S.updated||0,lx0=+S.xp||0;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s;if(!rem||!rem.routines)return;var rx=+rem.xp||0,lx=+S.xp||0;
   if(lx===lx0&&(rx>lx||(rx===lx&&(+rem.updated||0)>lu+2000))){bakLocal('resume');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}},function(){})}
-var APPV='20261216-0309',NEWV='';
+var APPV='20261216-0348',NEWV='';
 function verCheck(auto){if(TRIAL||APPV.indexOf('__')===0||!/^https?:$/.test(location.protocol))return;try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===APPV)return;NEWV=j.v;
   var busy=(S&&workState()==='working')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');var tried='';try{tried=sessionStorage.getItem('najasik_rl')||''}catch(e){}if(auto&&!busy&&tried!==j.v){try{sessionStorage.setItem('najasik_rl',j.v)}catch(e){}try{save()}catch(e){}setTimeout(function(){location.reload()},60)}else showNewV()},function(){})}catch(e){}}
 function showNewV(){if(document.getElementById('newV'))return;var b=document.createElement('button');b.type='button';b.id='newV';b.className='newv';b.innerHTML='새 버전이 나왔어요 · <b>눌러서 업데이트</b>';b.addEventListener('click',function(){try{save()}catch(e){}location.reload()});document.body.appendChild(b)}
@@ -6588,7 +6603,7 @@ document.getElementById('wkQuit').addEventListener('click',function(){var b=this
 document.getElementById('meetF').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('pn').value.trim().slice(0,10);if(!n){toast('이름을 지어 주세요');return}if(!S.gender)return;if(S.crGone&&S.crGone.date===today()){toast('오늘은 마음을 추스르는 날이에요. 내일 새로운 사람을 만나 봐요');return}S.crush={name:n,aff:0,last:today(),acts:{date:today()}};crMsg='';document.getElementById('pn').value='';toast(josa(n,'와','과')+' 썸이 시작됐어요');save();render()});
 document.getElementById('crConf').addEventListener('click',crConfess);
 document.getElementById('crGiveup').addEventListener('click',function(){var b=this;if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 그만할까요? 호감이 사라져요';setTimeout(function(){b.dataset.c='';b.textContent='다른 사람 만나기'},3500);return}S.crush=null;crMsg='';b.dataset.c='';b.textContent='다른 사람 만나기';save();render()});
-document.getElementById('breakBtn').addEventListener('click',function(){var b=this;if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 헤어질까요? 처음부터 다시 구애해야 해요';setTimeout(function(){b.dataset.c='';b.textContent='헤어지기'},3500);return}var nm=S.partner?S.partner.name:'';S.partner=null;b.dataset.c='';b.textContent='헤어지기';save();render();toast(josa(nm,'와','과')+' 헤어졌어요')});
+document.getElementById('breakBtn').addEventListener('click',function(){var b=this;if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 헤어질까요? 선물한 옷은 옷장에 남아요';setTimeout(function(){b.dataset.c='';b.textContent='헤어지기'},3500);return}var nm=pBreak();b.dataset.c='';b.textContent='헤어지기';save();render();toast(josa(nm,'와','과')+' 헤어졌어요')});
 document.getElementById('lvSetBtn').addEventListener('click',function(){location.hash='';openSet(true);setTimeout(function(){document.getElementById('setF').scrollIntoView({block:'nearest'})},0)});
 document.getElementById('doorBtn').addEventListener('click',function(){goPlace(nextPlace())});document.getElementById('doorBtn2').addEventListener('click',function(){var a=altPlace();if(a)goPlace(a)});
 function openSet(first){if(S.setDone)return;var f=document.getElementById('setF');f.hidden=false;document.getElementById('rn').value=S.name==='나'?'':S.name;
