@@ -5,6 +5,7 @@ self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(func
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);
   if(u.origin!==self.location.origin||u.pathname.indexOf('/api/')===0||u.pathname==='/version.json')return;
+  if(r.mode==='navigate'&&u.pathname!=='/'&&u.pathname!=='/index.html')return; /* 운영실 같은 다른 화면은 저장하지 않아요 */
   if(r.mode==='navigate'){
     /* 앱 화면은 항상 최신 버전을 먼저 받아요. 인터넷이 안 되면 저장해 둔 화면을 보여줘요. */
     e.respondWith(fetch(r).then(function(res){if(res.ok&&!u.search){var cp=res.clone();caches.open(V).then(function(c){c.put('/',cp)})}return res}).catch(function(){return caches.match('/')}));return}
