@@ -589,6 +589,23 @@ h3.sub.sp{margin-top:18px}
 .att div.dia b{color:#8fe3ff}
 .mbox .speech{margin:0}
 .chal h2{margin-bottom:8px}
+.today2 .trow{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:2px dashed var(--panel-hi)}
+.today2 h2+.trow{border-top:0;padding-top:4px}
+.today2 .tic{width:18px;height:18px;image-rendering:pixelated}
+.today2 .tt b{display:block;font-size:14px;overflow-wrap:anywhere}
+.today2 .tt>span{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.today2 .tt .tk{color:#8fe3ff}
+.today2 .trow.done .tt b,.today2 .trow.ok .tt b{color:var(--mute);text-decoration:line-through}
+.today2 .trow.ok .tt>span,.today2 .trow.done .tt>span{color:var(--leaf)}
+.today2 .trow .btn{padding:7px 10px;font-size:12px;white-space:nowrap}
+.today2 .tgo{font:inherit;font-size:12px;border:0;cursor:pointer;background:var(--edge);color:var(--ink);padding:7px 10px;box-shadow:inset 0 0 0 2px var(--panel-hi);white-space:nowrap}
+.today2 .tgo[aria-expanded="true"]{background:var(--panel-hi)}
+.today2 .tgo:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.today2 .texp{padding:0 0 12px}
+.today2 .texp .perk{margin-top:0}
+.svst{font-size:11px;margin-right:8px;white-space:nowrap;color:var(--mute)}
+.svst.ok{color:var(--leaf)}.svst.off{color:var(--gold)}
+
 .chalbox{display:flex;align-items:center;gap:12px;background:var(--edge);padding:12px;box-shadow:inset 0 0 0 2px #8fe3ff}
 .chalbox canvas{width:27px;height:27px;flex:none}
 .chalbox .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -1173,7 +1190,7 @@ body.gated{overflow:hidden}
 
 <main class="wrap">
  <div class="view" id="v-home">
-  <header class="top"><h1>나자식키우기<small class="trialb" id="trialB" hidden>체험판</small></h1><div class="tr"><span id="today"></span><button type="button" class="snd" id="sndBtn" aria-pressed="true">소리 켜짐</button></div></header>
+  <header class="top"><h1>나자식키우기<small class="trialb" id="trialB" hidden>체험판</small></h1><div class="tr"><span class="svst" id="svSt" role="status" aria-live="polite"></span><span id="today"></span><button type="button" class="snd" id="sndBtn" aria-pressed="true">소리 켜짐</button></div></header>
   <button type="button" class="evpill" id="evPill" hidden></button>
   
 
@@ -1262,36 +1279,43 @@ body.gated{overflow:hidden}
   </section>
 
 
-  <section class="frame chal" id="chalSec">
-    <h2>오늘의 도전 <small id="chalDate"></small></h2>
-    <div class="chalbox">
-      <canvas id="chalIc" width="9" height="9"></canvas>
-      <div class="t"><b id="chalTxt"></b><span id="chalSub"></span></div>
+  <section class="frame today2" id="todaySec" aria-labelledby="tdT">
+    <h2 id="tdT">오늘 더 하기 <small id="tdProg"></small></h2>
+    <div class="trow chal" id="chalSec">
+      <canvas class="tic" id="chalIc" width="9" height="9" aria-hidden="true"></canvas>
+      <div class="tt"><b id="chalTxt"></b><span><span class="tk">오늘의 도전</span> · <span id="chalSub"></span></span><small id="chalDate" hidden></small></div>
       <button class="btn" type="button" id="chalBtn">도전 성공</button>
     </div>
-  </section>
-
-  <section class="frame">
-    <h2>오늘 한 줄 <small id="noteHint"></small></h2>
-    <form class="note1" id="noteF">
-      <div class="moods" id="moods" role="group" aria-label="오늘 기분"></div>
-      <div class="row"><input id="noteIn" maxlength="60" placeholder="오늘 어땠나요? 한 줄로 남겨요" aria-label="오늘 한 줄"><button class="btn" type="submit" id="noteBtn">남기기</button></div>
-    </form>
-    <div class="ago" id="agoBox" hidden></div>
-  </section>
-
-  <section class="frame">
-    <h2>이번 주 퀘스트 <small id="wprog"></small></h2>
-    <p class="perk" id="wnote"></p>
-    <ul id="wlist"></ul>
-    <button type="button" class="addtog" id="waddTog" aria-expanded="false">+ 주간 퀘스트 추가</button>
-    <form id="waddf" hidden>
-      <div class="row">
-        <input id="wn" placeholder="이번 주에 한 번 해낼 일 (예: 대청소)" aria-label="주간 퀘스트 이름" maxlength="30">
-        <button class="btn" type="submit" id="waddBtn">주간 퀘스트 추가</button>
-      </div>
-      <p class="slotnote" id="wslotNote"></p>
-    </form>
+    <div class="trow" id="trNote">
+      <canvas class="tic" id="tdNoteIc" width="9" height="9" aria-hidden="true"></canvas>
+      <div class="tt"><b>오늘 한 줄</b><span id="noteHint"></span></div>
+      <button class="tgo" type="button" id="noteTog" aria-expanded="false" aria-controls="noteBox">쓰기 ▾</button>
+    </div>
+    <div class="texp" id="noteBox" hidden>
+      <form class="note1" id="noteF">
+        <div class="moods" id="moods" role="group" aria-label="오늘 기분"></div>
+        <div class="row"><input id="noteIn" maxlength="60" placeholder="오늘 어땠나요? 한 줄로 남겨요" aria-label="오늘 한 줄"><button class="btn" type="submit" id="noteBtn">남기기</button></div>
+      </form>
+      <div class="ago" id="agoBox" hidden></div>
+    </div>
+    <div class="trow" id="trWeek">
+      <canvas class="tic" id="tdWeekIc" width="9" height="9" aria-hidden="true"></canvas>
+      <div class="tt"><b>이번 주 퀘스트</b><span id="wsum"></span></div>
+      <button class="tgo" type="button" id="wTog" aria-expanded="false" aria-controls="weekBox">열기 ▾</button>
+    </div>
+    <div class="texp" id="weekBox" hidden>
+      <small id="wprog" hidden></small>
+      <p class="perk" id="wnote"></p>
+      <ul id="wlist"></ul>
+      <button type="button" class="addtog" id="waddTog" aria-expanded="false">+ 주간 퀘스트 추가</button>
+      <form id="waddf" hidden>
+        <div class="row">
+          <input id="wn" placeholder="이번 주에 한 번 해낼 일 (예: 대청소)" aria-label="주간 퀘스트 이름" maxlength="30">
+          <button class="btn" type="submit" id="waddBtn">주간 퀘스트 추가</button>
+        </div>
+        <p class="slotnote" id="wslotNote"></p>
+      </form>
+    </div>
   </section>
 
   <div class="foot">
@@ -5730,7 +5754,7 @@ function fillAgo(box,jump){if(!box)return;var t=parseKey(today()),k=agoKey(t,1,0
   if(h&&h.d&&h.d.length)dd.textContent='이날 해낸 퀘스트 '+h.d.length+(h.t?'/'+h.t:'')+'개 · '+h.d.slice(0,4).join(', ')+(h.d.length>4?' 외 '+(h.d.length-4)+'개':'');
   else dd.textContent=n?'이날은 퀘스트 기록이 없어요.':'이날은 한 줄을 남기지 않았어요.';box.appendChild(dd);
 }
-function renderNote(){renderMoods();renderAgo();var tk=today(),v=S.notes[tk]||'',inp=document.getElementById('noteIn');if(document.activeElement!==inp)inp.value=v;
+function renderNote(){setTimeout(function(){window.todaySync&&window.todaySync()},0);renderMoods();renderAgo();var tk=today(),v=S.notes[tk]||'',inp=document.getElementById('noteIn');if(document.activeElement!==inp)inp.value=v;
   document.getElementById('noteHint').textContent=v?'· 오늘 남겼어요':'· 처음 남기면 +'+(10+5*(S.books|0))+' G';document.getElementById('noteBtn').textContent=v?'고치기':'남기기'}
 function renderNudge(){var el=document.getElementById('nudge'),A=req(),left=A.filter(function(r){return!S.done[r.id]}).length,h=new Date().getHours();el.className='nudge';el.hidden=true;if(!A.length)return;
   var b=document.createElement('b'),sp=document.createElement('span');el.innerHTML='';
@@ -5744,7 +5768,7 @@ var CHORD=[3,1,2,55,32,38,31,77,5,6,57,0,35,39,67,37,34,56,42,41,4,36,44,80,33,7
 function chalDay(k){var d=parseKey(k);return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,12))/864e5)}
 function chalOf(k){var o=S&&S.chalRe?S.chalRe[k]|0:0,n=CHORD.length;return CHALS[CHORD[((chalDay(k)+o*17)%n+n)%n]]}
 function chalReward(){return{xp:Math.round(20*(1+lifeB('home')+hapB('xp'))*(boostOn('xp')?2:1)),gold:Math.round(40*mult(info(S.xp).lv)*(1+lifeB('pet'))*(boostOn('gold')?2:1))}}
-function renderChal(){var tk=today(),done=S.chal[tk],c=typeof done==='string'?done:chalOf(tk),w=chalReward(),sec=document.getElementById('chalSec');sec.classList.toggle('done',!!done);
+function renderChal(){setTimeout(function(){window.todaySync&&window.todaySync()},0);var tk=today(),done=S.chal[tk],c=typeof done==='string'?done:chalOf(tk),w=chalReward(),sec=document.getElementById('chalSec');sec.classList.toggle('done',!!done);
   document.getElementById('chalTxt').textContent=c;document.getElementById('chalSub').textContent=done?'성공! 내일은 새 도전이 나와요.':'+'+w.xp+'\u00a0EXP · +'+w.gold+'\u00a0G';
   var d=new Date();document.getElementById('chalDate').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 · 마을 모두 같은 도전';
   var b=document.getElementById('chalBtn');b.textContent=done?'취소':'도전 성공';b.className=done?'btn ghost':'btn'}
@@ -5781,7 +5805,7 @@ function renderOff(){var box=document.getElementById('offList'),off=S.routines.f
     [1,2,3].forEach(function(d){if(used(d)<slots(d,lv)){var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=DNAME[d]+'으로 켜기';c.addEventListener('click',function(){wakeQ(r.id,d)});row.appendChild(c)}});
     var x=document.createElement('button');x.type='button';x.className='del';x.textContent='×';x.setAttribute('aria-label',r.n+' 삭제');x.addEventListener('click',function(){S.routines=S.routines.filter(function(q){return q.id!==r.id});save();render()});row.appendChild(x);box.appendChild(row)})}
 function wakeQ(id,d){var r=S.routines.filter(function(q){return q.id===id})[0];if(!r||used(d)>=slots(d))return;r.d=d;delete r.off;unAll();save();render();toast(r.n+' 퀘스트를 다시 켰어요')}
-function renderWeekly(){var d=wdone(),W=S.weekly,l=document.getElementById('wlist');l.innerHTML='';
+function renderWeekly(){setTimeout(function(){window.todaySync&&window.todaySync()},0);var d=wdone(),W=S.weekly,l=document.getElementById('wlist');l.innerHTML='';
   var dn=W.filter(function(w){return d[w.id]}).length;document.getElementById('wprog').textContent=W.length?dn+' / '+W.length+' 완료':'';
   var left=7-((new Date().getDay()+6)%7);document.getElementById('wnote').textContent=left===1?'오늘이 이번 주 마지막 날이에요. 월요일에 새로 시작해요.':'일요일까지 '+left+'일 남았어요. 이번 주 안에 한 번만 해내면 돼요.';
   if(!W.length)l.innerHTML='<li class="empty">이번 주에 한 번 해낼 일을 정해 보세요.</li>';
@@ -6216,10 +6240,12 @@ function updateTiles(){if(!S)return;var I=info(S.xp);
 function notifyCheers(){if(!UID)return;if(S){var HG=hapG(),nr=Math.min(3,cheersFor(UID,true).length);if(nr>HG.cr){hapAdd(2*(nr-HG.cr));HG.cr=nr;save();render()}}var seen=0;try{seen=+localStorage.getItem(SEENKEY)||0}catch(e){}
   var fresh=cheersFor(UID,false).filter(function(c){return c.at>seen});
   if(fresh.length){if(seen)toast(memberName(fresh[0].from,fresh[0].name)+'님이 편지를 보냈어요: '+fresh[0].msg);try{localStorage.setItem(SEENKEY,String(fresh[0].at))}catch(e){}}}
-function scheduleSync(){if(!DB||!UID)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,1500)}
+var SVT=0;function svSet(k){var e=document.getElementById('svSt');if(!e)return;clearTimeout(SVT);e.className='svst'+(k?' '+k:'');e.textContent=k==='ing'?'저장 중…':k==='ok'?'● 저장됨':k==='off'?'기기에만 저장됨':'';if(k==='ok')SVT=setTimeout(function(){e.textContent='● 저장됨';e.className='svst ok'},0)}
+window.addEventListener('offline',function(){if(DB&&UID)svSet('off')});window.addEventListener('online',function(){if(DB&&UID)scheduleSync()});
+function scheduleSync(){if(!DB||!UID)return;svSet(navigator.onLine===false?'off':'ing');clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,1500)}
 function syncNow(){if(!DB||!UID||!REMOTE_OK)return;if(syncing){syncAgain=true;return}syncing=true;
   var job=DB.doc('data/users/'+UID+'/state').set({s:JSON.parse(JSON.stringify(S))}).then(function(){if(joined&&canWrite&&!S.trial)return DB.doc('village/'+UID).set(summary())});
-  job.catch(function(e){if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}}).then(function(){syncing=false;if(syncAgain){syncAgain=false;syncNow()}})}
+  job.then(function(){svSet('ok')},function(){svSet('off')});job.catch(function(e){if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}}).then(function(){syncing=false;if(syncAgain){syncAgain=false;syncNow()}})}
 function joinVillage(){
   if(BANS[UID]){toast('이장이 마을에서 내보냈어요. 다시 들어오려면 이장에게 말해 주세요.');return}
   if(S.trial){toast('체험 모드에서는 마을에 집을 지을 수 없어요. 원래대로 돌린 뒤에 지어 주세요.');return}
@@ -6371,7 +6397,7 @@ function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf
 function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
 function resumeSync(){if(!DB||!UID||!REMOTE_OK||!S)return;var lu=+S.updated||0,lx0=+S.xp||0;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s;if(!rem||!rem.routines)return;var rx=+rem.xp||0,lx=+S.xp||0;
   if(lx===lx0&&(rx>lx||(rx===lx&&(+rem.updated||0)>lu+2000))){bakLocal('resume');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}},function(){})}
-var APPV='20270101-0618',NEWV='';
+var APPV='20270101-0641',NEWV='';
 function verCheck(auto){if(TRIAL||APPV.indexOf('__')===0||!/^https?:$/.test(location.protocol))return;try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===APPV)return;NEWV=j.v;
   var busy=(S&&workState()==='working')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');var tried='';try{tried=sessionStorage.getItem('najasik_rl')||''}catch(e){}if(auto&&!busy&&tried!==j.v){try{sessionStorage.setItem('najasik_rl',j.v)}catch(e){}try{save()}catch(e){}setTimeout(function(){location.reload()},60)}else showNewV()},function(){})}catch(e){}}
 function showNewV(){if(document.getElementById('newV'))return;var b=document.createElement('button');b.type='button';b.id='newV';b.className='newv';b.innerHTML='새 버전이 나왔어요 · <b>눌러서 업데이트</b>';b.addEventListener('click',function(){try{save()}catch(e){}location.reload()});document.body.appendChild(b)}
@@ -6696,6 +6722,25 @@ document.getElementById('reset').addEventListener('click',function(){var b=this;
 
 drawMap(document.getElementById('chalIc').getContext('2d'),['....a....','...aba...','aaaabaaaa','abbbbbbba','.abbbbba.','..abbba..','.abbabba.','.aba.aba.','.a.....a.'],{a:'#2f8fd0',b:'#8fe3ff'},0,0);
 document.querySelectorAll('canvas.dia').forEach(function(cv){drawMap(cv.getContext('2d'),DIA,DIA_P,0,0)});
+/* ===== 오늘 더 하기: 도전·한 줄·주간을 한 카드에 ===== */
+var TDX={note:false,week:false};
+function todaySync(){var sec=document.getElementById('todaySec');if(!sec||typeof S==='undefined'||!S)return;
+  var chal=document.getElementById('chalSec').classList.contains('done');
+  var nv=!!(S.notes&&S.notes[today()]),nh=document.getElementById('noteHint');nh.textContent=nv?'오늘 남겼어요 ✓':'기분과 한 줄 남기기 · 처음 남기면 +'+(10+5*(S.books|0))+' G';
+  document.getElementById('trNote').classList.toggle('ok',nv);
+  var nt=document.getElementById('noteTog');nt.setAttribute('aria-expanded',TDX.note);nt.textContent=TDX.note?'접기 ▴':(nv?'고치기 ▾':'쓰기 ▾');document.getElementById('noteBox').hidden=!TDX.note;
+  var m=(document.getElementById('wprog').textContent||'').match(/(\d+)\s*\/\s*(\d+)/),dn=m?+m[1]:0,n=m?+m[2]:0,left=7-((new Date().getDay()+6)%7);
+  var names=(S.weekly||[]).map(function(w){return w.n}).slice(0,3).join(' · ');
+  document.getElementById('wsum').textContent=!n?'이번 주에 한 번 해낼 일을 정해 보세요':dn>=n?'이번 주 모두 해냈어요 ✓':names+(left===1?' · 오늘이 마지막 날':' · 일요일까지 '+left+'일');
+  var wd=n>0&&dn>=n;document.getElementById('trWeek').classList.toggle('ok',wd);
+  var wt=document.getElementById('wTog');wt.setAttribute('aria-expanded',TDX.week);wt.textContent=TDX.week?'접기 ▴':(n?dn+' / '+n+' ▾':'추가 ▾');document.getElementById('weekBox').hidden=!TDX.week;
+  var k=(chal?1:0)+(nv?1:0)+(wd?1:0);document.getElementById('tdProg').textContent=k+' / 3';}
+document.getElementById('noteTog').addEventListener('click',function(){TDX.note=!TDX.note;todaySync();if(TDX.note){var i=document.getElementById('noteIn');if(i&&!S.notes[today()])setTimeout(function(){try{i.focus({preventScroll:true})}catch(e){}},0)}});
+document.getElementById('wTog').addEventListener('click',function(){TDX.week=!TDX.week;todaySync()});document.getElementById('noteF').addEventListener('submit',function(){setTimeout(function(){if(S.notes&&S.notes[today()]){TDX.note=false;todaySync()}},600)});
+drawMap(document.getElementById('tdNoteIc').getContext('2d'),ICONS.pen,{a:CATS.pen.a,b:CATS.pen.b},0,0);
+drawMap(document.getElementById('tdWeekIc').getContext('2d'),['.a.....a.','aaaaaaaaa','abbbbbbba','aaaaaaaaa','abababbba','aaaaaaaaa','abbbababa','aaaaaaaaa','.........'],{a:CATS.hobby.a,b:'#ffffff'},0,0);
+window.todaySync=todaySync;
+
 document.querySelectorAll('canvas.coin').forEach(function(cv){drawMap(cv.getContext('2d'),COIN,{a:'#b8860b',b:'#ffc94a',c:'#fff0a0'},0,0)});
 var MENU_ICONS={
  village:{m:['.....a.......','....aaa..a...','...aaaaaaaa..','..aaaaaaaaaa.','...bbbbbbbbb.','...bcbbbbcb..','...bbbbbbbb..','...bbcbbbbb..','...bbcbbbbb..','ddddddddddddd'],p:{a:'#e0453a',b:'#f4ecd8',c:'#5aa0e8',d:'#5aa55a'}},
