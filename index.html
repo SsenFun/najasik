@@ -464,10 +464,10 @@ body.deco-on .mailpop{display:none}
 .lvfx span{background:var(--edge);font-size:12px;padding:5px 9px;color:var(--ink);box-shadow:inset 0 0 0 2px var(--panel-hi)}
 .lvfx span:first-child{color:var(--gold)}
 .lvfx span.dn{color:var(--mute)}
-.lvset{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--edge);padding:10px 12px;margin-top:16px;font-size:13px}
+.lvset{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--edge);padding:10px 12px;margin-top:14px;font-size:13px}
 .lvset select{font:inherit;font-size:12px;background:var(--panel);color:var(--ink);border:0;box-shadow:inset 0 0 0 2px var(--panel-hi);padding:7px 8px;cursor:pointer}
 .lvset select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
-.lvsetn{margin:6px 0 0;font-size:12px}
+.lvsetn{margin:6px 0 4px;font-size:12px}
 .pmbox{max-width:340px;text-align:center}
 .pmhead{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:12px}
 .pmhead canvas{width:60px;height:84px;image-rendering:pixelated;background:var(--edge);padding:4px;box-sizing:content-box}
@@ -1609,6 +1609,8 @@ body.gated{overflow:hidden}
         <p class="perk" id="lvTierTxt"></p>
       </div>
       <div class="speech bub" id="lvLine"></div>
+      <div class="lvset"><label for="pShowSel">화면에 연인 보이기</label><select id="pShowSel"><option value="">어디서나</option><option value="in">집 안에서만</option><option value="off">숨기기</option></select></div>
+      <p class="need lvsetn" id="pShowNote"></p>
             <div class="pcust" id="pCust">
         <h3 class="sub">선물하기 <small class="lvsub">연인에게 옷·모자·머리를 선물해요</small></h3>
         <div class="dchips" id="pchips" role="tablist" aria-label="연인 꾸미기 종류"><button type="button" role="tab" data-k="o" aria-selected="true">옷</button><button type="button" role="tab" data-k="t" aria-selected="false">모자</button><button type="button" role="tab" data-k="h" aria-selected="false">머리</button></div>
@@ -1621,8 +1623,6 @@ body.gated{overflow:hidden}
       <h3 class="sub sp">연인 효과</h3>
       <div class="lvfx" id="lvFx"></div>
       <ul class="perks" id="lvPerks2" hidden></ul>
-      <div class="lvset"><label for="pShowSel">화면에 연인 보이기</label><select id="pShowSel"><option value="">어디서나</option><option value="in">집 안에서만</option><option value="off">숨기기</option></select></div>
-      <p class="need lvsetn" id="pShowNote"></p>
       <div class="lvfoot"><button class="skip" id="breakBtn" type="button">헤어지기</button></div>
     </div>
   </div>
@@ -6609,7 +6609,7 @@ function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf
 function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
 function resumeSync(){if(!DB||!UID||!REMOTE_OK||!S)return;var lu=+S.updated||0,lx0=+S.xp||0;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s;if(!rem||!rem.routines)return;var rx=+rem.xp||0,lx=+S.xp||0;
   if(lx===lx0&&(rx>lx||(rx===lx&&(+rem.updated||0)>lu+2000))){bakLocal('resume');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}},function(){})}
-var APPV='20270101-0818',NEWV='';
+var APPV='20270101-0824',NEWV='';
 function verCheck(auto){if(TRIAL||APPV.indexOf('__')===0||!/^https?:$/.test(location.protocol))return;try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===APPV)return;NEWV=j.v;
   var busy=(S&&workState()==='working')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');var tried='';try{tried=sessionStorage.getItem('najasik_rl')||''}catch(e){}if(auto&&!busy&&tried!==j.v){try{sessionStorage.setItem('najasik_rl',j.v)}catch(e){}try{save()}catch(e){}setTimeout(function(){location.reload()},60)}else showNewV()},function(){})}catch(e){}}
 function showNewV(){if(document.getElementById('newV'))return;var b=document.createElement('button');b.type='button';b.id='newV';b.className='newv';b.innerHTML='새 버전이 나왔어요 · <b>눌러서 업데이트</b>';b.addEventListener('click',function(){try{save()}catch(e){}location.reload()});document.body.appendChild(b)}
