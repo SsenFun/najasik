@@ -6371,7 +6371,7 @@ function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf
 function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
 function resumeSync(){if(!DB||!UID||!REMOTE_OK||!S)return;var lu=+S.updated||0,lx0=+S.xp||0;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s;if(!rem||!rem.routines)return;var rx=+rem.xp||0,lx=+S.xp||0;
   if(lx===lx0&&(rx>lx||(rx===lx&&(+rem.updated||0)>lu+2000))){bakLocal('resume');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}},function(){})}
-var APPV='20270101-0539',NEWV='';
+var APPV='20270101-0545',NEWV='';
 function verCheck(auto){if(TRIAL||APPV.indexOf('__')===0||!/^https?:$/.test(location.protocol))return;try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===APPV)return;NEWV=j.v;
   var busy=(S&&workState()==='working')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');var tried='';try{tried=sessionStorage.getItem('najasik_rl')||''}catch(e){}if(auto&&!busy&&tried!==j.v){try{sessionStorage.setItem('najasik_rl',j.v)}catch(e){}try{save()}catch(e){}setTimeout(function(){location.reload()},60)}else showNewV()},function(){})}catch(e){}}
 function showNewV(){if(document.getElementById('newV'))return;var b=document.createElement('button');b.type='button';b.id='newV';b.className='newv';b.innerHTML='새 버전이 나왔어요 · <b>눌러서 업데이트</b>';b.addEventListener('click',function(){try{save()}catch(e){}location.reload()});document.body.appendChild(b)}
@@ -6781,7 +6781,7 @@ function renderSurf(B){var D=decoState();var sub=document.createElement('div');s
   K[2].forEach(function(it){var own=surfOwn(kind,it[0]),b=document.createElement('button');b.type='button';var on=!!cur&&cur.p===it[0];b.className='sfit'+(on?' sel':'');b.setAttribute('aria-pressed',on);b.appendChild(surfSw(kind,it[0],cur?cur.c:(kind==='w'?WCOL[0]:FCOL[1])));var n=document.createElement('span');n.className='sfn';n.textContent=it[1];b.appendChild(n);if(!own){var pr=document.createElement('span');pr.className='sfpr';pr.textContent=it[2]+'G';b.appendChild(pr)}b.setAttribute('aria-label',it[1]+(own?'':' · '+it[2]+'골드'));b.addEventListener('click',function(){surfPick(kind,it)});gr.appendChild(b)});sec.appendChild(gr);
   wrap.appendChild(sec);B.appendChild(wrap)}
 function chMove(dx,dy){var D=decoState();D.ch=D.ch||{dx:0,dy:0};D.ch.dx+=dx;D.ch.dy+=dy;chFix();save();decoRedraw();chRead()}
-function chSnap(where){var D=decoState(),st=sceneState(),hp=!!partnerOf(st)&&pVis(st,'in'),T=ROOMS[D.home],w=hp?38:20,base=hp?61:70,x=where==='l'?T.L+8:where==='r'?T.R-8-w:Math.round((T.L+T.R-w)/2);D.ch={dx:x-base,dy:D.ch?D.ch.dy|0:0};chFix();save();decoRedraw();chRead()}
+function chSnap(where){var D=decoState(),st=chSt(),hp=!!partnerOf(st)&&pVis(st,'in'),T=ROOMS[D.home],w=hp?38:20,base=hp?61:70,x=where==='l'?T.L+8:where==='r'?T.R-8-w:Math.round((T.L+T.R-w)/2);D.ch={dx:x-base,dy:D.ch?D.ch.dy|0:0};chFix();save();decoRedraw();chRead()}
 function chRead(){var el=document.getElementById('chPos');if(!el)return;var D=decoState(),c=D.ch||{dx:0,dy:0};el.textContent=(c.dx||c.dy)?'처음 자리에서 '+(c.dx?(c.dx>0?'오른쪽 ':'왼쪽 ')+Math.abs(c.dx)+'칸':'')+(c.dx&&c.dy?' · ':'')+(c.dy?(c.dy>0?'앞으로 ':'뒤로 ')+Math.abs(c.dy)+'칸':''):'지금 처음 자리에 있어요'}
 function renderChUI(B){var w=document.createElement('div');w.className='chui';
   var hd=document.createElement('div');hd.className='dksel hint chhint';var hp=document.createElement('p');hp.textContent='방 안의 캐릭터를 손가락으로 끌어서 옮겨요. 연인과 앵무새도 함께 따라와요.';hd.appendChild(hp);w.appendChild(hd);
@@ -6791,7 +6791,8 @@ function renderChUI(B){var w=document.createElement('div');w.className='chui';
     b.addEventListener('pointerdown',function(e){e.preventDefault();chMove(a[2],a[3]);stop();tm=setTimeout(function(){rp=setInterval(function(){chMove(a[2],a[3])},70)},320)});['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,stop)});b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();chMove(a[2],a[3])}});pad.appendChild(b)});s2.appendChild(pad);
   var pos=document.createElement('p');pos.className='chpos';pos.id='chPos';s2.appendChild(pos);w.appendChild(s2);
   var rs=document.createElement('button');rs.type='button';rs.className='btn ghost chreset';rs.textContent='처음 자리로 되돌리기';rs.addEventListener('click',function(){decoState().ch=null;save();decoRedraw();chRead()});w.appendChild(rs);B.appendChild(w);chRead()}
-function chFix(){var D=decoState();if(!D.ch)return;var st=sceneState(),hp=!!partnerOf(st)&&pVis(st,'in'),cp=charPos('in',st);D.ch.dx=cp.ox-(hp?61:70);D.ch.dy=cp.oy-63}
+function chSt(){var st=sceneState();if(place!=='hobby')return st;var o={};for(var k in st)o[k]=st[k];o.deco=studyState();o.study=1;return o}
+function chFix(){var D=decoState();if(!D.ch)return;var st=chSt(),hp=!!partnerOf(st)&&pVis(st,'in'),cp=charPos('in',st);D.ch.dx=cp.ox-(hp?61:70);D.ch.dy=cp.oy-63}
 window.DMODE='furn';
 
 /* ===== 이불 색 바꾸기 ===== */
@@ -6867,7 +6868,7 @@ document.getElementById('fpYes').addEventListener('click',function(){var k=FPK,c
   var raf=0;cv.addEventListener('pointermove',function(e){if(!dr||e.pointerId!==dr.id)return;e.preventDefault();var q=pt(e),p={k:FPK,dx:Math.round(dr.dx+q.x-dr.x),dy:Math.round(dr.dy+q.y-dr.y)};furnClamp(p,S.home|0);FPP.dx=p.dx;FPP.dy=p.dy;if(!raf)raf=requestAnimationFrame(function(){raf=0;fpDraw()})});
   function end(){dr=null}cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   document.getElementById('fpFl').addEventListener('click',function(){FPP.fl=FPP.fl?0:1;renderFPrev()})})();
-document.getElementById('scene').addEventListener('click',function(e){if(trans||DECO_EDIT)return;var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*160,y=(e.clientY-r.top)/r.height*96,cp=charPos(place,sceneState());
+document.getElementById('scene').addEventListener('click',function(e){if(trans||DECO_EDIT)return;var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*160,y=(e.clientY-r.top)/r.height*96,cp=place==='hobby'?charPos('in',chSt()):charPos(place,sceneState());
   if(x>=cp.ox+2&&x<=cp.ox+18&&y>=cp.oy){if(!S.setDone){openSet(true);document.getElementById('setF').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}else openLookShop();return}
   if(cp.px!=null&&x>=cp.px+2&&x<=cp.px+18&&y>=cp.oy){go('love');return}
   if(place==='out'&&x>=mailX(S.home)-2&&x<=mailX(S.home)+11&&y>=60&&y<=80){openMail();return}
