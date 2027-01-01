@@ -1307,6 +1307,63 @@ body:not(.focus) #v-work .clock{margin-bottom:2px}
 #v-village .hbtn.cheer{color:var(--rose)}#v-village .hbtn.sent{color:var(--mute)}
 #v-village .hbtn:only-child{grid-column:1/-1}
 #v-village .hbtn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+
+/* 여러 마을 */
+#v-village .vtown{display:flex;flex-direction:column;gap:14px;margin:-16px 0 22px}
+#v-village .vtown.lobby{margin-bottom:0}
+#v-village .vtown:not([hidden])~.vhub{margin-top:0}
+#v-village .tlobh{padding:4px 2px 2px}
+#v-village .tlobh b{font-size:17px;color:var(--gold)}
+#v-village .tlobh p{margin:6px 0 0;color:var(--mute);font-size:12px;line-height:1.6}
+#v-village .tcard{background:var(--edge);box-shadow:inset 0 0 0 2px #34345e;padding:16px;display:flex;flex-direction:column;gap:10px}
+#v-village .tcard h3{margin:0;font-size:15px;color:var(--ink)}
+#v-village .tcard>p{margin:0;font-size:12px;line-height:1.6;color:var(--mute)}
+#v-village .tcard .btn{align-self:flex-start}
+#v-village .tpend{box-shadow:inset 0 0 0 2px var(--gold)}
+#v-village .tpend b{color:var(--gold)}
+#v-village .tform{display:flex;flex-direction:column;gap:10px}
+#v-village .tl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mute)}
+#v-village .tin{flex:none;width:100%;font:inherit;font-size:14px;padding:9px 10px;background:var(--panel-lo);color:var(--ink);border:2px solid #34345e;border-radius:0}
+#v-village select.tin{appearance:auto}
+#v-village .tsw{display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer}
+#v-village .tsw span{flex:1;display:flex;flex-direction:column;gap:2px}
+#v-village .tsw small{font-size:11px;color:var(--mute)}
+#v-village .tbtns{display:flex;gap:8px;flex-wrap:wrap}
+#v-village .terr{margin:0;font-size:12px;color:#ff9a7a}
+#v-village .tsm{margin:0;font-size:12px;color:var(--mute)}
+#v-village .tsub{margin:6px 0 0;font-size:12px;color:var(--mute)}
+#v-village .tcode{display:flex;gap:8px}
+#v-village .tcode .tin{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.15em}
+#v-village .tlist{display:flex;flex-direction:column;gap:8px}
+#v-village .trow2{background:var(--panel-lo);padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+#v-village .trh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#v-village .trh b{font-size:15px;color:var(--ink)}
+#v-village .trh span{font-size:11px;color:var(--gold);flex:none}
+#v-village .trm,#v-village .tri{margin:0;font-size:12px;color:var(--mute);line-height:1.5}
+#v-village .tri{color:#c9c3b3}
+#v-village .trok{margin:2px 0 0;font-size:12px;color:#5fd38d}
+#v-village .trow2 .tap2{align-self:flex-start;margin-top:4px;font-size:12px;padding:6px 12px}
+#v-village .tapf{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+#v-village .thead{display:flex;align-items:flex-start;gap:12px;background:var(--edge);box-shadow:inset 0 0 0 2px #34345e;padding:16px}
+#v-village .thl{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#v-village .tname{font-size:20px;color:var(--gold)}
+#v-village .tmeta{font-size:12px;color:var(--mute)}
+#v-village .tintro{margin:2px 0 0;font-size:12px;color:#c9c3b3;line-height:1.5}
+#v-village .tbadge{font-style:normal;flex:none;font-size:11px;padding:3px 7px;background:var(--gold);color:var(--edge);font-weight:700}
+#v-village .tinv{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);padding:0 2px}
+#v-village .tinv b{font-size:15px;color:var(--ink);letter-spacing:.15em}
+#v-village .tinv .hbtn{min-height:30px;padding:4px 12px}
+#v-village .tapps{box-shadow:inset 0 0 0 2px var(--gold)}
+#v-village .tarow{display:flex;align-items:center;gap:10px;background:var(--panel-lo);padding:10px 12px}
+#v-village .tat{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#v-village .tat b{font-size:14px}
+#v-village .tat p{margin:0;font-size:12px;color:#c9c3b3;overflow-wrap:anywhere}
+#v-village .tat small{font-size:11px;color:var(--mute)}
+#v-village .tabt{display:flex;flex-direction:column;gap:6px;flex:none}
+#v-village .tabt .btn{font-size:12px;padding:6px 12px}
+#v-village .tadm summary{cursor:pointer;font-size:14px;color:var(--ink);list-style:none}
+#v-village .tadm summary::-webkit-details-marker{display:none}
+#v-village .tadm[open] summary{margin-bottom:4px}
 #v-village .vmore{grid-column:1/-1;margin-top:4px}
 #v-village .vact{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:26px}
 #v-village .vact .btn{width:100%;max-width:320px}
@@ -1461,9 +1518,10 @@ body:not(.focus) #v-work .clock{margin-bottom:2px}
  </div>
 
  <section class="frame win view" id="v-village" hidden>
-  <div class="winbar"><a class="back" href="#">‹ 메인</a><b>성장 마을</b><small id="vsum"></small></div>
+  <div class="winbar"><a class="back" href="#">‹ 메인</a><b id="vTitle">성장 마을</b><small id="vsum"></small></div>
   <div class="body">
     <p class="vnote" id="vnote">마을을 불러오는 중이에요.</p>
+    <div class="vtown" id="vtown" hidden></div>
     <div class="vhub" id="vhub">
     <div class="plaza" id="plaza" hidden><div class="ph"><b>마을 광장</b><span id="plzLv"></span></div><canvas id="plzC" width="160" height="80" aria-label="마을 광장 그림"></canvas><p id="plzTx"></p></div>
     <div class="vgoal" id="vgoal" hidden></div>
@@ -1857,26 +1915,48 @@ body:not(.focus) #v-work .clock{margin-bottom:2px}
   function err(e){var x=new Error((e&&e.message)||'db error');x.code=e&&(e.code==='42501'||/row-level security/i.test(e.message||''))?'invalid_argument':'unavailable';return x}
   /* 마을·편지 불러오기: 처음(또는 가끔) 전체를 받고, 그다음부터는 바뀐 집만 받아요. 받은 목록은 기기에 저장해 두고 다음에 열 때 바로 보여줘요. */
   var polls={},DT={village:1,cheers:1},CC={},CM={},CF={},CI={},CS={},NODT={},TICK=0,FULL_MS=6*3600e3,VFULL_MS=30*60e3,SKEW=60e3;
-  function ckey(t){return'najasik_c1_'+t+'_'+(session&&session.user?session.user.id:'x')}
+  var TOWN=null;function ckey(t){return'najasik_c1_'+t+'_'+(session&&session.user?session.user.id:'x')+(TOWN?'_'+TOWN:'')}
+  function tq(q,t){return TOWN&&DT[t]?q.eq('data->>town',TOWN):q}
   function cload(t){if(CC[t])return;CC[t]={};CM[t]=0;CF[t]=0;try{var o=JSON.parse(localStorage.getItem(ckey(t))||'null');if(o&&o.r&&typeof o.r==='object'){CC[t]=o.r;CM[t]=+o.m||0;CF[t]=+o.f||0}}catch(e){}}
   function csave(t){clearTimeout(CS[t]);CS[t]=setTimeout(function(){try{localStorage.setItem(ckey(t),JSON.stringify({r:CC[t],m:CM[t],f:CF[t]}))}catch(e){try{localStorage.removeItem(ckey(t))}catch(e2){}}},1500)}
   function emit(t,fc){var P=polls[t];if(!P)return;var R=CC[t]||{},docs=Object.keys(R).map(function(k){var d=R[k].d;return{id:k,data:function(){return d||{}}}});var snap={docs:docs,metadata:{fromCache:!!fc}};P.slice().forEach(function(l){try{l.cb(snap)}catch(e){}})}
   function perr(t,e){var P=polls[t];if(P)P.forEach(function(l){l.e&&l.e(err(e))})}
-  function fetchAll(t,cols){var out=[],PG=1000;function page(i){return sb.from(t).select(cols).order('uid').range(i,i+PG-1).then(function(r){if(r.error)throw r.error;var d=r.data||[];out=out.concat(d);return d.length===PG&&i<50000?page(i+PG):out})}return page(0)}
+  function fetchAll(t,cols){var out=[],PG=1000;function page(i){return tq(sb.from(t).select(cols),t).order('uid').range(i,i+PG-1).then(function(r){if(r.error)throw r.error;var d=r.data||[];out=out.concat(d);return d.length===PG&&i<50000?page(i+PG):out})}return page(0)}
   function tms(v){var n=Date.parse(v);return isFinite(n)?n:0}
   function pollLegacy(t){var P=polls[t];if(!P)return;fetchAll(t,'uid,data').then(function(rows){var R={};rows.forEach(function(row){R[row.uid]={d:row.data}});CC[t]=R;emit(t)},function(e){perr(t,e)})}
   function pollNow(t,wantFull){var P=polls[t];if(!P)return;if(!DT[t]||NODT[t])return pollLegacy(t);cload(t);if(CI[t])return;
-    var now=Date.now(),full=!!wantFull||!CM[t]||now-CF[t]>FULL_MS;CI[t]=1;
-    var q=full?fetchAll(t,'uid,data,updated_at'):sb.from(t).select('uid,data,updated_at').gt('updated_at',new Date(CM[t]-SKEW).toISOString()).limit(1000).then(function(r){if(r.error)throw r.error;return r.data||[]});
-    q.then(function(rows){CI[t]=0;var R=full?{}:CC[t],mx=full?0:CM[t],ch=full;
+    var now=Date.now(),full=!!wantFull||!CM[t]||now-CF[t]>FULL_MS,tw0=TOWN;CI[t]=1;
+    var q=full?fetchAll(t,'uid,data,updated_at'):tq(sb.from(t).select('uid,data,updated_at'),t).gt('updated_at',new Date(CM[t]-SKEW).toISOString()).limit(1000).then(function(r){if(r.error)throw r.error;return r.data||[]});
+    q.then(function(rows){if(tw0!==TOWN)return;CI[t]=0;var R=full?{}:CC[t],mx=full?0:CM[t],ch=full;
       rows.forEach(function(row){var u=tms(row.updated_at);if(u>mx&&u<=now+5000)mx=u;var o=R[row.uid];if(!o||o.u!==u||full){ch=true}R[row.uid]={d:row.data,u:u}});
       CC[t]=R;CM[t]=mx||now;if(full)CF[t]=now;if(!full&&rows.length>=1000){CF[t]=0}csave(t);if(ch)emit(t)},
-    function(e){CI[t]=0;if(/updated_at|column/i.test((e&&e.message)||'')){NODT[t]=1;pollLegacy(t);return}perr(t,e)})}
+    function(e){if(tw0!==TOWN)return;CI[t]=0;if(/updated_at|column/i.test((e&&e.message)||'')){NODT[t]=1;pollLegacy(t);return}perr(t,e)})}
   function viewNow(){return(location.hash||'').replace('#','')}
   function tick(){if(document.hidden)return;TICK++;var v=viewNow(),busy=v==='village'||v==='work';Object.keys(polls).forEach(function(t){if(DT[t]){if(busy||TICK%3===0)pollNow(t)}else if(v==='village'?TICK%3===0:TICK%15===0)pollNow(t)})}
   var TICKON=false;function tickOn(){if(TICKON)return;TICKON=true;setInterval(tick,20000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden)Object.keys(polls).forEach(function(t){pollNow(t)})});
     window.addEventListener('hashchange',function(){if(viewNow()!=='village')return;Object.keys(polls).forEach(function(t){pollNow(t,DT[t]&&Date.now()-(CF[t]||0)>VFULL_MS)})})}
+  /* 여러 마을: 마을 표(towns) · 주민 명단(town_members) · 가입 신청(town_apps). 서버에 표가 없으면 예전처럼 마을 하나로 동작해요. */
+  function me(){return session&&session.user?session.user.id:null}
+  function R0(p){return p.then(function(r){if(r.error)throw r.error;return r.data})}
+  window.najasikTown={
+    setTown:function(id){id=id||null;if(TOWN===id)return;TOWN=id;['village','cheers'].forEach(function(t){CC[t]=null;CM[t]=0;CF[t]=0;CI[t]=0});Object.keys(polls).forEach(function(t){if(DT[t])pollNow(t,true)})},
+    mine:function(){return R0(sb.from('town_members').select('uid,town_id').eq('uid',me()).maybeSingle())},
+    roster:function(t){return R0(sb.from('town_members').select('uid,town_id,joined_at').eq('town_id',t).limit(500))},
+    town:function(t){return R0(sb.from('towns').select('id,name,code,public,intro,mayor,mayor_name').eq('id',t).maybeSingle())},
+    list:function(){return R0(sb.rpc('town_list'))},
+    find:function(c){return R0(sb.rpc('town_find',{c:String(c||'').toUpperCase()}))},
+    create:function(o){return R0(sb.from('towns').insert(o)).then(function(){return R0(sb.from('town_members').insert({uid:me(),town_id:o.id}))})},
+    apply:function(code,d){return R0(sb.rpc('town_apply',{c:String(code||'').toUpperCase(),d:d}))},
+    myApp:function(){return R0(sb.from('town_apps').select('uid,town_id,data,created_at').eq('uid',me()).maybeSingle())},
+    cancelApp:function(){return R0(sb.from('town_apps').delete().eq('uid',me()))},
+    apps:function(t){return R0(sb.from('town_apps').select('uid,town_id,data,created_at').eq('town_id',t).limit(100))},
+    accept:function(u,t){return R0(sb.from('town_members').insert({uid:u,town_id:t})).then(function(){return R0(sb.from('town_apps').delete().eq('uid',u))})},
+    reject:function(u){return R0(sb.from('town_apps').delete().eq('uid',u))},
+    kick:function(u){return R0(sb.from('town_members').delete().eq('uid',u))},
+    leave:function(){return R0(sb.from('town_members').delete().eq('uid',me()))},
+    update:function(t,o){return R0(sb.from('towns').update(o).eq('id',t))},
+    remove:function(t){return R0(sb.from('towns').delete().eq('id',t))}};
   var DB={doc:function(path){var m=mapDoc(path);return{
       get:function(){if(!m)return Promise.reject(err());return sb.from(m.t).select(m.col).eq('uid',m.uid).maybeSingle().then(function(r){if(r.error)throw err(r.error);var row=r.data;return{exists:!!row,data:function(){return m.wrap?{s:row&&row.s}:(row&&row.data)}}})},
       set:function(val){if(!m)return Promise.reject(err());var iso=new Date().toISOString(),row={uid:m.uid,updated_at:iso};if(m.wrap)row.s=val.s;else row.data=val;
@@ -5412,7 +5492,7 @@ function ntcList(){var t0=parseKey(today()).getTime();return NOTICES.filter(func
 function ntcUnread(){var sn=S.ntcSeen||{};return ntcList().filter(function(n){return!sn[n.id]}).length}
 function evUnread(){var sn=S.evSeen||{};return evMail().filter(function(m){return!sn[m.key]}).length}
 function mailCheers(){if(!UID)return[];var mine={};allCheers().forEach(function(c){if(c.from===UID&&!(mine[c.to]>=c.at))mine[c.to]=c.at});return cheersFor(UID,false).filter(function(c){return!(mine[c.from]>c.at)})}
-function mailUnread(){var ev=evUnread()+ntcUnread()+lvMailUnread()+repMailUnread();if(!UID||!joined)return ev;var seen=(+S.mailSeen||0);return ev+mailCheers().filter(function(c){return c.at>seen}).length}
+function mailUnread(){var ev=evUnread()+ntcUnread()+lvMailUnread()+repMailUnread()+(twMailApps().length?1:0);if(!UID||!joined)return ev;var seen=(+S.mailSeen||0);return ev+mailCheers().filter(function(c){return c.at>seen}).length}
 function myAcc(){var a={};DSHOP.forEach(function(it){if(!it.use&&it.g!=='title'&&S.own[it.k]&&S.wear[it.k])a[it.k]=1});return a}
 function myTitle(){return cleanT(S.ttext)}
 function myStyle(){return ownStyle(S.tstyle)&&TSTY[S.tstyle]?S.tstyle:'s_basic'}
@@ -6972,7 +7052,7 @@ function renderPlaza(){var box=document.getElementById('plaza');if(vState!=='on'
   if(nl)s+=' '+nl[0]+'번 달성하면 「'+nl[1]+'」이 돼요.';
   document.getElementById('plzTx').textContent=s}
 function claimVG(){var v=vgState();if(!joined||v.sum<v.target||S.vgClaim[v.wk])return;S.vgClaim[v.wk]=1;S.gold+=100;S.dia+=1;banner('공동 목표 달성!','+100 G · 다이아 +1');save();render();renderVillage()}
-function summary(){var h=S.hist[S.date]||{d:[],t:req().length};return{name:String(S.name).slice(0,10),gender:S.gender==='f'?'f':'m',lv:info(S.xp).lv,home:S.home,car:S.car,pet:petShown(),dragC:S.dragC||'black',plant:S.plant,tmood:treeMood(),books:S.books|0,gym:S.gym|0,bank:S.bank|0,acc:myAcc(),vgw:Object.keys(S.vgWon||{}).sort(function(a,b){return parseKey(a)-parseKey(b)}).slice(-80),hap:Math.round(hapNow()),tt:myTitle(),ts:myStyle(),hat:S.hat||'',wk:weekKey(),wkN:weekCount(),chal:S.chal[today()]?today():'',doneAt:S.allDone?(S.doneAt||0):0,hair:S.hair,outfit:S.outfit,partner:S.partner?{g:partnerG(),look:partnerLook(),hp:(S.partner.love|0)>=70?1:0,sh:pShowV()||undefined}:null,workEnd:S.work?S.work.start+wkMs():0,job:S.work?jobOf(S.work.job).n:'',streak:S.streak,date:S.date,done:h.d.length,total:h.t,month:monthRate(),lastQ:lastQDay(),vJoin:S.vJoin||'',dz:decoPack(S.deco,S.home|0),sdz:(S.home|0)>=HOBBY_HOME?decoPack(S.sdeco,STUDY_LV):null,updated:Date.now()}}
+function summary(){var h=S.hist[S.date]||{d:[],t:req().length};return{name:String(S.name).slice(0,10),gender:S.gender==='f'?'f':'m',lv:info(S.xp).lv,home:S.home,car:S.car,pet:petShown(),dragC:S.dragC||'black',plant:S.plant,tmood:treeMood(),books:S.books|0,gym:S.gym|0,bank:S.bank|0,acc:myAcc(),vgw:Object.keys(S.vgWon||{}).sort(function(a,b){return parseKey(a)-parseKey(b)}).slice(-80),hap:Math.round(hapNow()),tt:myTitle(),ts:myStyle(),hat:S.hat||'',wk:weekKey(),wkN:weekCount(),chal:S.chal[today()]?today():'',doneAt:S.allDone?(S.doneAt||0):0,hair:S.hair,outfit:S.outfit,partner:S.partner?{g:partnerG(),look:partnerLook(),hp:(S.partner.love|0)>=70?1:0,sh:pShowV()||undefined}:null,workEnd:S.work?S.work.start+wkMs():0,job:S.work?jobOf(S.work.job).n:'',streak:S.streak,date:S.date,done:h.d.length,total:h.t,month:monthRate(),lastQ:lastQDay(),vJoin:S.vJoin||'',dz:decoPack(S.deco,S.home|0),sdz:(S.home|0)>=HOBBY_HOME?decoPack(S.sdeco,STUDY_LV):null,town:TW.on&&TW.my?TW.my:undefined,updated:Date.now()}}
 /* 마을에 올리는 꾸미기 배치(거실·서재). 받을 때는 decoUnpack으로 한 번 더 걸러요. */
 function decoSf(o){return o&&typeof o==='object'&&/^#[0-9a-fA-F]{6}$/.test(o.c)&&/^[a-z0-9_]{1,12}$/.test(o.p||'plain')?{c:o.c,p:o.p||'plain'}:null}
 function decoPack(D,lv){if(!D||!D.on||(D.home|0)!==lv)return null;var it=(D.items||[]).filter(function(q){return q&&FMAP[q.k]}).slice(0,200).map(function(q){var o={k:q.k,dx:q.dx|0,dy:q.dy|0};if(q.fl)o.fl=1;if(q.col&&/^#[0-9a-fA-F]{6}$/.test(q.col))o.col=q.col;return o});
@@ -6987,7 +7067,7 @@ function sendCheer(to,msg){msg=String(msg||'').trim().slice(0,30);if(!msg){toast
   if(!joined){toast('마을에 집을 지어야 편지를 보낼 수 있어요');return}
   var mine=cheerDocs.filter(function(d){return d.id===UID})[0],list=(mine&&Array.isArray(mine.list)?mine.list:[]).slice(),tk=today(),wk=Date.now()-7*864e5;
   list=list.filter(function(c){return c&&c.at>wk&&!(c.to===to&&c.date===tk)});list.push({to:to,msg:msg,at:Date.now(),date:tk});if(list.length>80)list=list.slice(-80);
-  DB.doc('cheers/'+UID).set({name:String(S.name).slice(0,10),list:list}).then(function(){openCheer=null;S.cnt.cheer=(S.cnt.cheer|0)+1;var HG=hapG(),hg=HG.cs<3;if(!hg)save();if(hg){HG.cs++;hapAdd(2);save();render()}toast(memberName(to)+'님에게 편지를 보냈어요'+(hg?' · 행복 +2':''));renderVillage()},function(e){if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}else toast('지금은 편지를 보낼 수 없어요. 잠시 뒤 다시 해 주세요.')})}
+  DB.doc('cheers/'+UID).set({name:String(S.name).slice(0,10),list:list,town:TW.on&&TW.my?TW.my:undefined}).then(function(){openCheer=null;S.cnt.cheer=(S.cnt.cheer|0)+1;var HG=hapG(),hg=HG.cs<3;if(!hg)save();if(hg){HG.cs++;hapAdd(2);save();render()}toast(memberName(to)+'님에게 편지를 보냈어요'+(hg?' · 행복 +2':''));renderVillage()},function(e){if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}else toast('지금은 편지를 보낼 수 없어요. 잠시 뒤 다시 해 주세요.')})}
 var SEENKEY='najasik_cheer_seen';
 var VSEEN='najasik_village_seen';
 function seenCheersNow(){try{localStorage.setItem(VSEEN,String(Date.now()))}catch(e){}}
@@ -7018,27 +7098,110 @@ function joinVillage(){
   if(S.trial){toast('체험 모드에서는 마을에 집을 지을 수 없어요. 원래대로 돌린 뒤에 지어 주세요.');return}
   if(!S.name||S.name==='나'){if(S.setDone){toast('상점 소모품의 이름 바꾸기권으로 이름을 정해 주세요');go('shop');return}openSet(true);document.getElementById('setMsg').textContent='마을에 들어가기 전에 주민들이 알아볼 이름을 정해 주세요.';document.getElementById('setF').scrollIntoView({block:'nearest'});document.getElementById('rn').focus();return}
   joined=true;S.vJoin=today();save();DB.doc('village/'+UID).set(summary()).then(function(){toast('마을에 내 집을 지었어요');renderVillage()},function(e){joined=false;if(e&&e.code==='invalid_argument'){canWrite=false;renderVillage()}else toast('지금은 마을에 연결할 수 없어요. 잠시 뒤 다시 눌러 주세요.')})}
-function leaveVillage(b){if(!b.dataset.c){b.dataset.c='1';b.textContent='정말 나갈까요? 한 번 더';setTimeout(function(){b.dataset.c='';b.textContent='마을에서 나가기'},3000);return}
+function leaveVillage(b){if(TW.on&&twMayor()&&Object.keys(TW.roster||{}).length>1){toast('이장은 마을 관리에서 이장을 넘긴 뒤에 나갈 수 있어요');return}
+  if(!b.dataset.c){b.dataset.c='1';b.textContent=TW.on&&twMayor()?'마을이 사라져요. 정말 나갈까요? 한 번 더':'정말 나갈까요? 한 번 더';setTimeout(function(){b.dataset.c='';b.textContent='마을에서 나가기'},3000);return}
+  if(TW.on&&window.najasikTown){var A=najasikTown,mayor=twMayor(),tid=TW.my;twSelfLeft=true;(mayor?A.remove(tid):A.leave()).then(function(){joined=false;return DB.doc('village/'+UID).delete().catch(function(){})}).then(function(){toast(mayor?'마을을 정리했어요':'마을에서 나왔어요');return twLoad()},function(){twSelfLeft=false;toast('지금은 나갈 수 없어요. 잠시 뒤 다시 해 주세요.')});return}
   joined=false;DB.doc('village/'+UID).delete().then(function(){toast('마을에서 내 집을 치웠어요');renderVillage()},function(){joined=true;toast('지금은 나갈 수 없어요. 잠시 뒤 다시 해 주세요.')})}
+
+/* ---------- 여러 마을: 마을 만들기 · 찾기 · 가입 신청 · 이장 ---------- */
+var TW={on:null,miss:false,my:null,town:null,roster:null,apps:[],myApp:null,list:null,found:null},TWUI={mk:false,applyFor:'',msg:'',err:''},twSelfLeft=false,twJoining=false,twFirst=true,twLoading=null;
+function twMissing(e){var m=String(e&&(e.message||e.code)||'');return/42P01|PGRST20[25]|does not exist|Could not find/i.test(m)}
+function twLoad(){var A=window.najasikTown;if(!A||!UID||TW.miss)return Promise.resolve();if(twLoading)return twLoading;
+  var was=TW.my,first=twFirst;
+  twLoading=A.mine().then(function(r){TW.on=true;var nt=r&&r.town_id?r.town_id:null;TW.my=nt;A.setTown(nt||'__none__');var ps=[];
+    if(nt){ps.push(A.town(nt).then(function(t){TW.town=t||null}));ps.push(A.roster(nt).then(function(rs){var o={};(rs||[]).forEach(function(x){o[x.uid]=1});TW.roster=o}));TW.myApp=null}
+    else{TW.town=null;TW.roster=null;TW.apps=[];ps.push(A.myApp().then(function(a){TW.myApp=a||null}))}
+    return Promise.all(ps).then(function(){if(nt&&TW.town&&TW.town.mayor===UID)return A.apps(nt).then(function(a){TW.apps=(a||[]).sort(function(x,y){return Date.parse(y.created_at)-Date.parse(x.created_at)})});TW.apps=[]})
+      .then(function(){twFirst=false;if(!first){if(!was&&nt){toast('🎉 '+(TW.town?TW.town.name:'마을')+'에 들어왔어요!')}else if(was&&!nt){if(!twSelfLeft)toast('마을에서 나오게 됐어요. 다른 마을을 찾아보세요.');twSelfLeft=false;if(joined&&DB){joined=false;DB.doc('village/'+UID).delete().catch(function(){})}}}
+        if(was!==nt){twJoining=false;TWUI.applyFor='';TWUI.mk=false}vgFilter();renderMailPop();if(vState==='on')renderVillage()})},
+  function(e){if(twMissing(e))TW.miss=true;if(TW.on===null||TW.miss){TW.on=false;A.setTown(null)}}).then(function(){twLoading=null},function(){twLoading=null});
+  return twLoading}
+setInterval(function(){if(!document.hidden&&TW.on)twLoad()},60000);
+function twAutoJoin(){if(!TW.on||!TW.my||joined||twJoining||S.trial||BANS[UID])return;if(!S.name||S.name==='나')return;twJoining=true;joinVillage()}
+function twCode(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';for(var i=0;i<6;i++)o+=c[Math.floor(Math.random()*c.length)];return o}
+function twId(){return 't-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function twNeedName(){if(!S.name||S.name==='나'){if(S.setDone){toast('상점 소모품의 이름 바꾸기권으로 이름을 먼저 정해 주세요');go('shop')}else{openSet(true);document.getElementById('setMsg').textContent='마을에서 쓸 이름을 먼저 정해 주세요.'}return true}return false}
+function twCreate(name,intro,pub,btn){name=String(name||'').trim();intro=String(intro||'').trim().slice(0,40);if(name.length<2||name.length>12){TWUI.err='마을 이름은 2~12글자로 지어 주세요';renderVillage();return}if(twNeedName())return;
+  if(S.trial){toast('체험 모드에서는 마을을 만들 수 없어요');return}
+  var A=window.najasikTown,tries=0;btn.disabled=true;btn.textContent='만드는 중…';TWUI.err='';
+  (function go1(){var o={id:twId(),name:name,code:twCode(),public:!!pub,intro:intro,mayor:UID,mayor_name:String(S.name).slice(0,10)};
+    A.create(o).then(function(){if(A.cancelApp&&TW.myApp)A.cancelApp().catch(function(){});toast('🏡 '+name+'을(를) 만들었어요. 이제 이장이에요!');return twLoad()},function(e){if(/duplicate|unique|23505/i.test(String(e&&(e.message||e.code)))&&++tries<4)return go1();btn.disabled=false;btn.textContent='만들기';TWUI.err='지금은 마을을 만들 수 없어요. 잠시 뒤 다시 해 주세요.';renderVillage()})})()}
+function twApply(t,msg,btn){if(twNeedName())return;var A=window.najasikTown;btn.disabled=true;btn.textContent='보내는 중…';
+  var d={name:String(S.name).slice(0,10),lv:info(S.xp).lv,msg:String(msg||'').trim().slice(0,40),g:S.gender==='f'?'f':'m',hair:S.hair,outfit:S.outfit,tname:t.name};
+  A.apply(t.code,d).then(function(){toast('📮 '+t.name+'에 가입 신청서를 보냈어요');TWUI.applyFor='';TWUI.msg='';return twLoad()},function(e){var m=String(e&&e.message||'');btn.disabled=false;btn.textContent='신청서 보내기';toast(/town_full/.test(m)?'정원이 가득 찬 마을이에요':/already_member/.test(m)?'이미 마을 주민이에요':/no_town/.test(m)?'마을을 찾지 못했어요':'지금은 신청할 수 없어요. 잠시 뒤 다시 해 주세요.')})}
+function twAccept(a,btn){var A=window.najasikTown;if(Object.keys(TW.roster||{}).length>=30){toast('정원 30명이 가득 찼어요');return}btn.disabled=true;A.accept(a.uid,TW.my).then(function(){toast((a.data&&a.data.name||'새 주민')+' 님을 받아들였어요');return twLoad()},function(){btn.disabled=false;toast('지금은 받을 수 없어요. 잠시 뒤 다시 해 주세요.')})}
+function twReject(a,btn){var A=window.najasikTown;btn.disabled=true;A.reject(a.uid).then(function(){toast('신청을 거절했어요');return twLoad()},function(){btn.disabled=false;toast('지금은 거절할 수 없어요')})}
+function twEl(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function twBtn(txt,cls,fn){var b=twEl('button',cls||'btn',txt);b.type='button';b.addEventListener('click',function(){fn(b)});return b}
+function twTownRow(t,box){var r=twEl('div','trow2');var hd=twEl('div','trh');hd.appendChild(twEl('b',null,t.name));hd.appendChild(twEl('span',null,'주민 '+(t.n|0)+'/30'));r.appendChild(hd);
+  r.appendChild(twEl('p','trm','이장 '+(t.mayor_name||'주민')+(t.public===false?' · 비공개 마을':'')));if(t.intro)r.appendChild(twEl('p','tri',t.intro));
+  var full=(t.n|0)>=30,pend=TW.myApp&&TW.myApp.town_id===t.id;
+  if(pend)r.appendChild(twEl('p','trok','✓ 신청서를 보냈어요'));
+  else if(TWUI.applyFor===t.code){var f=twEl('div','tapf');var inp=twEl('input','tin');inp.maxLength=40;inp.placeholder='이장에게 한마디 (선택) 예: 같이 습관 키워요!';inp.value=TWUI.msg;inp.addEventListener('input',function(){TWUI.msg=inp.value});f.appendChild(inp);
+    var bb=twEl('div','tbtns');bb.appendChild(twBtn('신청서 보내기','btn',function(b){twApply(t,inp.value,b)}));bb.appendChild(twBtn('취소','btn ghost',function(){TWUI.applyFor='';renderVillage()}));f.appendChild(bb);r.appendChild(f);setTimeout(function(){try{inp.focus()}catch(e){}},0)}
+  else{var b=twBtn(full?'정원이 찼어요':TW.myApp?'다른 곳에 신청 중':'가입 신청','btn ghost tap2',function(){TWUI.applyFor=t.code;TWUI.msg='';renderVillage()});b.disabled=full||!!TW.myApp;r.appendChild(b)}
+  box.appendChild(r)}
+function renderTownLobby(box){var A=window.najasikTown;
+  var intro=twEl('div','tlobh');intro.appendChild(twEl('b',null,'아직 살고 있는 마을이 없어요'));intro.appendChild(twEl('p',null,'친구들과 새 마을을 만들거나, 마음에 드는 마을에 가입 신청서를 내 보세요.'));box.appendChild(intro);
+  if(TW.myApp){var pc=twEl('div','tcard tpend');pc.appendChild(twEl('b',null,'📮 가입 신청 중'));var d=TW.myApp.data||{};pc.appendChild(twEl('p',null,(d.tname?'「'+d.tname+'」':'마을')+' 이장이 받아 주면 바로 들어가요.'));pc.appendChild(twBtn('신청 취소','btn ghost',function(b){b.disabled=true;A.cancelApp().then(function(){toast('신청을 취소했어요');return twLoad()},function(){b.disabled=false})}));box.appendChild(pc)}
+  var mk=twEl('div','tcard');mk.appendChild(twEl('h3',null,'🏡 새 마을 만들기'));mk.appendChild(twEl('p',null,'만든 사람이 이장이 돼요. 이장은 가입 신청을 받아 주민을 모아요.'));
+  if(!TWUI.mk){var mb=twBtn('마을 만들기','btn',function(){TWUI.mk=true;TWUI.err='';renderVillage()});mb.disabled=!!TW.myApp;mk.appendChild(mb);if(TW.myApp)mk.appendChild(twEl('p','tsm','신청을 취소하면 만들 수 있어요'))}
+  else{var f=twEl('div','tform');var l1=twEl('label','tl','마을 이름');var n=twEl('input','tin');n.maxLength=12;n.placeholder='2~12글자 예: 새벽 습관 마을';l1.appendChild(n);f.appendChild(l1);
+    var l2=twEl('label','tl','한 줄 소개 (선택)');var it=twEl('input','tin');it.maxLength=40;it.placeholder='예: 아침마다 같이 일어나요';l2.appendChild(it);f.appendChild(l2);
+    var l3=twEl('label','tsw');var sp=twEl('span',null,'마을 목록에 공개하기');var sm=twEl('small',null,'끄면 초대 코드를 받은 사람만 찾을 수 있어요');sp.appendChild(sm);l3.appendChild(sp);var cb=twEl('input','wksw');cb.type='checkbox';cb.checked=true;l3.appendChild(cb);f.appendChild(l3);
+    if(TWUI.err)f.appendChild(twEl('p','terr',TWUI.err));
+    var bb=twEl('div','tbtns');bb.appendChild(twBtn('만들기','btn',function(b){twCreate(n.value,it.value,cb.checked,b)}));bb.appendChild(twBtn('취소','btn ghost',function(){TWUI.mk=false;TWUI.err='';renderVillage()}));f.appendChild(bb);mk.appendChild(f);setTimeout(function(){try{n.focus()}catch(e){}},0)}
+  box.appendChild(mk);
+  var fd=twEl('div','tcard');fd.appendChild(twEl('h3',null,'🔍 마을 찾기'));var cr=twEl('div','tcode');var ci=twEl('input','tin');ci.maxLength=6;ci.placeholder='초대 코드 6자리';ci.autocapitalize='characters';
+  var cbt=twBtn('찾기','btn ghost',function(b){var c=ci.value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){toast('초대 코드 6자리를 넣어 주세요');return}b.disabled=true;A.find(c).then(function(t){b.disabled=false;TW.found=t||'none';renderVillage()},function(){b.disabled=false;toast('지금은 찾을 수 없어요')})});
+  ci.addEventListener('keydown',function(e){if(e.key==='Enter')cbt.click()});cr.appendChild(ci);cr.appendChild(cbt);fd.appendChild(cr);
+  if(TW.found){if(TW.found==='none')fd.appendChild(twEl('p','terr','그 코드의 마을이 없어요. 다시 확인해 주세요.'));else{var fw=twEl('div','tlist');twTownRow(TW.found,fw);fd.appendChild(fw)}}
+  fd.appendChild(twEl('p','tsub','공개된 마을'));var ls=twEl('div','tlist');
+  if(TW.list===null){ls.appendChild(twEl('p','tsm','불러오는 중이에요…'));A.list().then(function(l){TW.list=Array.isArray(l)?l:[];renderVillage()},function(){TW.list=[];renderVillage()})}
+  else if(!TW.list.length)ls.appendChild(twEl('p','tsm','아직 공개된 마을이 없어요. 첫 마을을 만들어 보세요!'));
+  else TW.list.forEach(function(t){twTownRow(t,ls)});
+  fd.appendChild(ls);box.appendChild(fd)}
+function renderTownHead(box){var t=TW.town;if(!t)return;var A=window.najasikTown,mayor=twMayor(),n=Object.keys(TW.roster||{}).length;
+  var hd=twEl('div','thead');var l=twEl('div','thl');var nm=twEl('b','tname',t.name);l.appendChild(nm);l.appendChild(twEl('span','tmeta','이장 '+(t.mayor_name||'주민')+' · 주민 '+n+'/30'));if(t.intro)l.appendChild(twEl('p','tintro',t.intro));hd.appendChild(l);
+  if(mayor)hd.appendChild(twEl('i','tbadge','👑 이장'));box.appendChild(hd);
+  var cr=twEl('div','tinv');cr.appendChild(twEl('span',null,'초대 코드'));cr.appendChild(twEl('b',null,t.code));cr.appendChild(twBtn('복사','hbtn',function(){var tx='나자식키우기 「'+t.name+'」 초대 코드: '+t.code+'\nhttps://najasik.vercel.app';try{navigator.clipboard.writeText(tx).then(function(){toast('초대 코드를 복사했어요')},function(){toast('복사가 막혀 있어요')})}catch(e){toast('복사가 막혀 있어요')}}));box.appendChild(cr);
+  if(!mayor)return;
+  var ap=twEl('div','tcard tapps');ap.appendChild(twEl('h3',null,'📝 가입 신청 '+TW.apps.length+'건'));
+  if(!TW.apps.length)ap.appendChild(twEl('p','tsm','새 신청서가 오면 여기와 우편함에 보여요.'));
+  TW.apps.forEach(function(a){var d=a.data||{},r=twEl('div','tarow');var tx=twEl('div','tat');tx.appendChild(twEl('b',null,(d.name||'주민')+' · Lv.'+(d.lv|0)));if(d.msg)tx.appendChild(twEl('p',null,'“'+d.msg+'”'));var dt=new Date(a.created_at);if(isFinite(dt))tx.appendChild(twEl('small',null,(dt.getMonth()+1)+'/'+dt.getDate()+' 신청'));r.appendChild(tx);
+    var bb=twEl('div','tabt');bb.appendChild(twBtn('받기','btn',function(b){twAccept(a,b)}));bb.appendChild(twBtn('거절','btn ghost',function(b){twReject(a,b)}));r.appendChild(bb);ap.appendChild(r)});
+  box.appendChild(ap);
+  var ad=twEl('details','tcard tadm');ad.appendChild(twEl('summary',null,'⚙️ 마을 관리'));
+  var f=twEl('div','tform');var l1=twEl('label','tl','마을 이름');var ni=twEl('input','tin');ni.maxLength=12;ni.value=t.name;l1.appendChild(ni);f.appendChild(l1);
+  var l2=twEl('label','tl','한 줄 소개');var ii=twEl('input','tin');ii.maxLength=40;ii.value=t.intro||'';l2.appendChild(ii);f.appendChild(l2);
+  var l3=twEl('label','tsw');var sp=twEl('span',null,'마을 목록에 공개하기');sp.appendChild(twEl('small',null,'끄면 초대 코드로만 찾을 수 있어요'));l3.appendChild(sp);var cb=twEl('input','wksw');cb.type='checkbox';cb.checked=!!t.public;l3.appendChild(cb);f.appendChild(l3);
+  f.appendChild(twBtn('저장','btn',function(b){var nn=ni.value.trim();if(nn.length<2||nn.length>12){toast('마을 이름은 2~12글자예요');return}b.disabled=true;A.update(t.id,{name:nn,intro:ii.value.trim().slice(0,40),public:cb.checked}).then(function(){toast('마을 정보를 바꿨어요');return twLoad()},function(){toast('지금은 바꿀 수 없어요')}).then(function(){b.disabled=false})}));
+  var others=members.filter(function(m){return m.id!==UID&&TW.roster&&TW.roster[m.id]});
+  if(others.length){var l4=twEl('label','tl','이장 넘기기');var sel=twEl('select','tin');others.forEach(function(m){var o=document.createElement('option');o.value=m.id;o.textContent=m.name||'주민';sel.appendChild(o)});l4.appendChild(sel);f.appendChild(l4);
+    f.appendChild(twBtn('이장 넘기기','btn ghost',function(b){var id=sel.value,m=others.filter(function(x){return x.id===id})[0];if(!m)return;if(!b.dataset.c){b.dataset.c='1';b.textContent=(m.name||'주민')+' 님에게 넘길까요? 한 번 더';setTimeout(function(){b.dataset.c='';b.textContent='이장 넘기기'},3000);return}
+      b.disabled=true;A.update(t.id,{mayor:id,mayor_name:String(m.name||'주민').slice(0,10)}).then(function(){toast((m.name||'주민')+' 님이 새 이장이 됐어요');return twLoad()},function(){b.disabled=false;toast('지금은 넘길 수 없어요')})}))}
+  ad.appendChild(f);box.appendChild(ad)}
+function twMailApps(){if(!TW.on||!twMayor())return[];var seen=+S.twAppSeen||0;return TW.apps.filter(function(a){return Date.parse(a.created_at)>seen})}
 
 /* ---------- 마을 정리: 잠든 주민(14일) · 이장이 내보낸 주민 ---------- */
 var ALLM=[],BANS={},ADMINS={},SLEEP=[],SLEEP_D=14;
-function isAdmin(){return!!(UID&&ADMINS[UID])}
+function isAdmin(){return!!(UID&&(ADMINS[UID]||twMayor()))}
+function twMayor(){return!!(TW.on&&TW.town&&UID&&TW.town.mayor===UID)}
 function lastAct(m){var k=typeof m.lastQ==='string'&&m.lastQ?m.lastQ:'';if(!k&&typeof m.vJoin==='string'&&m.vJoin)k=m.vJoin;if(!k&&typeof m.date==='string')k=m.date;var t=k?parseKey(k).getTime():(+m.updated||0);if(typeof m.vJoin==='string'&&m.vJoin&&!m.lastQ)t=Math.max(t,parseKey(m.vJoin).getTime());return t}
 function asleep(m){var t=lastAct(m);return!t||(parseKey(today()).getTime()-t)/864e5>SLEEP_D}
-function vgFilter(){members=ALLM.filter(function(m){return!BANS[m.id]&&(m.id===UID||!asleep(m))});SLEEP=ALLM.filter(function(m){return!BANS[m.id]&&m.id!==UID&&asleep(m)});
-  var mine=ALLM.some(function(m){return m.id===UID});joined=mine&&!BANS[UID];
+function vgFilter(){var AL=TW.on?ALLM.filter(function(m){return!!(TW.my&&TW.roster&&TW.roster[m.id])}):ALLM;members=AL.filter(function(m){return!BANS[m.id]&&(m.id===UID||!asleep(m))});SLEEP=AL.filter(function(m){return!BANS[m.id]&&m.id!==UID&&asleep(m)});
+  var mine=AL.some(function(m){return m.id===UID});joined=mine&&!BANS[UID];
   if(BANS[UID]&&mine&&DB){DB.doc('village/'+UID).delete().catch(function(){})}}
 function daysAgo(m){var t=lastAct(m);return t?Math.round((parseKey(today()).getTime()-t)/864e5):null}
 function kickAsk(m,onYes){var M=document.getElementById('vkM');document.getElementById('vkT').textContent=(m.name||'주민')+' 님을 마을에서 내보낼까요?';var d=daysAgo(m);document.getElementById('vkD').textContent=(d==null?'':(m.lastQ?'마지막 퀘스트 ':'마지막 접속 ')+(d<=0?'오늘':d+'일 전')+' · ')+'내보내면 마을 목록과 공동 목표에서 빠지고, 이장이 다시 받아주기 전까지 들어올 수 없어요. 그 주민의 기록은 지워지지 않아요.';
   var y=document.getElementById('vkYes');y.onclick=function(){M.hidden=true;onYes()};M.hidden=false;document.getElementById('vkNo').focus()}
-function kickMember(m){if(!isAdmin())return;var nm=String(m.name||'주민').slice(0,10);DB.doc('village_ban/'+m.id).set({name:nm,by:UID,at:Date.now()}).then(function(){BANS[m.id]={name:nm,at:Date.now()};return DB.doc('village/'+m.id).delete().catch(function(){})}).then(function(){vgFilter();toast(nm+' 님을 마을에서 내보냈어요');renderVillage()},function(){toast('지금은 내보낼 수 없어요. 이장 설정을 확인해 주세요')})}
+function kickMember(m){if(!isAdmin())return;if(TW.on&&twMayor()&&window.najasikTown){var nm0=String(m.name||'주민').slice(0,10);najasikTown.kick(m.id).then(function(){if(TW.roster)delete TW.roster[m.id];vgFilter();toast(nm0+' 님을 마을에서 내보냈어요');renderVillage()},function(){toast('지금은 내보낼 수 없어요. 잠시 뒤 다시 해 주세요.')});return}var nm=String(m.name||'주민').slice(0,10);DB.doc('village_ban/'+m.id).set({name:nm,by:UID,at:Date.now()}).then(function(){BANS[m.id]={name:nm,at:Date.now()};return DB.doc('village/'+m.id).delete().catch(function(){})}).then(function(){vgFilter();toast(nm+' 님을 마을에서 내보냈어요');renderVillage()},function(){toast('지금은 내보낼 수 없어요. 이장 설정을 확인해 주세요')})}
 function unban(id){if(!isAdmin())return;var nm=(BANS[id]&&BANS[id].name)||'주민';DB.doc('village_ban/'+id).delete().then(function(){delete BANS[id];vgFilter();toast(nm+' 님이 다시 들어올 수 있어요');renderVillage()},function(){toast('지금은 바꿀 수 없어요. 잠시 뒤 다시 해 주세요')})}
 function renderVgAdmin(box,list){
   if(SLEEP.length){var sl=document.createElement('details');sl.className='vsleep';var sm=document.createElement('summary');sm.textContent='쉬고 있는 주민 '+SLEEP.length+'명';sl.appendChild(sm);var sp=document.createElement('p');sp.textContent=SLEEP_D+'일 넘게 퀘스트를 하지 않은 주민은 마을 목록과 공동 목표에서 잠시 빠져요. 다시 퀘스트를 하면 저절로 돌아와요.';sl.appendChild(sp);
     SLEEP.slice().sort(function(a,b){return lastAct(a)-lastAct(b)}).forEach(function(m){var r=document.createElement('div');r.className='vrow';var b=document.createElement('b');b.textContent=m.name||'주민';r.appendChild(b);var d=daysAgo(m),e=document.createElement('span');e.textContent='Lv.'+(m.lv|0)+' · '+(d==null?'기록 없음':d+'일째 쉬는 중');r.appendChild(e);
       if(isAdmin()){var k=document.createElement('button');k.type='button';k.className='vkick';k.textContent='내보내기';k.addEventListener('click',function(){kickAsk(m,function(){kickMember(m)})});r.appendChild(k)}sl.appendChild(r)});box.appendChild(sl)}
-  var bl=Object.keys(BANS);if(isAdmin()&&bl.length){var bx=document.createElement('details');bx.className='vsleep vban';var bs=document.createElement('summary');bs.textContent='내보낸 주민 '+bl.length+'명';bx.appendChild(bs);
+  var bl=Object.keys(BANS);if(UID&&ADMINS[UID]&&bl.length){var bx=document.createElement('details');bx.className='vsleep vban';var bs=document.createElement('summary');bs.textContent='내보낸 주민 '+bl.length+'명';bx.appendChild(bs);
     bl.forEach(function(id){var r=document.createElement('div');r.className='vrow';var b=document.createElement('b');b.textContent=BANS[id].name||'주민';r.appendChild(b);var e=document.createElement('span');var at=+BANS[id].at;e.textContent=at?(new Date(at).getMonth()+1)+'/'+new Date(at).getDate()+' 내보냄':'';r.appendChild(e);var u=document.createElement('button');u.type='button';u.className='vkick un';u.textContent='다시 받아주기';u.addEventListener('click',function(){unban(id)});r.appendChild(u);bx.appendChild(r)});box.appendChild(bx)}}
 document.getElementById('vkNo').addEventListener('click',function(){document.getElementById('vkM').hidden=true});document.getElementById('vkM').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
 function renderVillage(){try{renderMailPop()}catch(e){}renderVillage0();updateTiles()}
@@ -7047,10 +7210,13 @@ var vShowN=30;function renderVillage0(){
   var dEl=openCheer&&document.getElementById('cheer-'+openCheer),draft=dEl?dEl.value:'',dFoc=dEl&&document.activeElement===dEl;
   var inbox=document.getElementById('inbox');inbox.hidden=true;inbox.innerHTML='';
   grid.innerHTML='';act.innerHTML='';sum.textContent='';
-  document.getElementById('vgoal').hidden=true;document.getElementById('plaza').hidden=true;var VH=document.getElementById('vhub'),VS=document.getElementById('vsec'),VP=document.getElementById('vpriv');VH.hidden=true;VS.hidden=true;VP.hidden=true;note.hidden=false;
+  document.getElementById('vgoal').hidden=true;document.getElementById('plaza').hidden=true;var VH=document.getElementById('vhub'),VS=document.getElementById('vsec'),VP=document.getElementById('vpriv');VH.hidden=true;VS.hidden=true;VP.hidden=true;note.hidden=false;document.getElementById('vtown').hidden=true;
   if(vState==='off'){note.textContent='마을은 카카오로 로그인해야 보여요. 맨 아래 [카카오 로그인]을 눌러 주세요. 혼자 쓰는 기능은 지금처럼 그대로 쓸 수 있어요.';return}
   if(vState==='loading'){note.textContent='마을을 불러오는 중이에요.';return}
   if(vState==='slow'){note.textContent='마을에 아직 연결되지 않았어요. 연결되면 자동으로 보여요.';return}
+  var VT=document.getElementById('vtown');VT.innerHTML='';VT.hidden=true;document.getElementById('vTitle').textContent=TW.on&&TW.town?TW.town.name:TW.on?'마을 찾기':'성장 마을';
+  if(TW.on&&!TW.my){note.hidden=true;VT.hidden=false;VT.className='vtown lobby';renderTownLobby(VT);return}
+  if(TW.on&&TW.my){VT.hidden=false;VT.className='vtown';renderTownHead(VT)}
   VH.hidden=false;VS.hidden=false;var vg=document.getElementById('vgoal');vg.innerHTML='';vg.hidden=false;var V=vgState(),pct=Math.min(100,Math.round(V.sum/V.target*100)),won=V.sum>=V.target;vg.className='vgoal'+(won?' win':'');
   if(won&&joined&&!S.vgWon[V.wk]){S.vgWon[V.wk]=1;save()}renderPlaza();
   var gh=document.createElement('div');gh.className='gh';var gb=document.createElement('b');gb.textContent='이번 주 공동 목표';var gs=document.createElement('span');gs.textContent=V.sum+' / '+V.target+'개';gh.appendChild(gb);gh.appendChild(gs);vg.appendChild(gh);
@@ -7099,7 +7265,7 @@ var vShowN=30;function renderVillage0(){
   renderVgAdmin(grid,list);
   if(canWrite&&!BANS[UID]){var btn=document.createElement('button');btn.type='button';btn.className=joined?'vleave':'btn';btn.textContent=joined?'마을에서 나가기':'마을에 내 집 짓기';btn.addEventListener('click',function(){joined?leaveVillage(btn):joinVillage()});act.appendChild(btn)}
   var cp=document.createElement('button');cp.type='button';cp.className='btn ghost';cp.textContent='오늘 마을 소식 복사';cp.addEventListener('click',function(){
-    var lines=['[나자식키우기 성장 마을 · '+(new Date().getMonth()+1)+'/'+new Date().getDate()+']'];list.forEach(function(m){var td=m.date===tk&&m.total;lines.push((td&&m.done>=m.total?'★ ':'· ')+(m.name||'주민')+' Lv.'+(m.lv|0)+' — '+(td?'오늘 '+m.done+'/'+m.total:'아직')+', 연속 '+(m.streak|0)+'일'+(m.chal===tk?', 도전 성공':''))});var V2=vgState();lines.splice(1,0,'오늘의 도전: '+chalOf(tk),'이번 주 공동 목표: '+V2.sum+'/'+V2.target);
+    var lines=['[나자식키우기 '+(TW.on&&TW.town?TW.town.name:'성장 마을')+' · '+(new Date().getMonth()+1)+'/'+new Date().getDate()+']'];list.forEach(function(m){var td=m.date===tk&&m.total;lines.push((td&&m.done>=m.total?'★ ':'· ')+(m.name||'주민')+' Lv.'+(m.lv|0)+' — '+(td?'오늘 '+m.done+'/'+m.total:'아직')+', 연속 '+(m.streak|0)+'일'+(m.chal===tk?', 도전 성공':''))});var V2=vgState();lines.splice(1,0,'오늘의 도전: '+chalOf(tk),'이번 주 공동 목표: '+V2.sum+'/'+V2.target);
     var tx=lines.join('\n');try{navigator.clipboard.writeText(tx).then(function(){toast('복사했어요. 습관방에 붙여넣어 보세요')},function(){toast('복사가 막혀 있어요')})}catch(e){toast('복사가 막혀 있어요')}});
   if(list.length)act.insertBefore(cp,act.firstChild)}
 function renderMailPop(){var b=document.getElementById('mailPop');if(!b)return;var n=mailUnread(),r=achReady().length;b.hidden=!(n||r);b.textContent=n&&r?'📮 편지 '+n+'통 · 🎁 보상':r?'🎁 업적 보상 도착':'📮 편지 '+n+'통';b.setAttribute('aria-label',(n?'새 편지 '+n+'통':'')+(n&&r?', ':'')+(r?'받을 업적 보상 '+r+'개':'')+' — 우편함 열기')}
@@ -7109,6 +7275,7 @@ function openMail(){var L=document.getElementById('mailList');L.innerHTML='';var
     var ul=document.createElement('ul');[['이행률',M.rate==null?'-':M.rate+'%'],['전부 해낸 날',M.all+'일'],['최장 연속',M.best+'일'],['집중',Math.floor(M.work/60)+'시간 '+(M.work%60)+'분']].concat(M.top.length?[['가장 꾸준한 습관',M.top[0][0]+' ('+M.top[0][1]+'일)']]:[]).forEach(function(r){var li=document.createElement('li');var k=document.createElement('span');k.textContent=r[0]+' ';var v=document.createElement('b');v.textContent=r[1];li.appendChild(k);li.appendChild(v);ul.appendChild(li)});d.appendChild(ul);
     var go=document.createElement('button');go.type='button';go.className='btn';go.textContent='리포트 카드 보러 가기';go.addEventListener('click',function(){S.repDone=RY;save();repGo=RY;closeMail();location.hash='#report'});d.appendChild(go);
     var tm=document.createElement('em');tm.textContent=(+RY.split('-')[1])+'월 한 달 동안 정말 수고했어요';d.appendChild(tm);var n0=new Date();d.dataset.t=new Date(n0.getFullYear(),n0.getMonth(),1).getTime();L.appendChild(d);S.repMailSeen=RY}
+  if(TW.on&&twMayor()&&TW.apps.length){var nw=twMailApps().length,d=document.createElement('div');d.className='mev'+(nw?' new':'');var hd=document.createElement('b');hd.textContent='📝 가입 신청이 왔어요';var ti=document.createElement('p');ti.className='mevt';ti.textContent=TW.apps.slice(0,3).map(function(a){return(a.data&&a.data.name)||'주민'}).join(', ')+(TW.apps.length>3?' 외 '+(TW.apps.length-3)+'명':'')+' 님이 '+(TW.town?TW.town.name:'마을')+'에 들어오고 싶어 해요';var go=document.createElement('button');go.type='button';go.className='mevgo';go.textContent='마을에서 받아 주기 ›';go.addEventListener('click',function(){closeMail();location.hash='#village'});d.appendChild(hd);d.appendChild(ti);d.appendChild(go);d.dataset.t=Date.parse(TW.apps[0].created_at)||Date.now();L.appendChild(d);S.twAppSeen=TW.apps.reduce(function(m,a){return Math.max(m,Date.parse(a.created_at)||0)},+S.twAppSeen||0)}
   var LM=lvMailVis();if(LM){var d=document.createElement('div');d.className='mletter mlove'+(LM.seen?'':' new');var nm=document.createElement('b');nm.textContent=(LM.k==='bye'?'💌 ':'💭 ')+LM.name;var ms=document.createElement('p');
     ms.textContent=LM.k==='bye'?'그동안 고마웠어. 요즘 너무 멀게 느껴져서… 우리 잠시 각자의 시간을 갖자. 네가 다시 힘을 내는 날을 응원할게.':'요즘 많이 바빠? 얼굴 보기가 너무 힘드네… 오늘 하루만이라도 같이 힘내 보자.';
     var tm=document.createElement('em');tm.textContent=LM.k==='bye'?'애정도가 0이 되어 헤어졌어요 · 선물한 옷은 옷장에 남아 있어요':'애정도가 '+(S.partner.love|0)+'예요. 0이 되면 '+josa(LM.name,'가','이')+' 떠나요 · 퀘스트를 끝내거나 꽃다발·데이트로 마음을 채워 주세요';
@@ -7172,7 +7339,7 @@ function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf
 function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
 function resumeSync(){if(!DB||!UID||!REMOTE_OK||!S)return;var lu=+S.updated||0,lx0=+S.xp||0;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s;if(!rem||!rem.routines)return;var rx=+rem.xp||0,lx=+S.xp||0;
   if(lx===lx0&&(rx>lx||(rx===lx&&(+rem.updated||0)>lu+2000))){bakLocal('resume');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}},function(){})}
-var APPV='20270102-0400',NEWV='';
+var APPV='20270102-0422',NEWV='';
 function verCheck(auto){if(TRIAL||APPV.indexOf('__')===0||!/^https?:$/.test(location.protocol))return;try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===APPV)return;NEWV=j.v;
   var busy=(S&&workState()==='working')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');var tried='';try{tried=sessionStorage.getItem('najasik_rl')||''}catch(e){}if(auto&&!busy&&tried!==j.v){try{sessionStorage.setItem('najasik_rl',j.v)}catch(e){}try{save()}catch(e){}setTimeout(function(){location.reload()},60)}else showNewV()},function(){})}catch(e){}}
 function showNewV(){if(document.getElementById('newV'))return;var b=document.createElement('button');b.type='button';b.id='newV';b.className='newv';b.innerHTML='새 버전이 나왔어요 · <b>눌러서 업데이트</b>';b.addEventListener('click',function(){try{save()}catch(e){}location.reload()});document.body.appendChild(b)}
@@ -7194,13 +7361,14 @@ function startVillage(){
         if(takeRem){bakLocal('server');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();if(S.setDone){document.getElementById('setF').hidden=true;showAtt()}}
         REMOTE_OK=true;scheduleSync()},function(){setTimeout(startVillageRetry,15000)});
       var timer=setTimeout(function(){if(vState==='loading'){vState='slow';renderVillage()}},10000);
+      twLoad().then(function(){
       DB.collection('cheers').onSnapshot(function(snap){cheerDocs=snap.docs.map(function(d){var o=d.data()||{};return{id:d.id,name:typeof o.name==='string'?o.name:'',list:o.list}});notifyCheers();if(vState==='on')renderVillage()},function(){});
       try{DB.collection('village_ban').onSnapshot(function(snap){BANS={};snap.docs.forEach(function(d){BANS[d.id]=d.data()||{}});vgFilter();if(vState==='on')renderVillage()},function(){})}catch(e){}
       try{DB.collection('village_admin').onSnapshot(function(snap){ADMINS={};snap.docs.forEach(function(d){ADMINS[d.id]=1});if(vState==='on')renderVillage()},function(){})}catch(e){}
       DB.collection('village').onSnapshot(function(snap){
         ALLM=snap.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o});vgFilter();
-        if(!snap.metadata.fromCache){clearTimeout(timer)}vState='on';renderVillage()},
-        function(){clearTimeout(timer);vState='off';renderVillage()})})}).catch(function(){vState='off';renderVillage()})}
+        if(!snap.metadata.fromCache){clearTimeout(timer);twAutoJoin()}vState='on';renderVillage()},
+        function(){clearTimeout(timer);vState='off';renderVillage()})})})}).catch(function(){vState='off';renderVillage()})}
 
 /* ---------- level rewards ---------- */
 function rwList(items){return items.map(function(x){return '<div'+(x.real?' class="real"':'')+'>'+esc(x.t)+'</div>'}).join('')}
@@ -7530,7 +7698,7 @@ var MENU_ICONS={
 document.querySelectorAll('canvas[data-icon]').forEach(function(cv){var ic=MENU_ICONS[cv.dataset.icon];cv.width=ic.m[0].length;cv.height=ic.m.length;cv.style.width=(ic.m[0].length*3)+'px';drawMap(cv.getContext('2d'),ic.m,ic.p,0,0)});
 var VIEWS=['work','love','village','record','reward','shop','lotto','badge','play','report'];
 var routedOnce=false;
-var rtLastH='',rtLastV='';function route(){var h=(location.hash||'').replace('#','');if(VIEWS.indexOf(h)<0)h='home';if(S&&workState()==='working'&&h!=='work'){if(routedOnce)toast('지금은 집중 시간이에요. 끝나면 다른 화면으로 갈 수 있어요');try{history.replaceState(null,'','#work')}catch(e){}h='work'}routedOnce=true;if(h==='work'&&rtLastH!=='work'){FOLD.jobs=false;FOLD.jobsOpen=false}rtLastH=h;if(S&&obLocked(h)){toast(josa(OB_NAME[h],'는','은')+' '+OB_UNLOCK[h]+'일차에 열려요');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h='home'}if(h==='village'&&S){S.cnt.visitV=1;save()}if(h==='village'&&rtLastV!=='village')vShowN=30;rtLastV=h;if(h==='badge')renderBadge();if(h==='report'){repYM=repGo||null;repGo=null;renderReport()}if(h==='play')openPlay();
+var rtLastH='',rtLastV='';function route(){var h=(location.hash||'').replace('#','');if(VIEWS.indexOf(h)<0)h='home';if(S&&workState()==='working'&&h!=='work'){if(routedOnce)toast('지금은 집중 시간이에요. 끝나면 다른 화면으로 갈 수 있어요');try{history.replaceState(null,'','#work')}catch(e){}h='work'}routedOnce=true;if(h==='work'&&rtLastH!=='work'){FOLD.jobs=false;FOLD.jobsOpen=false}rtLastH=h;if(S&&obLocked(h)){toast(josa(OB_NAME[h],'는','은')+' '+OB_UNLOCK[h]+'일차에 열려요');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}h='home'}if(h==='village'&&S){S.cnt.visitV=1;save()}if(h==='village'&&rtLastV!=='village'){vShowN=30;TW.list=null;TW.found=null;if(TW.on)twLoad()}rtLastV=h;if(h==='badge')renderBadge();if(h==='report'){repYM=repGo||null;repGo=null;renderReport()}if(h==='play')openPlay();
   document.querySelectorAll('.view').forEach(function(v){v.hidden=v.id!=='v-'+h});
   window.scrollTo(0,0);if(h==='shop'&&SHOPDIRTY)renderShops();if(h==='village'){seenCheersNow()}if(h==='lotto')renderLotto();updateTiles()}
 window.addEventListener('hashchange',route);window.addEventListener('hashchange',function(){bgmUpdate()});
