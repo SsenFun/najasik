@@ -743,6 +743,66 @@ h3.sub.sp{margin-top:18px}
 .wksw{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:22px;margin:0;border:0;padding:0;background:#34345e;position:relative;cursor:pointer;box-shadow:inset 0 0 0 2px #0f1026}.wksw::after{content:'';position:absolute;top:4px;left:4px;width:14px;height:14px;background:#8a8eb0;transition:left .15s}.wksw:checked{background:#ffd84a}.wksw:checked::after{left:22px;background:#1b1d3a}
 .wksnd{display:flex;flex-direction:column;gap:8px;padding:2px 12px 12px}.wksh{display:flex;align-items:center;gap:8px;font-size:13px}.wksh input{flex:1;min-width:0;accent-color:#ffd84a;border:0;background:transparent;padding:0;margin:0;height:22px;box-shadow:none}.wksh input:disabled{opacity:.35}.wksc2{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.wks1{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;border:0;background:var(--edge);color:var(--ink);font:inherit;font-size:12px;cursor:pointer;box-shadow:inset 0 0 0 2px var(--panel-lo)}.wks1 span{font-size:14px}.wks1.on{background:#8fe3ff;color:#1b1d3a;font-weight:700;box-shadow:inset 0 -3px 0 #4aa8c8}.wksoff{grid-column:1/-1;font-size:11px;color:#ff9a7a}
 .wkrest{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--panel);box-shadow:inset 0 0 0 2px #5fd38d;text-align:left}.wkrest[hidden]{display:none}.wkri{font-size:28px;flex:none}.wkrest div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.wkrest b{font-size:14px}.wkrest small{font-size:12px;color:var(--mute)}.wkrest .btn{flex:none}.wkrest.done{box-shadow:inset 0 0 0 2px #3a6a4e}.wkrest.done b{color:#5fd38d}
+
+/* 잠자기 */
+.slpbox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:360px}
+.slpmoon{font-size:40px;line-height:1}
+.slpbox h2{margin:0}
+.slpd{margin:0;font-size:13px;line-height:1.7;color:var(--mute)}
+.slpd b{color:var(--ink)}
+.slprw{margin:0;font-size:12px;color:var(--gold);white-space:pre-line;line-height:1.6}
+.slptip{margin:0;font-size:11px;color:var(--mute)}
+#slpM.done .slpd,#slpM.done .slptip{display:none}
+#slpM.done .slprw{color:var(--ink);font-size:13px}
+.slprw.ok{font-size:14px;font-weight:700}
+.slprng{margin:0;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.slpdur{font-size:28px;color:var(--ink)}
+.slpbox .pcbacts{justify-content:center;width:100%;margin-top:6px}
+.slpwk{width:100%;background:var(--edge);padding:12px 12px 10px;margin-top:2px}
+.slpwk[hidden]{display:none}
+.slpwh{font-size:11px;color:var(--mute);text-align:left;margin-bottom:8px}
+.slpbars{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:96px}
+.slpb{flex:1;max-width:34px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.slpb span{font-size:10px;color:var(--mute)}
+.slpb i{display:block;width:100%;background:#4a4f88;flex:none}
+.slpb.ok i{background:#8fa8ff}
+.slpb small{font-size:10px;color:var(--mute)}
+
+/* 잠자기 창 정돈 */
+#slpM .slpbox,#slpR .slpbox{gap:12px;padding-top:22px;padding-bottom:20px}
+.slpsub2{margin:-4px 0 0;font-size:13px;color:var(--mute)}
+.slpsub2[hidden],.slpask[hidden],.slpdone[hidden]{display:none}
+.slpask{width:100%;display:flex;flex-direction:column;gap:10px}
+.slprules{list-style:none;margin:0;padding:12px 14px;background:var(--edge);display:flex;flex-direction:column;gap:8px;text-align:left}
+.slprules li{display:flex;align-items:center;gap:10px;font-size:12px;color:#c9c3b3;line-height:1.4}
+.slprules li span{flex:none;width:18px;text-align:center;font-size:14px}
+.slprwd{display:flex;flex-direction:column;align-items:center;gap:6px}
+.slprwd small{font-size:11px;color:var(--mute)}
+.slpchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.slpchips span{font-size:12px;font-weight:700;color:var(--gold);background:var(--edge);padding:5px 10px;box-shadow:inset 0 0 0 1px #4a4f88}
+.slpdone{display:flex;flex-direction:column;align-items:center;gap:4px}
+.slpdone b{font-size:26px;color:var(--ink)}
+.slpdone span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.slpdone small{margin-top:6px;font-size:12px;color:var(--gold)}
+#slpM .slpwk,#slpR .slpwk{padding:10px 12px 8px}
+#slpM .slpbars,#slpR .slpbars{height:auto;gap:8px}
+.slpbars{height:auto!important}
+#slpM .pcbacts{margin-top:2px}
+#slpScr{position:fixed;inset:0;z-index:9600;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#slpScr[hidden]{display:none}
+.slpin{display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform 2s,opacity .6s;opacity:.55}
+#slpScr.lit .slpin{opacity:1}
+#slpC{width:48px;height:64px;image-rendering:pixelated;filter:brightness(.45)}
+.slpz{font-size:14px;color:#4e5a86;letter-spacing:2px;margin-top:-6px;animation:slpz 3s ease-in-out infinite}
+.slpz span:nth-child(1){font-size:17px}.slpz span:nth-child(2){font-size:21px}
+@keyframes slpz{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+.slpt{font-size:40px;font-weight:700;color:#4e5a86;font-variant-numeric:tabular-nums;letter-spacing:2px}
+#slpScr p{margin:0;color:#5a5a7a;font-size:13px}
+#slpScr .slpsub{font-size:12px;color:#44445e}
+.slpup{margin-top:18px;font:inherit;font-size:13px;padding:10px 18px;border:0;background:#15152a;color:#8a8ab0;cursor:pointer;box-shadow:inset 0 0 0 2px #26264a;max-width:80vw}
+#slpScr.lit .slpup{color:#e0d8b0;box-shadow:inset 0 0 0 2px #5a5a8a}
+#slpScr small{color:#34344e;font-size:11px;margin-top:6px;text-align:center;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.slpz{animation:none}.slpin{transition:none}}
 #wkSleep{position:fixed;inset:0;z-index:9000;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer}#wkSleep[hidden]{display:none}.wksi{display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform 2s}#wkSc{width:48px;height:64px;image-rendering:pixelated;filter:brightness(.4)}.wkst{font-size:34px;font-weight:700;color:#4e5a86;font-variant-numeric:tabular-nums;letter-spacing:2px}#wkSleep p{margin:0;color:#5a5a7a;font-size:13px}#wkSleep .wksv{color:#4a5a70;font-size:12px}#wkSleep small{color:#34344e;font-size:11px;margin-top:12px}
 .wkgin,.wkref input{flex:none;width:100%;box-sizing:border-box;padding:10px;font:inherit;font-size:15px;background:#12112a;color:#fff;border:2px solid #3a3a6a;border-radius:0}.wkgin:focus,.wkref input:focus{outline:none;border-color:var(--gold)}.wkgin::placeholder,.wkref input::placeholder{font-size:13px;color:#6a6e98}.wkgin[hidden]{display:none}.wkgoal{margin:0;font-size:14px;color:var(--gold);text-align:center;word-break:keep-all}
 .wkref{display:flex;flex-direction:column;gap:8px;padding:14px;margin:0 0 18px;background:var(--edge);box-shadow:inset 0 0 0 2px #ffd84a}.wkref[hidden]{display:none}.wkref b{font-size:15px}.wkref p{margin:0;font-size:13px;color:var(--mute)}.wkref .wkrefa{color:#5fd38d;font-size:12px}.wkref .wkrefa.bad{color:#ff9a7a}.wkref .row{display:flex;gap:8px}.wkref .row .btn{flex:1}
@@ -1926,6 +1986,35 @@ body:not(.focus) #v-work .clock{margin-bottom:2px}
     <div id="fpCols" hidden></div>
     <p class="pcbprice" id="fpP"></p>
     <div class="pcbacts"><button class="btn ghost" type="button" id="fpNo">닫기</button><button class="btn" type="button" id="fpYes">사기</button></div>
+  </div>
+</div>
+<div class="modal" id="slpM" hidden>
+  <div class="frame mbox slpbox" role="dialog" aria-modal="true" aria-labelledby="slpT">
+    <div class="slpmoon" aria-hidden="true">🌙</div>
+    <h2 id="slpT">잠자리에 들까요?</h2>
+    <p class="slpsub2" id="slpSub2">폰을 내려놓고 화면을 켜 둔 채 자요</p>
+    <div class="slpask" id="slpAsk">
+      <ul class="slprules">
+        <li><span aria-hidden="true">🔌</span>충전기를 꽂아 두세요</li>
+        <li><span aria-hidden="true">🚪</span>화면을 벗어나면 그때 일어난 걸로 기록돼요</li>
+        <li><span aria-hidden="true">⏱️</span>2시간 미만은 기록 안 돼요 · 하루 한 번</li>
+      </ul>
+      <div class="slprwd"><small>5시간 넘게 자면</small><div class="slpchips"><span id="slpGoldC">💰 +0 G</span><span>⭐ +20</span><span>😊 +3</span></div></div>
+    </div>
+    <div class="slpdone" id="slpDoneB" hidden><b id="slpDoneDur"></b><span id="slpDoneRng"></span><small>다음 잠은 오후 2시부터 잘 수 있어요</small></div>
+    <div class="slpwk" id="slpWk"></div>
+    <div class="pcbacts"><button class="btn ghost" type="button" id="slpNo">아직이요</button><button class="btn" type="button" id="slpGo">잠자기 시작</button></div>
+  </div>
+</div>
+<div class="modal" id="slpR" hidden>
+  <div class="frame mbox slpbox" role="dialog" aria-modal="true" aria-labelledby="slpRT">
+    <div class="slpmoon" aria-hidden="true">☀️</div>
+    <h2 id="slpRT">좋은 아침이에요!</h2>
+    <p class="slprng" id="slpRng"></p>
+    <b class="slpdur" id="slpDur"></b>
+    <p class="slprw" id="slpRres"></p>
+    <div class="slpwk" id="slpRwk"></div>
+    <div class="pcbacts"><button class="btn" type="button" id="slpROk">좋아요</button></div>
   </div>
 </div>
 <div class="modal" id="vkM" hidden>
@@ -6657,7 +6746,7 @@ document.getElementById('chalBtn').addEventListener('click',function(){var tk=to
 var ATT=[20,30,40,50,60,80,0];
 function attPending(){return S.att.claimed!==today()}
 function attDay(){var tk=today();if(!S.att.last)return 1;var gap=Math.round((parseKey(tk)-parseKey(S.att.last))/864e5);return gap===1?(S.att.n%7)+1:gap===0?S.att.n:1}
-function showAtt(){if(!attPending())return;var n=attDay(),row=document.getElementById('attRow');row.innerHTML='';
+var attAfterSlp=false;function showAtt(){if(!attPending())return;if(S.slpRes||!document.getElementById('slpR').hidden){attAfterSlp=true;return}var n=attDay(),row=document.getElementById('attRow');row.innerHTML='';
   for(var i=1;i<=7;i++){var d=document.createElement('div');d.className=(i<n?'got':i===n?'now':'')+(i===7?' dia':'');var s=document.createElement('span');s.textContent=i+'일';var b=document.createElement('b');b.textContent=i===7?'다이아':Math.round(ATT[i-1]*(1+lifeB('pet')))+'G';d.appendChild(s);d.appendChild(b);row.appendChild(d)}
   document.getElementById('attSub').textContent=n===7?'7일째 출석이에요! 다이아 1개와 50 G를 받아요.':'연속 '+n+'일째 왔어요. 7일을 채우면 다이아를 받아요.';
   var ln=document.getElementById('attLine');if(S.partner){ln.hidden=false;ln.textContent=S.partner.name+': “'+loveLine()+'”'}else ln.hidden=true;
@@ -7423,7 +7512,7 @@ function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf
 function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
 function resumeSync(){if(!DB||!UID||!REMOTE_OK||!S)return;var lu=+S.updated||0,lx0=+S.xp||0;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s;if(!rem||!rem.routines)return;var rx=+rem.xp||0,lx=+S.xp||0;
   if(lx===lx0&&(rx>lx||(rx===lx&&(+rem.updated||0)>lu+2000))){bakLocal('resume');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}},function(){})}
-var APPV='20270102-0457',NEWV='';
+var APPV='20270102-0622',NEWV='';
 function verCheck(auto){if(TRIAL||APPV.indexOf('__')===0||!/^https?:$/.test(location.protocol))return;try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===APPV)return;NEWV=j.v;
   var busy=(S&&workState()==='working')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');var tried='';try{tried=sessionStorage.getItem('najasik_rl')||''}catch(e){}if(auto&&!busy&&tried!==j.v){try{sessionStorage.setItem('najasik_rl',j.v)}catch(e){}try{save()}catch(e){}setTimeout(function(){location.reload()},60)}else showNewV()},function(){})}catch(e){}}
 function showNewV(){if(document.getElementById('newV'))return;var b=document.createElement('button');b.type='button';b.id='newV';b.className='newv';b.innerHTML='새 버전이 나왔어요 · <b>눌러서 업데이트</b>';b.addEventListener('click',function(){try{save()}catch(e){}location.reload()});document.body.appendChild(b)}
@@ -7940,13 +8029,64 @@ document.getElementById('fpYes').addEventListener('click',function(){var k=FPK,c
   var raf=0;cv.addEventListener('pointermove',function(e){if(!dr||e.pointerId!==dr.id)return;e.preventDefault();var q=pt(e),p={k:FPK,dx:Math.round(dr.dx+q.x-dr.x),dy:Math.round(dr.dy+q.y-dr.y)};furnClamp(p,S.home|0);FPP.dx=p.dx;FPP.dy=p.dy;if(!raf)raf=requestAnimationFrame(function(){raf=0;fpDraw()})});
   function end(){dr=null}cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   document.getElementById('fpFl').addEventListener('click',function(){FPP.fl=FPP.fl?0:1;renderFPrev()})})();
+
+/* ---------- 히든: 잠자기 (집 안 침대를 누르면) ---------- */
+var SLP_MIN=5*60,SLP_MAX=12*60,SLP_XP=20,SLP_REC=120,SLP_CUT=14,SLP_HB='najasik_slp_hb',slpEl=null,slpWakeT=0,slpIv=0;
+function slpDay(t){var d=new Date(t-SLP_CUT*36e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}/* 오후 2시 전에 잠들면 전날 잠 */
+function slpDone(sd){return(S.slpLog||[]).filter(function(e){return(e.d||slpDay(e.st))===sd})[0]||null}
+function slpGold(){try{return wkPay(jobOf(S.job),120)}catch(e){return 0}}
+/* 침대처럼 보이는 그림: 침대 가구 전부 + 투룸 빌라 '열린 방문' 안 침대 + 오피스텔 다락 (기본 위치 기준 영역) */
+var BED_PART={v_door:[5,17,35,69],o_loft:[0,14,57,36]};
+function bedHit(x,y){if(place!=='in'&&place!=='hobby')return false;var L;
+  if(place==='hobby'){var SD=S.sdeco;L=SD&&SD.on?(SD.items||[]):[]}
+  else{var lv=S.home|0,D=S.deco,dz=D&&D.on&&(D.home|0)===lv;L=dz?(D.items||[]):FURN.filter(function(it){return it.h===lv&&it.cat!=='pc'&&!it.nd}).map(function(it){return{k:it.k,dx:0,dy:0}})}
+  return L.some(function(p){var it=FMAP[p.k];if(!it)return false;var dx=p.dx|0,dy=p.dy|0;
+    if(BED_PART[p.k]){var q=BED_PART[p.k];return x>=q[0]+dx&&x<=q[2]+dx&&y>=q[1]+dy&&y<=q[3]+dy}
+    if(it.cat!=='bed')return false;var b=furnBox(p.k);return x>=b.x0+dx-1&&x<=b.x1+dx+1&&y>=b.y0+dy-1&&y<=b.y1+dy+1})}
+function hm2(t){var d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function durHM(min){min=Math.max(0,Math.round(min));var h=Math.floor(min/60),m=min%60;return h?h+'시간'+(m?' '+m+'분':''):m+'분'}
+function slpWeek(box){box.innerHTML='';var L=(S.slpLog||[]).slice(-7);if(!L.length){box.hidden=true;return}box.hidden=false;var h=document.createElement('div');h.className='slpwh';h.textContent='최근 '+L.length+'번의 잠';box.appendChild(h);var row=document.createElement('div');row.className='slpbars';
+  L.forEach(function(e){var c=document.createElement('div');c.className='slpb'+(e.m>=SLP_MIN?' ok':'');var v=document.createElement('span');v.textContent=(Math.round(e.m/6)/10)+'h';var bar=document.createElement('i');bar.style.height=Math.round(Math.max(4,Math.min(52,e.m/600*52)))+'px';var d=document.createElement('small');var dk=String(e.d||slpDay(e.st)).split('-');d.textContent=(+dk[1])+'/'+(+dk[2]);c.appendChild(v);c.appendChild(bar);c.appendChild(d);row.appendChild(c)});box.appendChild(row)}
+function openSleepAsk(){if(workState()==='working'){toast('집중하는 중에는 잘 수 없어요');return}if(S.slp){slpShow();return}
+  var sd=slpDay(Date.now()),dn=slpDone(sd),M=document.getElementById('slpM');
+  document.getElementById('slpT').textContent=dn?'오늘 잠은 이미 잤어요':'잠자리에 들까요?';document.getElementById('slpSub2').hidden=!!dn;
+  document.getElementById('slpAsk').hidden=!!dn;document.getElementById('slpDoneB').hidden=!dn;
+  if(dn){document.getElementById('slpDoneDur').textContent=durHM(dn.m);document.getElementById('slpDoneRng').textContent=hm2(dn.st)+' → '+hm2(dn.en)}
+  else document.getElementById('slpGoldC').textContent='💰 +'+slpGold().toLocaleString()+' G';
+  document.getElementById('slpGo').hidden=!!dn;document.getElementById('slpNo').textContent=dn?'닫기':'아직이요';
+  slpWeek(document.getElementById('slpWk'));M.hidden=false;setTimeout(function(){(dn?document.getElementById('slpNo'):document.getElementById('slpGo')).focus()},0)}
+function slpStart(){document.getElementById('slpM').hidden=true;if(slpDone(slpDay(Date.now()))){toast('오늘 잠은 이미 잤어요');return}S.slp={st:Date.now()};if(!S.cnt.slp)S.cnt.slp=0;try{localStorage.setItem(SLP_HB,String(Date.now()))}catch(e){}save();requestWake();slpShow()}
+function slpShow(){if(!S.slp)return;if(!slpEl){slpEl=document.createElement('div');slpEl.id='slpScr';slpEl.innerHTML='<div class="slpin"><canvas id="slpC" width="24" height="32"></canvas><div class="slpz" aria-hidden="true">z<span>z</span><span>Z</span></div><div class="slpt" id="slpTm"></div><p id="slpHi"></p><p class="slpsub" id="slpSub"></p><button type="button" class="slpup" id="slpUp">☀️ 일어났어요</button><small id="slpTip">화면을 누르면 잠깐 밝아져요<br>화면을 벗어나면 그때 일어난 걸로 기록돼요</small></div>';
+    slpEl.addEventListener('click',function(e){if(e.target.id==='slpUp')return;slpWakeT=Date.now()+8000;slpTick()});document.body.appendChild(slpEl);
+    document.getElementById('slpUp').addEventListener('click',function(){var b=this,min=(Date.now()-S.slp.st)/60000;slpWakeT=Date.now()+8000;if(min<SLP_REC){if(!b.dataset.c){b.dataset.c='1';b.textContent='2시간이 안 돼서 기록되지 않아요 · 그만둘까요?';setTimeout(function(){b.dataset.c='';b.textContent='☀️ 일어났어요'},4000);slpTick();return}slpCancel(false);return}slpEnd()})}
+  slpEl.hidden=false;document.body.classList.add('slp-on');var cv=document.getElementById('slpC');if(cv.dataset.d!=='1'){cv.dataset.d='1';var c=cv.getContext('2d');c.clearRect(0,0,24,32);try{drawCharAcc(c,stageIdx(info(S.xp).lv),2,2,{look:{g:myG(),hair:S.hair,outfit:S.outfit,hat:S.hat},acc:{},mood:1})}catch(e){}}
+  document.getElementById('slpHi').textContent='잘 자요, '+(S.name&&S.name!=='나'?S.name:'오늘도 수고했어요');clearInterval(slpIv);slpIv=setInterval(slpTick,15000);if(!WL)requestWake();slpTick()}
+function slpTick(){if(!slpEl||slpEl.hidden||!S.slp)return;var now=Date.now(),min=(now-S.slp.st)/60000;if(!document.hidden){try{localStorage.setItem(SLP_HB,String(now))}catch(e){}}document.getElementById('slpTm').textContent=hm2(now);document.getElementById('slpSub').textContent=hm2(S.slp.st)+'에 잠들었어요 · '+durHM(min)+'째';
+  slpEl.classList.toggle('lit',now<slpWakeT);var mi=Math.floor(now/60000);slpEl.firstChild.style.transform='translate('+((mi*37)%41-20)+'px,'+((mi*53)%61-30)+'px)'}
+function slpCancel(away){S.slp=null;try{localStorage.removeItem(SLP_HB)}catch(e){}save();clearInterval(slpIv);if(workState()!=='working')releaseWake();if(slpEl)slpEl.hidden=true;document.body.classList.remove('slp-on');if(away)S.slpMsg='c';else toast('잠자기를 그만뒀어요 · 2시간이 안 돼서 기록하지 않았어요');save()}
+function slpEnd(enAt,quiet){if(!S.slp)return;var st=S.slp.st,en=enAt||Date.now(),min=Math.round((en-st)/60000),tk=slpDay(st),rw=false,msg;
+  if(!S.slpLog)S.slpLog=[];S.slpLog.push({st:st,en:en,m:min,d:tk});if(S.slpLog.length>60)S.slpLog=S.slpLog.slice(-60);S.cnt.slp=(S.cnt.slp|0)+1;
+  if(min>=SLP_MIN){if(S.slpRw!==tk){S.slpRw=tk;var sg=slpGold();S.gold+=sg;var bl0=info(S.xp).lv;S.xp+=SLP_XP;levelCheck(bl0);hapAdd(3,'푹 잤어요!');rw=true;msg='푹 잤어요!\n+'+sg.toLocaleString()+' G · 경험치 +'+SLP_XP+' · 행복도 +3'}else msg='푹 잤어요 · 오늘 잠 보상은 이미 받았어요'}
+  else msg='5시간 넘게 자면 골드·경험치·행복도를 받아요';
+  S.slp=null;try{localStorage.removeItem(SLP_HB)}catch(e){}clearInterval(slpIv);if(workState()!=='working')releaseWake();if(slpEl)slpEl.hidden=true;document.body.classList.remove('slp-on');
+  S.slpRes={st:st,en:en,m:min,msg:msg,rw:rw?1:0};save();if(quiet)return;slpResult()}
+function slpResult(){var R0=S.slpRes;if(!R0)return;S.slpRes=null;save();render();var st=R0.st,en=R0.en,min=R0.m,msg=R0.msg,rw=!!R0.rw;
+  document.getElementById('slpRT').textContent=min<SLP_MIN?'짧게 잤어요':new Date(en).getHours()<15?'좋은 아침이에요!':'잘 잤어요!';document.getElementById('slpRng').textContent=hm2(st)+' → '+hm2(en);document.getElementById('slpDur').textContent=durHM(min);var rr=document.getElementById('slpRres');rr.textContent=msg;rr.classList.toggle('ok',rw);slpWeek(document.getElementById('slpRwk'));document.getElementById('slpR').hidden=false}
+document.getElementById('slpNo').addEventListener('click',function(){document.getElementById('slpM').hidden=true});document.getElementById('slpGo').addEventListener('click',slpStart);document.getElementById('slpROk').addEventListener('click',function(){document.getElementById('slpR').hidden=true;if(attAfterSlp){attAfterSlp=false;setTimeout(showAtt,250)}});
+document.getElementById('slpM').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
+function slpLeave(at){if(!S||!S.slp)return;var min=(at-S.slp.st)/60000;if(min>=SLP_REC)slpEnd(at,true);else slpCancel(true)}
+function slpBack(){if(!S)return;if(S.slp){var hb=0;try{hb=+localStorage.getItem(SLP_HB)||0}catch(e){}if(!document.hidden&&slpEl&&!slpEl.hidden)return;slpLeave(Math.max(S.slp.st,hb||S.slp.st))}
+  if(S.slpRes)slpResult();else if(S.slpMsg==='c'){S.slpMsg='';save();toast('2시간이 되기 전에 화면을 벗어나서, 잠을 잔 걸로 치지 않았어요')}}
+document.addEventListener('visibilitychange',function(){if(!S)return;if(document.hidden){if(S.slp)slpLeave(Date.now())}else slpBack()});
+window.addEventListener('pagehide',function(){if(S&&S.slp)slpLeave(Date.now())});
 document.getElementById('scene').addEventListener('click',function(e){if(trans||DECO_EDIT)return;var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*160,y=(e.clientY-r.top)/r.height*96,cp=place==='hobby'?charPos('in',chSt()):charPos(place,sceneState());
   if(x>=cp.ox+2&&x<=cp.ox+18&&y>=cp.oy){if(!S.setDone){openSet(true);document.getElementById('setF').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}else openLookShop();return}
   if(cp.px!=null&&x>=cp.px+2&&x<=cp.px+18&&y>=cp.oy-12){if(pmUnread()){openPMsg();return}go('love');return}
+  if((place==='in'||place==='hobby')&&bedHit(x,y)){openSleepAsk();return}
   if(place==='out'&&x>=mailX(S.home)-2&&x<=mailX(S.home)+11&&y>=60&&y<=80){openMail();return}
   if(place==='out'){if(x<=6+HOMES[clampI(S.home,HOMES)].w+2&&y>=10){goPlace('in');return}if(x>=118&&S.plant>0){gGroup='plant';go('shop');render();return}}});
 drawMap(document.getElementById('flame').getContext('2d'),FLAME,{a:'#d9482b',b:'#ff8a3a',c:'#ffd84a'},0,0);
-load();if(TRIAL)document.getElementById('trialB').hidden=false;awayBack();render();checkWork();updateDoor();renderVillage();startVillage();route();if(!S.setDone)openSet(true);else showAtt();
+load();if(TRIAL)document.getElementById('trialB').hidden=false;awayBack();render();checkWork();updateDoor();renderVillage();startVillage();route();slpBack();if(!S.setDone)openSet(true);else showAtt();
 setInterval(updateWorkClock,1000);
 document.addEventListener('visibilitychange',function(){if(!S)return;if(document.visibilityState!=='visible'){if(workState()==='working'&&!S.work.awayAt){S.work.awayAt=Date.now();save()}return}awayBack();if(S.work)updateWorkClock();if(!checkWork()&&workState()==='working'&&!WL)requestWake();if(rollover()){save();render();showAtt()}});
 if(!reduce)setInterval(tick,250);else setInterval(function(){if(rollover()){save();render()}else drawScene()},60000);
