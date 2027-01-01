@@ -3293,7 +3293,31 @@ function leatherSofa2(c,x,y,w){var C='#a65a2e',L='#c27442',H='#dc9662',S='#86441
   // throw pillows (tilted)
   function pil(px0,col,dir){var hi=dk(col,1.15),lo=dk(col,.82);for(var r=0;r<6;r++){var o=dir*((r/2)|0);px(c,px0+o-1,y+3+r,8,1,OUT)}for(var r=0;r<6;r++){var o=dir*((r/2)|0);px(c,px0+o,y+3+r,6,1,r<2?hi:r>3?lo:col)}px(c,px0-1+(dir<0?2:0),y+2,7,1,OUT)}
 }
-PHX.AA3={name:'AA · 가죽 소파 + TV장 소품',out:PHX.AA.out,room:function(){window.APS=1;PHX.AA.room.apply(this,arguments);window.APS=null}};
+PHX.AA3={name:'AA · 가죽 소파 + TV장 소품',out:function(c,x,base,night,blink){var L=x,W=34,H=66,T=base-H,K=OUT,
+  WH=night?'#c8c8cc':'#f7f6f2',WS=night?'#a8a8b0':'#deddd6',AC=night?'#5a7a6a':'#8fb59a',GL=night?'#22305a':'#a8d4ec',RL=night?'#4a5a80':'#d4ecf6';
+  function lit(a,b){return night&&((a*7+b*5)%5)!==0}
+  /* 옥상 왕관 + 나뭇잎 엠블럼 */
+  px(c,L+6,T-10,22,8,K);px(c,L+7,T-9,20,7,WH);px(c,L+7,T-9,20,1,'#ffffff');px(c,L+24,T-9,3,7,WS);
+  px(c,L+15,T-8,4,1,AC);px(c,L+14,T-7,6,2,AC);px(c,L+15,T-5,4,1,AC);px(c,L+16,T-4,1,1,night?'#3a5a4a':'#5a8a6a');px(c,L+16,T-7,1,3,night?'#8ab89a':'#ffffff');
+  /* 몸통 */
+  px(c,L-1,T-1,W+2,H+1,K);px(c,L,T,W,H,WH);px(c,L+W-5,T,5,H-12,WS);
+  px(c,L-2,T-3,W+4,3,K);px(c,L-1,T-2,W+2,1,'#ffffff');
+  px(c,L+14,T+1,6,H-13,AC);px(c,L+15,T+1,1,H-13,night?'#6a8a7a':'#a8cab2');
+  for(var f=0;f<7;f++){var y=T+3+f*7;
+    [L+2,L+21].forEach(function(wx){px(c,wx-1,y-1,12,6,K);px(c,wx,y,10,4,lit(wx,y)?'#ffd96a':GL);px(c,wx+5,y,1,4,K);if(!night)px(c,wx,y,1,1,'#ffffff');
+      px(c,wx-1,y+4,12,2,K);px(c,wx,y+4,10,1,RL)});
+    px(c,L+15,y+1,4,3,lit(15,y)?'#ffd96a':(night?'#3a4a6a':'#cfe6f2'));
+    if(f%3===0)px(c,L+9,y+2,2,2,'#4fa85a');if(f%3===2)px(c,L+22,y+2,2,1,'#ff8aa8');if(f===4)px(c,L+4,y+2,2,2,'#4fa85a')}
+  /* 1층: 기둥 + 로비 */
+  px(c,L,base-12,W,12,night?'#8a8680':'#cfc9bd');for(var q=base-9;q<base;q+=3)px(c,L,q,W,1,night?'#7a766e':'#bdb6a8');px(c,L,base-12,W,1,WS);
+  [L+2,L+W-5].forEach(function(cx){px(c,cx-1,base-12,5,12,K);px(c,cx,base-12,3,12,WH)});
+  px(c,L+10,base-10,14,10,K);px(c,L+11,base-9,12,9,night?'#ffd96a':'#bfe0f0');px(c,L+17,base-9,1,9,K);if(!night)px(c,L+12,base-8,1,4,'#ffffff');
+  px(c,L+8,base-13,18,2,K);px(c,L+9,base-12,16,1,AC);
+  if(night){c.fillStyle='rgba(255,220,140,.2)';c.fillRect(L+9,base-11,16,11)}
+  /* 조경 */
+  px(c,L-4,base-4,10,4,K);px(c,L-3,base-4,8,3,'#4fa85a');px(c,L-2,base-5,2,1,'#4fa85a');px(c,L-1,base-6,1,1,'#ffd84a');
+  px(c,L+W-6,base-4,10,4,K);px(c,L+W-5,base-4,8,3,'#4fa85a');px(c,L+W-2,base-5,2,1,'#4fa85a');px(c,L+W,base-6,1,1,'#ff8aa8');
+  px(c,L+W+3,base-4,1,4,'#6b4a2a');px(c,L+W+1,base-11,6,7,K);px(c,L+W+2,base-10,4,6,'#3f9a52');px(c,L+W+2,base-10,1,1,'#7acb7a')},room:function(){window.APS=1;PHX.AA.room.apply(this,arguments);window.APS=null}};
 
 // ===== 4단계 오피스텔 시안 OA/OB/OC =====
 function monitor(c,x,y,on,f,an){px(c,x-1,y-1,17,12,OUT);px(c,x,y,15,10,on?(an&&f%4<2?'#8fe3ff':'#bfefff'):'#2a2a3a');if(on){px(c,x+2,y+3,8,1,'#2f8fd0');px(c,x+2,y+6,6,1,'#2f8fd0')}else px(c,x+1,y+1,4,1,'#4a4a5a');px(c,x+7,y+11,2,3,OUT);px(c,x+4,y+13,8,1,OUT)}
@@ -3397,7 +3421,26 @@ function deskPro(c,x,on,f,an,eve){var T='#d6a66e',TH='#ecc48e',TE='#b88650',TS='
   [cx-11,cx+9].forEach(function(ax){px(c,ax,66,3,2,OUT);px(c,ax+1,67,1,5,OUT)});
   px(c,cx-1,76,3,6,OUT);px(c,cx,76,1,5,'#8a8e98');
   px(c,cx-8,82,17,2,OUT);px(c,cx-7,82,15,1,'#5a5e6a');[cx-8,cx,cx+8].forEach(function(wx){px(c,wx-1,84,3,2,OUT)});S_(c,null);}
-PHX.OB2={name:'복층 오피스텔 · 책상/의자 수정',out:PHX.OB.out,room:function(){window.OBD=1;PHX.OB.room.apply(this,arguments);window.OBD=null}};
+PHX.OB2={name:'복층 오피스텔 · 책상/의자 수정',out:function(c,x,base,night,blink){var L=x,W=30,H=58,T=base-H,K=OUT,
+  FR=night?'#9aa0b0':'#e4e6ec',FR2=night?'#7e8496':'#c8ccd6',GL=night?'#1c2848':'#5a86b8',GL2=night?'#243258':'#7ea6d4',AC=night?'#b08a4a':'#d8a85a';
+  function lit(a,b){return night&&((a*5+b*3)%4)!==0}
+  /* 옥상: 유리 난간 + 안테나 */
+  px(c,L+20,T-12,1,9,K);px(c,L+20,T-13,1,1,night&&blink?'#ff4a4a':'#b04040');
+  px(c,L+2,T-5,26,2,K);px(c,L+3,T-5,24,1,night?'#4a5a80':'#cfe8f4');
+  /* 몸통 */
+  px(c,L-1,T-1,W+2,H+1,K);px(c,L,T,W,H,FR);
+  px(c,L+4,T+2,W-8,H-16,GL);
+  for(var f=0;f<7;f++){var y=T+3+f*6;for(var q=L+4;q<L+W-4;q+=4){px(c,q,y,3,4,lit(q,y)?'#ffe6a0':(((q+y)>>2)%3?GL:GL2));if(!night&&(q+f)%8===0)px(c,q,y,1,1,'#cfe6fa')}px(c,L+4,y+4,W-8,2,FR)}
+  px(c,L+1,T+2,2,H-16,AC);px(c,L+W-3,T+2,2,H-16,FR2);
+  px(c,L-2,T-3,W+4,3,K);px(c,L-1,T-2,W+2,1,'#ffffff');
+  /* 1층 로비 */
+  px(c,L,base-13,W,13,night?'#3a3e4e':'#50566a');px(c,L,base-13,W,1,FR);
+  px(c,L+3,base-11,24,11,K);px(c,L+4,base-10,22,10,night?'#ffd96a':'#bfe0f0');for(var q=L+9;q<L+26;q+=5)px(c,q,base-10,1,10,K);if(!night){px(c,L+5,base-9,1,4,'#ffffff');px(c,L+15,base-9,1,4,'#ffffff')}
+  px(c,L+1,base-14,28,2,K);px(c,L+2,base-14,26,1,AC);
+  px(c,L+11,base-18,8,3,K);px(c,L+12,base-17,6,1,night?'#ffe8a0':'#ffffff');
+  if(night){c.fillStyle='rgba(255,220,140,.2)';c.fillRect(L+2,base-12,26,12)}
+  /* 조경 */
+  [L-4,L+W+1].forEach(function(tx){px(c,tx+1,base-4,1,4,'#6b4a2a');px(c,tx-1,base-9,5,5,K);px(c,tx,base-8,3,4,'#4fa85a');px(c,tx,base-8,1,1,'#7acb7a')})},room:function(){window.OBD=1;PHX.OB.room.apply(this,arguments);window.OBD=null}};
 
 // ===== 3단계 투룸 빌라 시안 VA/VB/VC =====
 function bedDoor(c,x,y,w,h,frame,night,bedCol){// open door showing bedroom
@@ -4233,6 +4276,39 @@ function bOut(c,x,base,night,blink){
   px(c,x+5,ry-7,1,6,OUT);px(c,x+1,ry-8,9,2,night?'#c84a5a':'#ff7a8a');px(c,x+2,ry-9,7,1,night?'#c84a5a':'#ff7a8a');
   if(night){c.fillStyle='rgba(120,220,255,.18)';c.fillRect(x-2,ry-6,22,7)}
   px(c,x+12,base-8,10,8,OUT);px(c,x+13,base-7,8,7,night?'#ffd96a':'#9fd3ef');px(c,x+10,base-10,14,2,night?'#3a3658':'#8a6a4a')}
+function pentOut(c,x,base,night,blink){var L=x,W=36,H=42,T=base-H,K=OUT,
+  GL=night?'#161d3a':'#2c3e66',GL2=night?'#1e2848':'#3c5488',SH=night?'#2a3a66':'#7ea4dc',FR=night?'#6a6e88':'#b8c0d4',GO=night?'#e0b050':'#e8c068',GO2=night?'#9a7430':'#b88a3a',IN=night?'#ffe0a0':'#d8ecf8',IN2=night?'#f4c878':'#b8d8ee';
+  function lit(a,b){return night&&((a*3+b*5)%4)!==0}
+  /* ── 타워 몸통 ── */
+  px(c,L-1,T-1,W+2,H+1,K);px(c,L,T,W,H,GL);
+  for(var f=0;f<4;f++){var y=T+2+f*7;for(var q=L+2;q<L+W-2;q+=5){px(c,q,y,4,5,lit(q,y)?'#ffd96a':(((q/5|0)+f)%3===0?GL2:GL))}px(c,L,y+5,W,1,FR)}
+  if(!night)for(var d=0;d<3;d++){var sx=L+4+d*12;for(var k=0;k<10;k++){var yy=T+2+k*3;if(yy<base-15)px(c,sx+k,yy,2,1,SH)}}
+  for(var q=L+1;q<L+W;q+=5)px(c,q,T,1,H-14,GO2);px(c,L,T,1,H-14,GO);px(c,L+W-1,T,1,H-14,GO2);
+  /* ── 펜트하우스 층 (한 칸 들어간 통유리) ── */
+  var P=T-15;px(c,L+1,P-1,W-2,16,K);px(c,L+2,P,W-4,15,IN);
+  px(c,L+2,P,W-4,6,IN2);for(var q=L+8;q<L+W-2;q+=7)px(c,q,P,1,15,GO2);
+  px(c,L+5,P+9,10,3,night?'#c8a878':'#f4ecd8');px(c,L+5,P+8,2,1,night?'#c8a878':'#f4ecd8');px(c,L+13,P+8,2,1,night?'#c8a878':'#f4ecd8');
+  px(c,L+19,P+6,1,6,K);px(c,L+17,P+4,5,2,night?'#fff0c0':'#ffe8a0');
+  px(c,L+26,P+9,3,3,'#8a5a36');px(c,L+25,P+5,5,4,'#4fa85a');px(c,L+26,P+5,1,1,'#7acb7a');
+  if(!night){px(c,L+3,P+1,1,5,'#ffffff');px(c,L+4,P+1,1,2,'#ffffff')}
+  /* 테라스: 왼쪽으로 튀어나온 유리 난간 */
+  px(c,L-4,T-3,W+6,3,K);px(c,L-3,T-2,W+4,1,GO);
+  px(c,L-4,T-8,6,5,K);px(c,L-3,T-7,4,4,night?'#4a6090':'#cfe8f4');px(c,L-3,T-7,4,1,'#ffffff');
+  for(var q=L+2;q<L+W-2;q+=4)px(c,q,T-7,1,4,night?'#8fd8f4':'#d8f4ff');px(c,L+2,T-7,W-4,1,night?'#8fd8f4':'#d8f4ff');
+  /* ── 옥상: 인피니티 풀 + 스카이 라운지 + 첨탑 ── */
+  var R=P-1;px(c,L,R-2,W,2,K);px(c,L+1,R-2,W-2,1,GO);
+  px(c,L+1,R-6,17,4,K);px(c,L+2,R-5,15,3,night?'#2ab0e0':'#5ad8fa');for(var q=L+3;q<L+16;q+=4)px(c,q,R-4,2,1,'#e8fbff');if(night){c.fillStyle='rgba(120,220,255,.22)';c.fillRect(L,R-8,19,8)}
+  px(c,L+21,R-9,12,7,K);px(c,L+22,R-8,10,6,IN);px(c,L+27,R-8,1,6,GO2);px(c,L+20,R-11,14,2,K);px(c,L+21,R-11,12,1,GO);
+  px(c,L+27,R-19,1,8,K);px(c,L+26,R-13,3,1,GO2);px(c,L+27,R-20,1,1,night&&blink?'#ff4a4a':'#b04040');
+  palm(c,L+19,R-2,8);
+  if(night){c.fillStyle='rgba(255,210,120,.12)';c.fillRect(L+1,P-1,W-2,15)}
+  /* ── 그랜드 로비 ── */
+  px(c,L,base-14,W,14,night?'#24242e':'#34343f');px(c,L,base-14,W,1,GO);
+  [L+3,L+W-6].forEach(function(cx){px(c,cx-1,base-13,5,13,K);px(c,cx,base-13,3,13,night?'#c8c0b0':'#f4efe6');px(c,cx,base-13,3,1,GO);px(c,cx,base-1,3,1,GO2)});
+  px(c,L+9,base-11,18,11,K);px(c,L+10,base-10,16,10,night?'#ffd96a':'#f4e4b8');for(var q=L+14;q<L+26;q+=4)px(c,q,base-10,1,10,GO2);
+  px(c,L+6,base-16,24,3,K);px(c,L+7,base-15,22,1,GO);px(c,L+7,base-14,22,1,GO2);
+  if(night){c.fillStyle='rgba(255,210,120,.22)';c.fillRect(L+4,base-13,28,13)}
+  [L-6,L+W+2].forEach(function(tx){px(c,tx,base-3,5,3,K);px(c,tx+1,base-3,3,3,'#8a8a94');px(c,tx,base-10,5,7,K);px(c,tx+1,base-9,3,6,'#3f9a52');px(c,tx+1,base-9,1,1,'#7acb7a')})}
 // pool-terrace view inside a glass wall
 function poolView(c,wx,wy,ww,wh,t,f,an,fc,mull){var night=t==='night',P=SKY[t];px(c,wx-2,wy-2,ww+4,wh+4,OUT);var sh=wh-20;
   for(var y=0;y<sh;y++)px(c,wx,wy+y,ww,1,P[Math.min(3,y*4/sh|0)]);
@@ -4313,7 +4389,7 @@ PHX.B3={name:'네이비 & 골드 라운지',out:bOut,room:function(c,L,R,t,eve,f
 
 PHX.L1={name:'황동 글로브 샹들리에',out:bOut,room:function(){window.B2L='L1';return PHX.B2.room.apply(this,arguments)}};
 PHX.L2={name:'롱 리니어 펜던트',out:bOut,room:function(){window.B2L='L2';return PHX.B2.room.apply(this,arguments)}};
-PHX.L3={name:'매입 스팟 + 벽 조명',out:bOut,room:function(){window.B2L='L3';return PHX.B2.room.apply(this,arguments)}};
+PHX.L3={name:'매입 스팟 + 벽 조명',out:pentOut,room:function(){window.B2L='L3';return PHX.B2.room.apply(this,arguments)}};
 delete PHX.B1;delete PHX.B2_;delete PHX.B3;
 
 function whisky(c,x,by,k,liq,cap,lab){var A=liq,AH=dk(liq,1.25),AD=dk(liq,.78),GL='#f4ecd8';
@@ -6636,7 +6712,7 @@ function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf
 function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
 function resumeSync(){if(!DB||!UID||!REMOTE_OK||!S)return;var lu=+S.updated||0,lx0=+S.xp||0;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s;if(!rem||!rem.routines)return;var rx=+rem.xp||0,lx=+S.xp||0;
   if(lx===lx0&&(rx>lx||(rx===lx&&(+rem.updated||0)>lu+2000))){bakLocal('resume');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}},function(){})}
-var APPV='20270101-1634',NEWV='';
+var APPV='20270101-1648',NEWV='';
 function verCheck(auto){if(TRIAL||APPV.indexOf('__')===0||!/^https?:$/.test(location.protocol))return;try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===APPV)return;NEWV=j.v;
   var busy=(S&&workState()==='working')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');var tried='';try{tried=sessionStorage.getItem('najasik_rl')||''}catch(e){}if(auto&&!busy&&tried!==j.v){try{sessionStorage.setItem('najasik_rl',j.v)}catch(e){}try{save()}catch(e){}setTimeout(function(){location.reload()},60)}else showNewV()},function(){})}catch(e){}}
 function showNewV(){if(document.getElementById('newV'))return;var b=document.createElement('button');b.type='button';b.id='newV';b.className='newv';b.innerHTML='새 버전이 나왔어요 · <b>눌러서 업데이트</b>';b.addEventListener('click',function(){try{save()}catch(e){}location.reload()});document.body.appendChild(b)}
