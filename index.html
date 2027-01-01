@@ -1267,6 +1267,50 @@ body:not(.focus) #v-work .clock{margin-bottom:2px}
 #v-work .wkjr{gap:10px}
 #v-work .wkje{padding:12px 14px}
 #v-work .note2{margin-top:22px;line-height:1.6}
+
+/* 성장 마을 정돈 */
+#v-village .body{display:flex;flex-direction:column}
+#v-village .vnote{margin:0 0 16px;text-align:left;color:var(--mute);line-height:1.6}
+#v-village .vhub{background:var(--edge);box-shadow:inset 0 0 0 2px #34345e;margin-bottom:26px}
+#v-village .vhub .plaza,#v-village .vhub .vgoal{box-shadow:none;margin:0;background:transparent;padding:16px;gap:10px}
+#v-village .vhub .plaza+.vgoal{border-top:2px solid #34345e}
+#v-village .plaza .ph b,#v-village .vgoal .gh b{font-size:15px}
+#v-village .plaza p,#v-village .vgoal p{font-size:12px;line-height:1.6}
+#v-village .vgoal .xp{height:12px}
+#v-village .vgoal .top{font-size:12px;gap:4px 14px}
+#v-village .vgoal .btn{margin-top:2px}
+#v-village .vsec{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:400}
+#v-village .vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#v-village .home-card{background:var(--panel-lo)}
+#v-village .home-card.me{box-shadow:0 0 0 2px var(--gold)}
+#v-village .home-card .hc{padding:10px 12px 12px;gap:6px}
+#v-village .home-card .hn{display:flex;align-items:baseline;gap:6px;flex-wrap:nowrap;min-width:0}
+#v-village .home-card .hn b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#v-village .home-card .hn .hlv{color:var(--gold);font-size:12px;flex:none}
+#v-village .home-card .hme{font-style:normal;font-size:10px;padding:1px 5px;background:var(--gold);color:var(--edge);font-weight:700;flex:none;margin-left:auto}
+#v-village .home-card .ht{font-size:11px;color:var(--mute);min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-village .home-card .hmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:11px;color:var(--mute)}
+#v-village .home-card .hmeta .hp{display:inline-flex;align-items:center;gap:3px;font-size:11px}
+#v-village .home-card .hmeta>span{white-space:nowrap}
+#v-village .home-card .hmeta .hp canvas{width:11px;flex:none}
+#v-village .vgoal p,#v-village .plaza p{word-break:keep-all;text-wrap:pretty}
+#v-village .vhub{margin-top:-16px}
+#v-village .home-card .hprog{display:flex;align-items:center;gap:8px}
+#v-village .home-card .hprog .tbar{flex:1;margin:0;height:8px}
+#v-village .home-card .hprog span{font-size:11px;color:var(--ink);font-variant-numeric:tabular-nums;flex:none}
+#v-village .hchips{display:flex;flex-direction:column;gap:3px}
+#v-village .hchip{font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-village .hchip.gold{color:var(--gold)}#v-village .hchip.sky{color:#8fe3ff}#v-village .hchip.rose{color:var(--rose)}
+#v-village .hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+#v-village .hbtn{font:inherit;font-size:12px;min-height:34px;padding:6px 4px;border:0;background:var(--edge);color:var(--ink);cursor:pointer;white-space:nowrap}
+#v-village .hbtn:hover{background:#2a2d5a}
+#v-village .hbtn.cheer{color:var(--rose)}#v-village .hbtn.sent{color:var(--mute)}
+#v-village .hbtn:only-child{grid-column:1/-1}
+#v-village .hbtn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#v-village .vact{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:26px}
+#v-village .vact .btn{width:100%;max-width:320px}
+#v-village .vleave{font:inherit;font-size:12px;border:0;background:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+#v-village .vpriv{margin:18px 0 0;font-size:11px;line-height:1.6;color:var(--mute);text-align:center;text-wrap:balance}
 </style>
 
 <main class="wrap">
@@ -1419,11 +1463,15 @@ body:not(.focus) #v-work .clock{margin-bottom:2px}
   <div class="winbar"><a class="back" href="#">‹ 메인</a><b>성장 마을</b><small id="vsum"></small></div>
   <div class="body">
     <p class="vnote" id="vnote">마을을 불러오는 중이에요.</p>
+    <div class="vhub" id="vhub">
     <div class="plaza" id="plaza" hidden><div class="ph"><b>마을 광장</b><span id="plzLv"></span></div><canvas id="plzC" width="160" height="80" aria-label="마을 광장 그림"></canvas><p id="plzTx"></p></div>
     <div class="vgoal" id="vgoal" hidden></div>
+    </div>
     <div class="inbox" id="inbox" hidden></div>
+    <h3 class="vsec" id="vsec" hidden>주민들</h3>
     <div class="vgrid" id="vgrid"></div>
     <div class="vact" id="vact"></div>
+    <p class="vpriv" id="vpriv" hidden></p>
   </div>
  </section>
 
@@ -6979,15 +7027,15 @@ function renderVillage0(){
   var dEl=openCheer&&document.getElementById('cheer-'+openCheer),draft=dEl?dEl.value:'',dFoc=dEl&&document.activeElement===dEl;
   var inbox=document.getElementById('inbox');inbox.hidden=true;inbox.innerHTML='';
   grid.innerHTML='';act.innerHTML='';sum.textContent='';
-  document.getElementById('vgoal').hidden=true;document.getElementById('plaza').hidden=true;
+  document.getElementById('vgoal').hidden=true;document.getElementById('plaza').hidden=true;var VH=document.getElementById('vhub'),VS=document.getElementById('vsec'),VP=document.getElementById('vpriv');VH.hidden=true;VS.hidden=true;VP.hidden=true;note.hidden=false;
   if(vState==='off'){note.textContent='마을은 카카오로 로그인해야 보여요. 맨 아래 [카카오 로그인]을 눌러 주세요. 혼자 쓰는 기능은 지금처럼 그대로 쓸 수 있어요.';return}
   if(vState==='loading'){note.textContent='마을을 불러오는 중이에요.';return}
   if(vState==='slow'){note.textContent='마을에 아직 연결되지 않았어요. 연결되면 자동으로 보여요.';return}
-  var vg=document.getElementById('vgoal');vg.innerHTML='';vg.hidden=false;var V=vgState(),pct=Math.min(100,Math.round(V.sum/V.target*100)),won=V.sum>=V.target;vg.className='vgoal'+(won?' win':'');
+  VH.hidden=false;VS.hidden=false;var vg=document.getElementById('vgoal');vg.innerHTML='';vg.hidden=false;var V=vgState(),pct=Math.min(100,Math.round(V.sum/V.target*100)),won=V.sum>=V.target;vg.className='vgoal'+(won?' win':'');
   if(won&&joined&&!S.vgWon[V.wk]){S.vgWon[V.wk]=1;save()}renderPlaza();
   var gh=document.createElement('div');gh.className='gh';var gb=document.createElement('b');gb.textContent='이번 주 공동 목표';var gs=document.createElement('span');gs.textContent=V.sum+' / '+V.target+'개';gh.appendChild(gb);gh.appendChild(gs);vg.appendChild(gh);
   var bar=document.createElement('div');bar.className='xp';var bi=document.createElement('i');bi.style.width=pct+'%';bar.appendChild(bi);vg.appendChild(bar);
-  var gp=document.createElement('p');var left=7-((new Date().getDay()+6)%7);gp.textContent=won?'목표 달성! 이번 주 주민 모두 보상을 받을 수 있어요.':'주민 모두가 이번 주에 끝낸 퀘스트와 도전을 합쳐요. '+(V.target-V.sum)+'개 남았어요 · 일요일까지 '+left+'일';vg.appendChild(gp);
+  var gp=document.createElement('p');var left=7-((new Date().getDay()+6)%7);gp.textContent=won?'목표 달성! 이번 주 주민 모두 보상을 받을 수 있어요.':'주민 모두의 퀘스트와 도전을 합쳐요 · D-'+left;vg.appendChild(gp);
   var tops=V.act.slice().sort(function(a,b){return(b.wkN|0)-(a.wkN|0)}).slice(0,3).filter(function(m){return(m.wkN|0)>0});
   if(tops.length){var tp=document.createElement('div');tp.className='top';tops.forEach(function(m,i){var s=document.createElement('span');var em=document.createElement('em');em.textContent=(i+1)+'위 ';s.appendChild(em);s.appendChild(document.createTextNode((m.name||'주민')+' '+Math.min(VG_CAP,m.wkN|0)+'개'));tp.appendChild(s)});vg.appendChild(tp)}
   if(joined){var cb=document.createElement('button');cb.type='button';var got=!!S.vgClaim[V.wk];cb.className=got||!won?'btn ghost':'btn';cb.textContent=got?'이번 주 보상 받음':won?'보상 받기 · 100 G + 다이아 1':'달성하면 100 G + 다이아 1';cb.disabled=got||!won;cb.addEventListener('click',claimVG);vg.appendChild(cb)}
@@ -6995,8 +7043,8 @@ function renderVillage0(){
   var firstId=null,firstT=Infinity;list.forEach(function(m){if(m.date===tk&&m.total&&m.done>=m.total&&+m.doneAt>0&&+m.doneAt<firstT){firstT=+m.doneAt;firstId=m.id}});
   var fin=list.filter(function(m){return m.date===tk&&m.total&&m.done>=m.total}).length;
   sum.textContent=list.length?'주민 '+list.length+'명 · 오늘 다 끝낸 주민 '+fin+'명':'';
-  if(BANS[UID])note.textContent='이장이 나를 마을에서 내보냈어요. 다시 들어오고 싶으면 습관방에서 이장에게 말해 주세요. 혼자 쓰는 기능은 그대로 쓸 수 있어요.';else note.textContent=!canWrite?'이 링크로는 마을을 구경만 할 수 있어요. 집을 지으려면 운영자에게 편집자로 초대받아야 해요.':joined?'주민들의 오늘 진행 상황이 실시간으로 보여요. 내 정보는 레벨, 모습, 집, 탈것, 오늘 진행률, 이번 주 기여, 이번 달 이행률만 공개돼요.':'마을에 들어가면 다른 주민들의 삶을 구경하고, 내 삶도 보여줄 수 있어요. 퀘스트 이름과 달력 기록은 공개되지 않아요.';
-  if(joined){inbox.hidden=false;var got=cheersFor(UID,false).slice(0,6),h=document.createElement('b');h.textContent='받은 편지'+(got.length?' · 최근 7일 '+cheersFor(UID,false).length+'통':'');inbox.appendChild(h);
+  if(BANS[UID])note.textContent='이장이 나를 마을에서 내보냈어요. 다시 들어오고 싶으면 습관방에서 이장에게 말해 주세요. 혼자 쓰는 기능은 그대로 쓸 수 있어요.';else note.textContent=!canWrite?'이 링크로는 마을을 구경만 할 수 있어요. 집을 지으려면 운영자에게 편집자로 초대받아야 해요.':joined?'':'마을에 들어가면 다른 주민들의 삶을 구경하고, 내 삶도 보여줄 수 있어요. 퀘스트 이름과 달력 기록은 공개되지 않아요.';
+  if(!note.textContent)note.hidden=true;if(joined){VP.hidden=false;VP.textContent='🔒 공개되는 정보: 레벨, 모습, 집, 탈것, 오늘 진행률, 이번 주 기여, 이번 달 이행률. 퀘스트 이름과 달력 기록은 보이지 않아요.'}if(false){inbox.hidden=false;var got=cheersFor(UID,false).slice(0,6),h=document.createElement('b');h.textContent='받은 편지'+(got.length?' · 최근 7일 '+cheersFor(UID,false).length+'통':'');inbox.appendChild(h);
     if(!got.length){var p=document.createElement('p');p.textContent='아직 받은 편지가 없어요. 먼저 다른 주민에게 편지를 써 보세요.';inbox.appendChild(p)}
     got.forEach(function(c){var row=document.createElement('div');var nm=document.createElement('b');nm.textContent=memberName(c.from,c.name);nm.style.color='var(--ink)';var ms=document.createElement('span');ms.textContent=c.msg;var tm=document.createElement('em');var dd=new Date(c.at);tm.textContent=(c.date===tk?'오늘 ':(dd.getMonth()+1)+'/'+dd.getDate()+' ')+String(dd.getHours()).padStart(2,'0')+':'+String(dd.getMinutes()).padStart(2,'0');row.appendChild(nm);row.appendChild(ms);row.appendChild(tm);inbox.appendChild(row)})}
   if(!list.length){var e=document.createElement('p');e.className='vempty';e.textContent='아직 마을에 집이 하나도 없어요. 첫 번째 주민이 되어 보세요.';grid.appendChild(e)}
@@ -7005,28 +7053,34 @@ function renderVillage0(){
     var cv=document.createElement('canvas');cv.width=160;cv.height=96;var nCh=cheersFor(m.id,true).length;drawWorld(cv.getContext('2d'),merge(m,{cheers:nCh,mail:{style:mailStyle(m.acc),unread:0}}),false);if(!me){cv.className='visitable';cv.setAttribute('role','button');cv.setAttribute('tabindex','0');cv.setAttribute('aria-label',(m.name||'주민')+'의 집 구경하기');cv.addEventListener('click',function(){openVisit(m.id,'out')});cv.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openVisit(m.id,'out')}})}card.appendChild(cv);
     var hc=document.createElement('div');hc.className='hc';
     var hn=document.createElement('div');hn.className='hn';var b=document.createElement('b');b.textContent=m.name||'주민';hn.appendChild(b);
-    var sp=document.createElement('span');var mtt=typeof m.tt==='string'?cleanT(m.tt):'';sp.textContent='Lv.'+(m.lv|0)+' ';if(mtt)sp.appendChild(tBadge(typeof m.ts==='string'?m.ts:'s_basic',mtt));else sp.appendChild(document.createTextNode(STAGES[stageIdx(m.lv||1)].name));hn.appendChild(sp);
-    if(typeof m.hap==='number'&&isFinite(m.hap)){var hv=Math.max(0,Math.min(100,Math.round(m.hap))),htr=hapTier(hv),hpE=document.createElement('span');hpE.className='hp';var fc=document.createElement('canvas');fc.width=9;fc.height=9;faceCanvas(fc,htr);hpE.appendChild(fc);hpE.appendChild(document.createTextNode('행복 '+hv));hpE.style.color=HAP_T[htr].col;hn.appendChild(hpE)}
-    if(me){var y=document.createElement('i');y.className='tag you';y.style.fontStyle='normal';y.textContent='나';hn.appendChild(y)}
-    if(all){var g=document.createElement('i');g.className='tag';g.style.fontStyle='normal';var dt=+m.doneAt>0?new Date(+m.doneAt):null;g.textContent=(m.id===firstId?'오늘 1등':'오늘 완료')+(dt?' '+dt.getHours()+':'+String(dt.getMinutes()).padStart(2,'0'):'');hn.appendChild(g)}
+    var sp=document.createElement('span');sp.className='hlv';sp.textContent='Lv.'+(m.lv|0);hn.appendChild(sp);
+    if(me){var y=document.createElement('i');y.className='hme';y.textContent='나';hn.appendChild(y)}
     hc.appendChild(hn);
-    var hs=document.createElement('div');hs.className='hs';hs.textContent=(today_&&tt?'오늘 '+dn+'/'+tt:'오늘 아직 기록 없음')+' · 연속 '+(m.streak|0)+'일'+(m.month!=null?' · 이번 달 '+(m.month|0)+'%':'');hc.appendChild(hs);
-    if(m.partner){var pl=document.createElement('div');pl.className='got';pl.textContent='♥ 연인과 함께';hc.appendChild(pl)}
-    if(m.chal===tk){var cl=document.createElement('div');cl.className='hs';cl.style.color='#8fe3ff';cl.textContent='★ 오늘의 도전 성공';hc.appendChild(cl)}
-    if(+m.workEnd>Date.now()){var wl=document.createElement('div');wl.className='hs';wl.style.color='#8fe3ff';wl.textContent='지금 집중하는 중'+(typeof m.job==='string'&&m.job?' · '+m.job.slice(0,12):'');hc.appendChild(wl)}
-    var bar=document.createElement('div');bar.className='tbar';var bi=document.createElement('i');bi.style.width=(tt?Math.min(100,Math.round(dn/tt*100)):0)+'%';bar.appendChild(bi);hc.appendChild(bar);
-    if(nCh){var gc=document.createElement('div');gc.className='got';gc.textContent='✉ 오늘 받은 편지 '+nCh+'통';hc.appendChild(gc)}
-    if(!me){var vb=document.createElement('button');vb.type='button';vb.className='visitbtn';vb.textContent='🏠 집 구경하기';vb.addEventListener('click',function(){openVisit(m.id,'out')});hc.appendChild(vb)}
+    var ht=document.createElement('div');ht.className='ht';var mtt=typeof m.tt==='string'?cleanT(m.tt):'';if(mtt)ht.appendChild(tBadge(typeof m.ts==='string'?m.ts:'s_basic',mtt));else ht.textContent=STAGES[stageIdx(m.lv||1)].name;hc.appendChild(ht);
+    var hm=document.createElement('div');hm.className='hmeta';
+    if(typeof m.hap==='number'&&isFinite(m.hap)){var hv=Math.max(0,Math.min(100,Math.round(m.hap))),htr=hapTier(hv),hpE=document.createElement('span');hpE.className='hp';var fc=document.createElement('canvas');fc.width=9;fc.height=9;faceCanvas(fc,htr);hpE.appendChild(fc);hpE.appendChild(document.createTextNode(hv));hpE.style.color=HAP_T[htr].col;hpE.title='행복 '+hv;hm.appendChild(hpE)}
+    var sk=document.createElement('span');sk.textContent='🔥 '+(m.streak|0)+'일';sk.title='연속 '+(m.streak|0)+'일';hm.appendChild(sk);
+    if(m.month!=null){var mo=document.createElement('span');mo.textContent='이달 '+(m.month|0)+'%';hm.appendChild(mo)}
+    hc.appendChild(hm);
+    var pr=document.createElement('div');pr.className='hprog';var bar=document.createElement('div');bar.className='tbar';var bi=document.createElement('i');bi.style.width=(tt?Math.min(100,Math.round(dn/tt*100)):0)+'%';bar.appendChild(bi);pr.appendChild(bar);var pt=document.createElement('span');pt.textContent=today_&&tt?dn+'/'+tt:'기록 없음';pr.appendChild(pt);hc.appendChild(pr);
+    var ch=[];
+    if(all){var dt=+m.doneAt>0?new Date(+m.doneAt):null;ch.push(['gold',(m.id===firstId?'🥇 오늘 1등':'✓ 오늘 완료')+(dt?' '+dt.getHours()+':'+String(dt.getMinutes()).padStart(2,'0'):'')])}
+    if(+m.workEnd>Date.now())ch.push(['sky','⏳ 집중 중'+(typeof m.job==='string'&&m.job?' · '+m.job.slice(0,12):'')]);
+    if(m.chal===tk)ch.push(['sky','★ 도전 성공']);
+    if(m.partner)ch.push(['rose','♥ 연인과 함께']);
+    if(nCh)ch.push(['rose','✉ 오늘 편지 '+nCh+'통']);
+    if(ch.length){var cw=document.createElement('div');cw.className='hchips';ch.forEach(function(c){var e=document.createElement('span');e.className='hchip '+c[0];e.textContent=c[1];cw.appendChild(e)});hc.appendChild(cw)}
     if(!me&&isAdmin()){var la=document.createElement('p');la.className='vlast';var dq=m.lastQ?Math.round((parseKey(today()).getTime()-parseKey(m.lastQ).getTime())/864e5):null,dd=typeof m.date==='string'&&m.date?Math.round((parseKey(today()).getTime()-parseKey(m.date).getTime())/864e5):null;var ago=function(n){return n==null?'기록 없음':n<=0?'오늘':n+'일 전'};la.textContent='마지막 퀘스트 '+ago(dq)+' · 마지막 접속 '+ago(dd);if((dq==null||dq>=7)&&(dd==null||dd>=3))la.classList.add('warn');hc.appendChild(la);var kb=document.createElement('button');kb.type='button';kb.className='vkick';kb.textContent='이장: 내보내기';kb.addEventListener('click',function(){kickAsk(m,function(){kickMember(m)})});hc.appendChild(kb)}
-    if(!me&&joined&&canWrite){var st=sentToday(m.id),cb=document.createElement('button');cb.type='button';cb.className='cheerbtn';cb.setAttribute('aria-haspopup','dialog');
-      cb.textContent=st?'✉ 편지 보냄 · "'+st.msg+'" (바꾸기)':'✉ 편지 쓰기';cb.addEventListener('click',function(){openVisit(m.id,'out',true)});hc.appendChild(cb)}
+    if(!me){var bw=document.createElement('div');bw.className='hbtns';var vb=document.createElement('button');vb.type='button';vb.className='hbtn';vb.textContent='🏠 구경';vb.setAttribute('aria-label',(m.name||'주민')+'의 집 구경하기');vb.addEventListener('click',function(){openVisit(m.id,'out')});bw.appendChild(vb);
+      if(joined&&canWrite){var st=sentToday(m.id),cb=document.createElement('button');cb.type='button';cb.className='hbtn cheer'+(st?' sent':'');cb.setAttribute('aria-haspopup','dialog');cb.textContent=st?'✉ 보냄':'✉ 편지';cb.setAttribute('aria-label',st?(m.name||'주민')+'에게 보낸 편지 "'+st.msg+'" 바꾸기':(m.name||'주민')+'에게 편지 쓰기');cb.addEventListener('click',function(){openVisit(m.id,'out',true)});bw.appendChild(cb)}
+      hc.appendChild(bw)}
     card.appendChild(hc);grid.appendChild(card)});
   renderVgAdmin(grid,list);
-  if(canWrite&&!BANS[UID]){var btn=document.createElement('button');btn.type='button';btn.className=joined?'btn ghost':'btn';btn.textContent=joined?'마을에서 나가기':'마을에 내 집 짓기';btn.addEventListener('click',function(){joined?leaveVillage(btn):joinVillage()});act.appendChild(btn)}
+  if(canWrite&&!BANS[UID]){var btn=document.createElement('button');btn.type='button';btn.className=joined?'vleave':'btn';btn.textContent=joined?'마을에서 나가기':'마을에 내 집 짓기';btn.addEventListener('click',function(){joined?leaveVillage(btn):joinVillage()});act.appendChild(btn)}
   var cp=document.createElement('button');cp.type='button';cp.className='btn ghost';cp.textContent='오늘 마을 소식 복사';cp.addEventListener('click',function(){
     var lines=['[나자식키우기 성장 마을 · '+(new Date().getMonth()+1)+'/'+new Date().getDate()+']'];list.forEach(function(m){var td=m.date===tk&&m.total;lines.push((td&&m.done>=m.total?'★ ':'· ')+(m.name||'주민')+' Lv.'+(m.lv|0)+' — '+(td?'오늘 '+m.done+'/'+m.total:'아직')+', 연속 '+(m.streak|0)+'일'+(m.chal===tk?', 도전 성공':''))});var V2=vgState();lines.splice(1,0,'오늘의 도전: '+chalOf(tk),'이번 주 공동 목표: '+V2.sum+'/'+V2.target);
     var tx=lines.join('\n');try{navigator.clipboard.writeText(tx).then(function(){toast('복사했어요. 습관방에 붙여넣어 보세요')},function(){toast('복사가 막혀 있어요')})}catch(e){toast('복사가 막혀 있어요')}});
-  if(list.length)act.appendChild(cp)}
+  if(list.length)act.insertBefore(cp,act.firstChild)}
 function renderMailPop(){var b=document.getElementById('mailPop');if(!b)return;var n=mailUnread(),r=achReady().length;b.hidden=!(n||r);b.textContent=n&&r?'📮 편지 '+n+'통 · 🎁 보상':r?'🎁 업적 보상 도착':'📮 편지 '+n+'통';b.setAttribute('aria-label',(n?'새 편지 '+n+'통':'')+(n&&r?', ':'')+(r?'받을 업적 보상 '+r+'개':'')+' — 우편함 열기')}
 function openMail(){var L=document.getElementById('mailList');L.innerHTML='';var seen=(+S.mailSeen||0),list=mailCheers();
   var R=achReady();if(R.length){var g=document.createElement('div');g.className='mgift';var gh=document.createElement('b');gh.textContent='🏆 업적 보상이 도착했어요';var gl=document.createElement('p');gl.textContent=R.slice(0,3).map(function(a){return '「'+a.n+'」'}).join(' ')+(R.length>3?' 외 '+(R.length-3)+'개':'');var sum=R.reduce(function(t,a){return t+a.dia},0),tl=R.filter(function(a){return a.title}).length;var gs=document.createElement('em');gs.textContent='💎 다이아 +'+sum+(tl?' · 칭호 문양 '+tl+'개':'');var gb=document.createElement('button');gb.type='button';gb.className='btn gget';gb.textContent='모두 받기';gb.addEventListener('click',function(){claimAll();openMail()});g.appendChild(gh);g.appendChild(gl);g.appendChild(gs);g.appendChild(gb);L.appendChild(g)}
@@ -7097,7 +7151,7 @@ function closeVisit(){document.getElementById('visitM').hidden=true;if(VISIT.raf
 function bakLocal(why){try{if(!(S&&S.xp>0))return;var L=JSON.parse(localStorage.getItem(KEY+'_bak')||'[]');L.unshift({at:Date.now(),why:why,lv:info(S.xp).lv,s:S});localStorage.setItem(KEY+'_bak',JSON.stringify(L.slice(0,3)))}catch(e){}}
 function resumeSync(){if(!DB||!UID||!REMOTE_OK||!S)return;var lu=+S.updated||0,lx0=+S.xp||0;DB.doc('data/users/'+UID+'/state').get().then(function(snap){var rem=snap.exists&&snap.data().s;if(!rem||!rem.routines)return;var rx=+rem.xp||0,lx=+S.xp||0;
   if(lx===lx0&&(rx>lx||(rx===lx&&(+rem.updated||0)>lu+2000))){bakLocal('resume');S=JSON.parse(JSON.stringify(rem));normalize();if(TRIAL)trialTop();rollover();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}},function(){})}
-var APPV='20270102-0314',NEWV='';
+var APPV='20270102-0326',NEWV='';
 function verCheck(auto){if(TRIAL||APPV.indexOf('__')===0||!/^https?:$/.test(location.protocol))return;try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===APPV)return;NEWV=j.v;
   var busy=(S&&workState()==='working')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');var tried='';try{tried=sessionStorage.getItem('najasik_rl')||''}catch(e){}if(auto&&!busy&&tried!==j.v){try{sessionStorage.setItem('najasik_rl',j.v)}catch(e){}try{save()}catch(e){}setTimeout(function(){location.reload()},60)}else showNewV()},function(){})}catch(e){}}
 function showNewV(){if(document.getElementById('newV'))return;var b=document.createElement('button');b.type='button';b.id='newV';b.className='newv';b.innerHTML='새 버전이 나왔어요 · <b>눌러서 업데이트</b>';b.addEventListener('click',function(){try{save()}catch(e){}location.reload()});document.body.appendChild(b)}
